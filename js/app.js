@@ -469,7 +469,13 @@ const GENRE=[['pop',/\bpop\b/,'Pop'],['rock',/rock|metal/,'Rock'],['news',/news|
 let RGEN='';
 /* ===== IŞIKLA RADYO: istasyonun türüne göre salon ışıkları çok yavaş renk değiştirir (önce sorulur) ===== */
 const RPAL={pop:['ff5fa2','9b5cff','ff8a5c'],rock:['ff3b1f','8a0000','ffb000'],news:['ffd9a8'],folk:['d9822b','8c5a2b','e0b35a'],arabesk:['c0002a','6e0b2b','ff6a3d'],slow:['ffb347','ff7e5f','ffd1a1'],dance:['00e5ff','ff00d4','7a00ff'],rap:['ffcc00','ff4500','6a00ff'],jazz:['1e3a8a','3b82f6','9333ea'],classic:['fff1d6','ffd28a','e8d4b0'],religious:['7fd18b','f5e6b8'],sport:['00c853','ffffff'],oldies:['ff9a3c','ffcf5c','d35b8a'],kids:['4fc3f7','ffeb3b','ff8a80'],any:['ff9f43','f368e0','48dbfb']};
-const radGenreOf=it=>{const t=[...(it.tags||[]),String(it.name||'').toLowerCase()].join(' ');const g=GENRE.find(x=>x[1].test(t));return g?g[0]:'any'};
+const RNAME=[[/power ?t[uü]rk ?dans|power ?dance|dance|club/,'dance'],[/joy ?jazz|jazz|caz/,'jazz'],[/joy ?t[uü]rk|slow|romantik|aşk|ask fm/,'slow'],
+ [/t[uü]rk[uü]|halk|karadeniz|ankara hava|bozlak|ozan/,'folk'],[/90 ?lar|80 ?ler|nostalji|alt[ıi]n ?[sş]ark|eski ?[sş]ark|retro|oldies/,'oldies'],
+ [/arabesk|damar|fantazi|kral ?fm|kral ?t[uü]rk|baba ?radyo/,'arabesk'],[/tsm|t[uü]rk sanat|klasik|classic|fasıl|fasil/,'classic'],[/rock|metal|eksen/,'rock'],[/rap|hip ?hop/,'rap'],
+ [/haber|news|sohbet|ntv|cnn|tgrt|habert[uü]rk/,'news'],[/spor|sport/,'sport'],[/[çc]ocuk|kids/,'kids'],[/dini|kuran|kur'an|ilahi|semerkand|diyanet|erkam|akra/,'religious'],
+ [/power|kral ?pop|s[uü]per|metro ?fm|virgin|best ?fm|number ?one|fenomen|alem ?fm|kiss|radyo ?d\b|joy ?fm|metropol|show ?radyo|pal ?fm|radyo ?fenomen|t[uü]rkiyem/,'pop']];
+const radGenreOf=it=>{const nm=String(it.name||'').toLocaleLowerCase('tr-TR');const hit=RNAME.find(x=>x[0].test(nm));if(hit)return hit[1];
+ const t=[...(it.tags||[]),nm].join(' ');const g=GENRE.find(x=>x[1].test(t));return g?g[0]:'any'};
 const RMOOD={ans:null,on:false,saved:null,t:null,k:0,g:null,
  ok(){return HUE.ok()},
  station(it){if(!it||!it.radio){const q=$('#lhq');if(q&&q.dataset.rmq){q.classList.remove('on');delete q.dataset.rmq}this.stop();return}if(!this.ok())return;if(this.ans===false)return;if(this.ans===true)return this.start(it);this.ask(it)},
@@ -479,7 +485,7 @@ const RMOOD={ans:null,on:false,saved:null,t:null,k:0,g:null,
   $('#lhqb').innerHTML='<div class="btn pri" data-f data-act="rmy">Evet</div><div class="btn" data-f data-act="lhn" data-rm="1">Hayır</div>';q.classList.add('on');focus($('#lhqb [data-f]'))},
  async start(it){const g=radGenreOf(it);if(this.on&&this.g===g)return;this.g=g;try{if(!this.saved){const st=await hueStates();if(!Object.values(st).some(x=>x.on))return;this.saved=st}}catch(e){return}
   this.on=true;clearInterval(this.t);this.k=0;LOG.add('info','Işıkla radyo',{tur:g});this.step(40);this.t=setInterval(()=>this.step(150),20000)},
- async step(tt){if(!this.on||!this.saved)return;const P=RPAL[this.g]||RPAL.any,ids=Object.keys(this.saved).filter(id=>this.saved[id].on);this.k++;
+ async step(tt){if(!this.on||!this.saved)return;if(typeof GOAL!=='undefined'&&GOAL.busy)return;const P=RPAL[this.g]||RPAL.any,ids=Object.keys(this.saved).filter(id=>this.saved[id].on);this.k++;
   for(let i=0;i<ids.length;i++){const x=this.saved[ids[i]],xy=hexXY(P[(this.k+i)%P.length]);try{await HUE.req('/lights/'+ids[i]+'/state','PUT',{xy,bri:Math.max(40,Math.min(x.bri,170)),transitiontime:tt})}catch(e){}}},
  async stop(){clearInterval(this.t);this.t=null;const S=this.saved;this.on=false;this.saved=null;this.g=null;if(S){await hueRestoreStates(S);LOG.add('info','Işıkla radyo bitti',{})}}};
 const RBC=['TR','DE','GB','US','FR','NL','AT','AZ','CY'];
@@ -524,13 +530,15 @@ const HUE={saved:null,on:false,busy:false,
    const b=Math.max(1,Math.round(this.lvl()*254/100));for(const[id,x]of Object.entries(this.saved||{}))if(x.on&&x.bri>b)await this.req('/lights/'+id+'/state','PUT',{bri:b,transitiontime:30});
    LOG.add('info','Hue: ışıklar kısıldı',{neden:why,seviye:this.lvl()})}catch(e){LOG.add('warn','Hue bağlantı hatası: '+e.message,{})}},
  async pause(p){if(!this.on||!this.ok())return;const z=HUEO.pz[ST.huePz||0];if(z<0)return;try{const b=Math.round((p?z:this.lvl())*254/100);for(const[id,x]of Object.entries(this.saved||{}))if(x.on&&(CINE.xy||x.bri>Math.round(this.lvl()*254/100))){const st={bri:Math.max(1,Math.min(b,x.bri)),transitiontime:p?15:20};if(CINE.xy){if(x.colormode==='ct'&&x.ct)st.ct=x.ct;else if(x.colormode==='xy'&&x.xy)st.xy=x.xy}await this.req('/lights/'+id+'/state','PUT',st)}}catch(e){}},
- async restore(){if(!this.on||!this.ok())return;const S=this.saved||{};this.on=false;this.saved=null;try{for(const[id,x]of Object.entries(S)){if(!x.on)continue;const st={on:true,bri:x.bri,transitiontime:25};if(x.colormode==='ct'&&x.ct)st.ct=x.ct;else if(x.colormode==='xy'&&x.xy)st.xy=x.xy;else if(x.colormode==='hs'&&x.hue!=null){st.hue=x.hue;st.sat=x.sat}await this.req('/lights/'+id+'/state','PUT',st)}LOG.add('info','Hue: ışıklar eski hâline döndü',{})}catch(e){LOG.add('warn','Hue geri alma hatası: '+e.message,{})}}};
+ async restore(){if(!this.on||!this.ok())return;const S=this.saved||{};this.on=false;this.saved=null;let bad=0;for(const[id,x]of Object.entries(S)){if(!x.on)continue;const st={on:true,bri:x.bri,transitiontime:25};if(x.colormode==='ct'&&x.ct)st.ct=x.ct;else if(x.colormode==='xy'&&x.xy)st.xy=x.xy;else if(x.colormode==='hs'&&x.hue!=null){st.hue=x.hue;st.sat=x.sat}if(!await hueSet(id,st))bad++}
+ if(bad)LOG.add('warn','Hue geri alma hatası: '+bad+' lamba 3 denemede de geri getirilemedi',{});else LOG.add('info','Hue: ışıklar eski hâline döndü',{})}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)HUE.restore()});
 /* renk: onaltılık RGB -> Hue xy */
 function hexXY(hex){const h=String(hex||'').replace('#','');if(h.length<6)return null;const c=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v>0.04045?Math.pow((v+0.055)/1.055,2.4):v/12.92);
  const X=c[0]*0.664511+c[1]*0.154324+c[2]*0.162028,Y=c[0]*0.283881+c[1]*0.668433+c[2]*0.047685,Z=c[0]*0.000088+c[1]*0.07231+c[2]*0.986039,S=X+Y+Z;return S?[+(X/S).toFixed(4),+(Y/S).toFixed(4)]:null}
 async function hueStates(){const g=await HUE.req('/groups/'+ST.hue.g);const ids=(g&&g.lights)||[];const st={};for(const id of ids){const l=await HUE.req('/lights/'+id);if(l&&l.state)st[id]=l.state}return st}
-async function hueRestoreStates(S){for(const[id,x]of Object.entries(S||{})){const st={on:!!x.on,transitiontime:15};if(x.on){st.bri=x.bri;if(x.colormode==='ct'&&x.ct)st.ct=x.ct;else if(x.colormode==='xy'&&x.xy)st.xy=x.xy;else if(x.colormode==='hs'&&x.hue!=null){st.hue=x.hue;st.sat=x.sat}}try{await HUE.req('/lights/'+id+'/state','PUT',st)}catch(e){}}}
+async function hueSet(id,st,tries){for(let n=0;n<(tries||3);n++){try{await HUE.req('/lights/'+id+'/state','PUT',st);return true}catch(e){await new Promise(r=>setTimeout(r,1500))}}return false}
+async function hueRestoreStates(S){for(const[id,x]of Object.entries(S||{})){const st={on:!!x.on,transitiontime:15};if(x.on){st.bri=x.bri;if(x.colormode==='ct'&&x.ct)st.ct=x.ct;else if(x.colormode==='xy'&&x.xy)st.xy=x.xy;else if(x.colormode==='hs'&&x.hue!=null){st.hue=x.hue;st.sat=x.sat}}const ok=await hueSet(id,st);if(!ok)LOG.add('warn','Hue: lamba eski hâline getirilemedi',{lamba:id})}}
 /* ===== SİNEMA IŞIĞI: ayrıntı sayfasında afişin baskın rengi; film başlayınca aynı renkte kısılır ===== */
 const CINE={xy:null,key:null,
  on(){return HUE.ok()&&ST.hueCine!==1&&ST.hueOn!==1&&HUE.when()},
@@ -1446,9 +1454,18 @@ if(isTV){try{tizen.systeminfo.addPropertyValueChangeListener('MEMORY',m=>{if(m&&
  if(ACC){$('#in1').value=ACC.type==='xt'?ACC.srv:ACC.url;$('#in2').value=ACC.u||'';$('#in3').value=ACC.p||'';const wait=new Promise(r=>setTimeout(r,2200));
   if(ACC.type==='m3u'){await wait;return doLogin(ACC)}try{API.C={};const lp=API.login();lp.catch(()=>{});await wait;ACC.ui=await lp;save('rg-acc',ACC);startApp()}catch(e){$('#lerr').textContent=e.message+' Bilgileri kontrol edip tekrar giriş yap.';PAIR.start();focus($('[data-act=login]'))}}})();
 
-/* depolama temizliği: kalkmış özelliklerin ve 14 günden eski önbelleklerin kayıtları silinir */
-setTimeout(()=>{try{let kb=0,rm=0;const now=Date.now(),DEAD=/artic|metmuseum|openmeteo|nagerat|ipapi|ipwhois|geocoding|scoreboard|summary/i,big=[];
- for(const k of Object.keys(localStorage)){const v=localStorage.getItem(k)||'';kb+=(k.length+v.length)*2/1024;big.push([k,Math.round(v.length*2/1024)]);if(k.indexOf('rg-sp-')===0&&v.length>350000){localStorage.removeItem(k);rm++;continue}
-  if(k==='rg-geo'||(k.indexOf('rg-sp-')===0&&(DEAD.test(k)||((()=>{try{return now-JSON.parse(v).t>14*864e5}catch(e){return true}})())))){localStorage.removeItem(k);rm++}}
- big.sort((a,b)=>b[1]-a[1]);if(rm||kb>2500)LOG.add('info','Depolama temizlendi',{silinen:rm,kb:Math.round(kb),en_buyuk:big.slice(0,6).map(x=>x[0].replace(/^rg-/,'').slice(0,40)+':'+x[1]).join(' ')})}catch(e){}},20000);
+/* depolama temizliği: önbellek yazılmaya devam eder, açılıştan 20 sn sonra ve sonra 30 dakikada bir temizlenir.
+   Kurallar: kalkmış servislerin kayıtları; 14 günden eski önbellek; 300 KB'tan büyük ve 1 günden eski önbellek;
+   önbelleğin toplamı 1,5 MB'ı aşarsa en eskiler silinir. Geçmiş, liste, ayarlar gibi kayıtlara dokunulmaz. */
+function storJan(first){try{let kb=0,rm=0;const now=Date.now(),DEAD=/artic|metmuseum|openmeteo|nagerat|ipapi|ipwhois|geocoding|scoreboard|summary/i,big=[],sp=[];
+ const age=v=>{try{return now-(JSON.parse(v).t||0)}catch(e){return 1e13}};
+ for(const k of Object.keys(localStorage)){const v=localStorage.getItem(k)||'',kk=Math.round((k.length+v.length)*2/1024);kb+=kk;big.push([k,kk]);
+  if(k==='rg-geo'){localStorage.removeItem(k);rm++;continue}
+  if(k.indexOf('rg-sp-')!==0)continue;const a=age(v);
+  if(DEAD.test(k)||a>14*864e5||(kk>300&&a>864e5)){localStorage.removeItem(k);rm++;kb-=kk;continue}
+  sp.push([k,kk,a])}
+ let tot=sp.reduce((x,y)=>x+y[1],0);sp.sort((a,b)=>b[2]-a[2]);
+ for(const[k,kk]of sp){if(tot<=1500)break;localStorage.removeItem(k);rm++;tot-=kk;kb-=kk}
+ big.sort((a,b)=>b[1]-a[1]);if(rm||(first&&kb>2500))LOG.add('info','Depolama temizlendi',{silinen:rm,kb:Math.round(kb),onbellek_kb:Math.round(tot),en_buyuk:big.slice(0,6).map(x=>x[0].replace(/^rg-/,'').slice(0,40)+':'+x[1]).join(' ')});return rm}catch(e){return 0}}
+setTimeout(()=>storJan(true),20000);setInterval(()=>storJan(false),30*6e4);
 try{localStorage.setItem('rg-boot','ok');localStorage.removeItem('rg-bad');const le=localStorage.getItem('rg-lasterr');if(le){localStorage.removeItem('rg-lasterr');LOG.add('error','Önceki açılışta hata',JSON.parse(le))}}catch(e){}
