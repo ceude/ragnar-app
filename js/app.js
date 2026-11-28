@@ -1307,7 +1307,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'ctab':return render('cats',d.t,false,`[data-t="${d.t}"]`);
  case'cmv':case'chide':{const t=d.t;API.cats(t).then(cs=>{const h=ST['h_'+t]||[];const full=fullOrd(t,cs).map(c=>c.id);if(a==='chide'){ST['o_'+t]=full;ST['h_'+t]=h.includes(d.c)?h.filter(x=>x!==d.c):[...h,d.c]}
   else{const o=full,j=o.indexOf(d.c),k=j+(+d.d);if(j<0||k<0||k>=o.length)return;[o[j],o[k]]=[o[k],o[j]];ST['o_'+t]=o}saveST();drawCats(t,cs,`[data-act="${a}"][data-c="${CSS.escape(d.c)}"]${a==='cmv'?`[data-d="${d.d}"]`:''}`)});return}
- case'back':return scr==='player'?(histSet(PL,AV.time()/1000,AV.dur()/1000),exit()):exit();
+ case'back':return scr==='player'?(histSet(PL,AV.time()/1000,AV.dur()/1000),exitTo(false)):exit();
  case'eps':{histSet(PL,AV.time()/1000,AV.dur()/1000);const k=reg({k:'series',id:PL.sid,name:PL.sname,icon:PL.scover});exit();return render('detail',k)}
  case'pp':return pause();
  case'rsY':return startPlay(+d.t||0);case'rsN':return startPlay(0);
