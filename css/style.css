@@ -799,8 +799,8 @@ html.tv .whoN .wp .av.l{transition:none}
 #player #t1,#player #t2{font-size:15px;font-weight:600;color:#fff;min-width:54px;font-variant-numeric:tabular-nums}
 #player #t2{text-align:right}
 #player .prow .trk{flex:1;height:4px;border-radius:2px;background:#ffffff4d;position:relative;margin:0}
-#player .prow .trk #fl{height:100%;background:#e50914;border-radius:2px;position:relative}
-#player .prow .trk #fl::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#e50914}
+#player .prow .trk #fl{height:100%;background:var(--acc);border-radius:2px;position:relative}
+#player .prow .trk #fl::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--acc)}
 #player.sk .prow .trk{height:6px}
 #player .cb{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:10px}
 #player .cb .hk{display:none}
