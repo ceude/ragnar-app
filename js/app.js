@@ -176,7 +176,7 @@ const KTR={vod:'Film',series:'Dizi',ep:'Dizi',live:'Kanal'};
 function rinfoMeta(it){const sr=it.k==='ep'?REG.get('series:'+it.sid)||{}:it,dn=dispName(it.k==='ep'?(it.sname||sr.name||it.name):it.name);
  const parts=[KTR[it.k]||'',sr.genre?String(sr.genre).split(/[,/]/)[0].trim():'',sr.year||dn.y||'',sr.seasons?sr.seasons+' Sezon':'',sr.rating&&+sr.rating?'★ '+(+sr.rating).toFixed(1):''].filter(Boolean);
  let sub='';if(it.k==='ep')sub=`S${it.season}:B${it.num} · ${it.name||''}`;return{t:dn.t,meta:parts,plot:sr.plot||it.plot||'',sub}}
-function rinfo(e){const row=e&&e.parentElement;if(!row||!row.classList.contains('row')||!row.closest('.rows.nx'))return;const it=REG.get(e.dataset.key);if(!it)return;pbgSet(it);
+function rinfo(e){const row=e&&e.parentElement;if(!row||!row.classList.contains('row')||!row.closest('.rows.nx'))return;const it=REG.get(e.dataset.key);if(!it||it.k==='live'||it.radio){const ob=$('.rinfo');if(ob)ob.remove();return}pbgSet(it);
  let box=$('.rinfo');if(!box||box.previousElementSibling!==row){if(box)box.remove();box=document.createElement('div');box.className='rinfo';row.after(box)}
  const draw=()=>{const m=rinfoMeta(it);box.innerHTML=`<div class="rim">${m.meta.map(x=>`<span>${esc(x)}</span>`).join('<i>•</i>')}</div>${m.sub?`<div class="ris">${esc(m.sub)}</div>`:''}<p>${esc(m.plot||'')}</p>`};draw();
  clearTimeout(RIT);if(it.k==='vod'&&!it.plot&&!it._inf&&ACC.type==='xt')RIT=setTimeout(async()=>{if(cur!==e)return;it._inf=1;const j=await API.vodInfo(it.id).catch(()=>null),inf=(j&&j.info)||{};
@@ -759,11 +759,10 @@ function rowScroll(e,beh){const rw=e.parentElement,box=rw&&rw.classList.contains
  const rr=rw.getBoundingClientRect(),er=e.getBoundingClientRect(),zx=rr.width/(rw.clientWidth||1)||1;let tx=null;if(er.left<rr.left+4)tx=rw.scrollLeft+(er.left-rr.left)/zx-24;else if(er.right>rr.right-4)tx=rw.scrollLeft+(er.right-rr.right)/zx+24;
  if(tx!=null)try{rw.scrollTo({left:Math.max(0,Math.round(tx)),behavior:beh})}catch(x){rw.scrollLeft=tx}return true}
 const tail=(e,n)=>{let c=0,x=e;while(c<n&&(x=x.nextElementSibling))c++;return c};
-function focus(e){if(!e)return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,#exitov,#pad,#kov'))return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae!==e)ae.blur();cur&&cur.classList.remove('fx');cur=e;e.classList.add('fx');const now=Date.now(),beh=REP||ST.anim===1||now-KT<260?'auto':'smooth';KT=now;rowScroll(e,beh)||(()=>{try{e.scrollIntoView({block:'nearest',inline:'nearest',behavior:beh})}catch(x){}})();
+function focus(e){if(!e)return;if(e.closest&&e.closest('#side')&&$('#app').classList.contains('noside'))return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,#exitov,#pad,#kov'))return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae!==e)ae.blur();cur&&cur.classList.remove('fx');cur=e;e.classList.add('fx');const now=Date.now(),beh=REP||ST.anim===1||now-KT<260?'auto':'smooth';KT=now;if(scr==='app'&&!PAD&&e.parentElement&&e.parentElement.classList.contains('row'))rinfo(e);rowScroll(e,beh)||(()=>{try{e.scrollIntoView({block:'nearest',inline:'nearest',behavior:beh})}catch(x){}})();
  /* yukarı çıkarken: odak kaydırılan alanın en üst satırına geldiyse alanı tamamen başa al (başlıklar ve üstteki kartlar görünsün) */
  {const vw=e.closest('#view');if(vw){const er=e.getBoundingClientRect();let p=e.parentElement;while(p&&p!==vw.parentElement){if(p.scrollTop>0&&p.scrollHeight>p.clientHeight+2&&!p.classList.contains('row')){let first=null;for(const x of p.querySelectorAll('[data-f]')){if(x.offsetParent){first=x;break}}
   if(first&&first.getBoundingClientRect().top>=er.top-6){try{p.scrollTo({top:0,behavior:beh})}catch(x){p.scrollTop=0}}}p=p.parentElement}}}
- if(scr==='app'&&!PAD&&e.parentElement&&e.parentElement.classList.contains('row'))rinfo(e);
  if(scr!=='app'||PAD)return;const so=!!e.closest('#side');if(so)$('#catov').classList.remove('on');$('#side').classList.toggle('open',so);$('#app').classList.toggle('sopen',so);const d=e.dataset;
  if(d.pv)miniDraw(REG.get(d.key));
  if(d.act==='cat'){clearTimeout(CT);if(!e.classList.contains('sel')&&!(d.ad&&pinOn()&&!UNL))CT=setTimeout(()=>{if(cur===e)loadCat(d.t,d.c)},350)}
