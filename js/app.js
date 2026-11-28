@@ -302,10 +302,14 @@ function dHTML(it,acts,credits){const bd=it.bd||'',pic=bd||it.icon;const dn=disp
 const dCred=inf=>[inf.cast?`<div><span>Oyuncu kadrosu:</span> ${esc(String(inf.cast).split(',').slice(0,4).join(','))}</div>`:'',inf.director?`<div><span>Yönetmen:</span> ${esc(inf.director)}</div>`:''].join('');
 const dMy=(it,key)=>dItem('mylist',key,inMy(it)?IC.check:ICX.plus,inMy(it)?'Listemde':'Listeme ekle');
 V.detail=key=>{const it=REG.get(key);return`<div id="dhero">${dHTML(it,'<div class="spin sm"></div>','')}</div><div id="dmore" style="display:none"></div>`};
-V.eps=key=>{const it=REG.get(key)||{};return`<div class="epsN"><div class="eph"><b>${esc(dispName(it.name||'').t)}</b><small>Bölümler</small></div><div id="dmore" class="epsv"></div></div>`};
+V.eps=key=>{const it=REG.get(key)||{},x=(SEAS&&SEAS.x)||it,nm=dispName(it.name||'').t;
+ const meta=[x.year||'',SEAS&&SEAS.ss?SEAS.ss.length+' Sezon':'',x.genre?String(x.genre).split(/[,/]/)[0].trim():''].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('<i>•</i>');
+ return`<div class="epN"><div class="epbg"></div><div class="epl"><div class="eptl${nm.length>22?' s':''}">${esc(nm)}</div><div class="epm">${meta}</div>
+ <div class="epa"><div class="epib" data-f data-act="mylist" data-key="${key}" data-l="${inMy(it)?'Listemde':'Listeme ekle'}">${inMy(it)?IC.check:ICX.plus}</div></div><div id="eseas"></div></div>
+ <div class="epr"><div class="eprh" id="eph"></div><div id="dmore"></div></div></div>`};
 AF.eps=async(key,tok)=>{const it=REG.get(key);if(!SEAS||!SEAS.it||SEAS.it.id!==(it&&it.id))return render('detail',key,false);drawSeason(SEAS.cur||+SEAS.ss[0]);
  const we=WANTEP&&EPS.find(e=>e.id===WANTEP);WANTEP=null;
- focus((we&&$(`#dmore .ep[data-key="${reg(we)}"]`))||$('#dmore .ep.nxt')||$('#dmore .ep.prog')||$('#dmore .ep.new')||$('#dmore .ep')||$('#dmore .chip.sel'))};
+ focus((we&&$(`#dmore .ep[data-key="${reg(we)}"]`))||$('#dmore .ep.nxt')||$('#dmore .ep.prog')||$('#dmore .ep.new')||$('#dmore .ep')||$('#eseas .chip.sel'))};
 let EPS=[],SEAS=null;
 AF.detail=async(key,tok)=>{const it=REG.get(key);setTimeout(()=>{if(cv==='detail'&&RT===tok)CINE.detail(it)},300);const my=`<div class="btn" data-f data-act="mylist" data-key="${key}">${inMy(it)?'Listemde':'Listeme ekle'}</div>`;
  if(it.k==='vod'){let inf={};if(ACC.type==='xt'){const j=await API.vodInfo(it.id).catch(()=>null);inf=(j&&j.info)||{}}if(tok!==RT)return;
@@ -324,14 +328,19 @@ AF.detail=async(key,tok)=>{const it=REG.get(key);setTimeout(()=>{if(cv==='detail
  if(WANTEPS===key){WANTEPS=null;const w=EPS.find(e=>e.id===WANTEP);if(w)SEAS.cur=w.season;return render('eps',key)}
  focus($('#dhero [data-f]'))};
 function epState(e){const h=HIST['ep:'+e.id];if(hDone(h))return{st:'done',h};if(h&&h.t>30)return{st:'prog',h};return{st:'new',h:null}}
+/* Netflix tarzı bölümler: solda başlık, bilgi ve sezon listesi; sağda seçili sezonun bölümleri */
 function drawSeason(s,focusSel){SEAS.cur=s;const{ss,it}=SEAS,nx=HIST['nx:'+it.id],nxId=nx&&nx.id;
- const chips=ss.map(n=>{const eps=EPS.filter(e=>e.season===+n),all=eps.length&&eps.every(e=>epState(e).st==='done');return`<div class="chip${+n===s?' sel':''}" data-f data-act="season" data-s="${n}">${all?IC.check:''}${n}. Sezon</div>`}).join('');
+ const sl=$('#eseas');if(sl){if(!sl.children.length)sl.innerHTML=ss.map(n=>{const eps=EPS.filter(e=>e.season===+n),all=eps.length&&eps.every(e=>epState(e).st==='done');
+   return`<div class="chip sn2" data-f data-act="season" data-s="${n}"><span>${all?IC.check:''}${n}. Sezon</span><small>${eps.length} bölüm</small></div>`}).join('');
+  [...sl.children].forEach(c=>c.classList.toggle('sel',+c.dataset.s===s))}
  const L=EPS.filter(e=>e.season===s),cnt={done:0,prog:0,new:0};
  const rows=L.map(e=>{const{st,h}=epState(e);cnt[st]++;const isNx=st!=='done'&&e.id===nxId,left=h?Math.max(1,Math.round((h.d-h.t)/60)):0;
-  const lab=st==='done'?'<span class="st d">İzlendi</span>':st==='prog'?`<span class="st p">Yarım kaldı, ${left} dk kaldı</span>`:isNx?'<span class="st p">Sıradaki bölüm</span>':'<span class="st n">İzlenmedi</span>';
-  return`<div class="ep ${st}${isNx?' nxt':''}" data-f data-act="playe" data-key="${reg(e)}"><div class="th" style="background:${artN(e.name)}">${img(e.icon,0,'w300')}${st==='done'?`<div class="ck">${IC.check}</div>`:''}${isNx?'<span class="tag2">Sıradaki</span>':''}${st==='prog'?`<div class="pb"><div style="width:${Math.min(100,h.t/h.d*100)}%"></div></div>`:''}</div><div><div class="n">${e.num}. Bölüm${e.dur?', '+esc(fmtDur(e.dur)):''} · ${lab}</div><b>${esc(epTitle(e)||e.num+'. Bölüm')}</b><p>${esc(e.plot.slice(0,180))}</p></div></div>`}).join('');
- const sum=L.length?`<p class="esum">${L.length} bölüm: ${cnt.done} izlendi, ${cnt.prog} yarım kaldı, ${cnt.new} izlenmedi</p>`:'';
- $('#dmore').innerHTML=`<div class="seas">${chips}</div>${sum}`+(rows||'<p class="empty">Bu sezonda bölüm yok.</p>');if(focusSel)focus($('#dmore '+focusSel))}
+  const lab=st==='done'?'İzlendi':st==='prog'?`Yarım kaldı, ${left} dk kaldı`:isNx?'Sıradaki bölüm':'';
+  return`<div class="ep ep2 ${st}${isNx?' nxt':''}" data-f data-act="playe" data-key="${reg(e)}"><div class="th2" style="background:${artN(e.name)}">${img(e.icon,0,'w500')}<span class="sx">S${e.season}: B${e.num}</span>${st==='done'?`<div class="ck">${IC.check}</div>`:''}${st==='prog'?`<div class="pb"><div style="width:${Math.min(100,h.t/h.d*100)}%"></div></div>`:''}</div>
+   <div class="tx2"><b>${esc(epTitle(e)||e.num+'. Bölüm')}</b>${e.plot?`<p>${esc(e.plot.length>230?e.plot.slice(0,227)+'…':e.plot)}</p>`:''}<small>${e.dur?'('+esc(fmtDur(e.dur))+')':''}${lab?`<em class="${st}">${lab}</em>`:''}</small></div></div>`}).join('');
+ const hd=$('#eph');if(hd)hd.innerHTML=`<b>${s}. Sezon</b>${L.length?`<i>•</i><span>${cnt.done?cnt.done+' izlendi':''}${cnt.done&&cnt.prog?', ':''}${cnt.prog?cnt.prog+' yarım kaldı':''}${!cnt.done&&!cnt.prog?L.length+' bölüm':''}</span>`:''}`;
+ const dm=$('#dmore');dm.innerHTML=rows||'<p class="empty">Bu sezonda bölüm yok.</p>';const sc=dm.closest('.epr');if(sc)sc.scrollTop=0;
+ if(focusSel)focus($('#eseas '+focusSel)||$('#dmore '+focusSel))}
 
 let Q='',SDATA=null;
 const SCOPES={all:['live','vod','series'],live:['live'],vod:['vod'],series:['series']};
@@ -765,12 +774,16 @@ function focus(e){if(!e)return;if(e.closest&&e.closest('#side')&&$('#app').class
   if(first&&first.getBoundingClientRect().top>=er.top-6){try{p.scrollTo({top:0,behavior:beh})}catch(x){p.scrollTop=0}}}p=p.parentElement}}}
  if(scr!=='app'||PAD)return;const so=!!e.closest('#side');if(so)$('#catov').classList.remove('on');$('#side').classList.toggle('open',so);$('#app').classList.toggle('sopen',so);const d=e.dataset;
  if(d.pv)miniDraw(REG.get(d.key));
+ if(d.act==='season'&&e.closest('#eseas')){clearTimeout(focus.st);focus.st=setTimeout(()=>{if(cur===e&&SEAS&&SEAS.cur!==+d.s)drawSeason(+d.s)},260)}
  if(d.act==='cat'){clearTimeout(CT);if(!e.classList.contains('sel')&&!(d.ad&&pinOn()&&!UNL))CT=setTimeout(()=>{if(cur===e)loadCat(d.t,d.c)},350)}
  if(BR){const rw=e.closest('#brows .row');if(rw){if(tail(rw,8)<8)browseMore();rowsTrim(rw)}}
  if((cv==='home'||cv==='series'||cv==='films')&&d.key&&e.closest('.rows')){clearTimeout(HT);HT=setTimeout(()=>{const it=REG.get(d.key);if(it&&it.k!=='live')setHero(it)},550)}
  if(CTX.length>LCN&&e.parentElement&&e.parentElement.id==='chl'&&tail(e,7)<7){e.parentElement.insertAdjacentHTML('beforeend',CTX.slice(LCN,LCN+40).map(lcc).join(''));LCN+=40}
  if(GRID&&e.parentElement&&e.parentElement.id==='vg'){if(tail(e,13)<13)gridMore();gridTrim(e)}}
 function move(d){if(!cur||!cur.isConnected)return focus(vis()[0]);
+ /* bölümler sayfası: sezon listesinden sağa basınca o sezonun sıradaki/ilk bölümü, bölümden sola basınca seçili sezon */
+ if(d==='r'&&cur.closest('#eseas'))return focus($('#dmore .ep.nxt')||$('#dmore .ep.prog')||$('#dmore .ep'));
+ if(d==='l'&&cur.closest('.epN #dmore'))return focus($('#eseas .sn2.sel')||$('#eseas .sn2'));
  /* arama ızgarasının en üst satırında yukarı: varsa üstteki filtre çiplerine, yoksa yerinde kal (klavyeye kaymasın) */
  if(d==='u'&&cur.closest('#sres .sgrid')){const r=cur.getBoundingClientRect(),g=cur.closest('.sgrid');if(![...g.querySelectorAll('[data-f]')].some(x=>x.getBoundingClientRect().bottom<=r.top+4)){const ch=$('#sres .sfil .chip.sel')||$('#sres .sfil [data-f]');if(ch)return focus(ch);try{$('#sres').scrollTo({top:0,behavior:'smooth'})}catch(x){}return}}
  if(d==='l'&&scr==='app'&&cur.classList.contains('key')&&cur.closest('.kb')){const K=[...cur.parentElement.children],r0=cur.getBoundingClientRect();
@@ -1357,7 +1370,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'cw':return it.k==='ep'?ensureEps(it).then(()=>openPlayer(it)):openPlayer(it);
  case'live':return openLive(d.key,e.closest('#ambl')?AMBL:e.closest('#chl')?CTX:e.closest('#hlive')?HL:e.closest('#hrows')?FAVL:null);
  case'season':return drawSeason(+d.s,`[data-s="${d.s}"]`);
- case'mylist':{if(inMy(it))MYL=MYL.filter(m=>!(m.k===it.k&&m.id===it.id));else MYL.push(it);save(pkey('rg-my'),MYL);if(e.classList.contains('da'))e.innerHTML=(inMy(it)?IC.check:ICX.plus)+`<span>${inMy(it)?'Listemde':'Listeme ekle'}</span>`;else e.textContent=inMy(it)?'Listemde':'Listeme ekle';return}
+ case'mylist':{if(inMy(it))MYL=MYL.filter(m=>!(m.k===it.k&&m.id===it.id));else MYL.push(it);save(pkey('rg-my'),MYL);if(e.classList.contains('epib')){e.innerHTML=inMy(it)?IC.check:ICX.plus;e.dataset.l=inMy(it)?'Listemde':'Listeme ekle';return}if(e.classList.contains('da'))e.innerHTML=(inMy(it)?IC.check:ICX.plus)+`<span>${inMy(it)?'Listemde':'Listeme ekle'}</span>`;else e.textContent=inMy(it)?'Listemde':'Listeme ekle';return}
  case'set':{const o=SET.find(s=>s[0]===d.k);ST[d.k]=((ST[d.k]||0)+1)%o[2].length;if(d.k==='epgOffI'){ST.epgOff=[0,-1,-2,-3,1,2,3][ST.epgOffI];Object.keys(API.C).forEach(k=>{if(k[0]==='e')delete API.C[k]})}if(d.k==='pin')UNL=false;saveST();clock();const sp=e.querySelector('span');if(sp)sp.textContent='‹ '+o[2][ST[d.k]]+' ›';return}
  case'pinchg':return pad('pin',()=>setTimeout(()=>pad('newpin',()=>{}),50));
  case'cats':return render('cats',d.t);
