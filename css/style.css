@@ -922,3 +922,13 @@ html.tv .whoN .wp .av.l{transition:none}
 .lte b{font-size:10px;font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis}
 .lte .cy,.lte .cr{display:block;width:7px;height:10px;border-radius:1px;background:#f5c518}.lte .cr{background:#e5484d}
 .lte.sub b{color:#c9ccd3;font-weight:600}
+
+/* 1.11.1: tüm istatistikler sığsın; maç akışında iki sıra */
+.lsr{margin-bottom:7px}.lsv{margin-bottom:3px}.lsv b{font-size:14px}.lsv span{font-size:11px}.lsb{height:4px}
+#lcst{max-height:420px}
+#lctl{top:576px!important;height:136px!important}
+.lax{top:74px!important}
+.lte.h{top:-30px}.lte.h.l2{top:-52px}.lte.a{top:9px}.lte.a.l2{top:31px}
+.lte.sm b{display:none}
+.lte b{max-width:150px}
+.ltt span{margin-left:18px!important}

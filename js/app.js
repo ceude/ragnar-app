@@ -643,10 +643,10 @@ const LC={open:false,ev:null,lg:null,t:null,
   $$('#lcpan [data-act=lctab]').forEach(t=>t.classList.toggle('on',t.dataset.t===this.tab));$('#lcst').style.display=this.tab==='st'?'':'none';$('#lcl').style.display=this.tab==='ln'?'':'none';
   /* istatistikler: iki renkli çubuk */
   const bt=((j.boxscore||{}).teams)||[],sH=(bt.find(t=>String((t.team||{}).id)===hid)||bt[0]||{}).statistics||[],sA=(bt.find(t=>String((t.team||{}).id)===aid)||bt[1]||{}).statistics||[];
-  const MAIN=['possessionPct','totalShots','shotsOnTarget','wonCorners','foulsCommitted','yellowCards','saves'],keys=this.all?Object.keys(STN):MAIN;
+  const keys=Object.keys(STN);
   const rows=keys.map(k=>{const a=sH.find(x=>x.name===k),b=sA.find(x=>x.name===k);if(!a&&!b)return'';const av=parseFloat(a&&a.displayValue)||0,bv=parseFloat(b&&b.displayValue)||0,tot=av+bv,pc=k==='possessionPct'?'%':'';
    return`<div class="lsr"><div class="lsv"><b class="${av>bv?'lsld':''}">${esc(a?a.displayValue:'0')}${pc}</b><span>${STN[k]}</span><b class="${bv>av?'lsld':''}">${esc(b?b.displayValue:'0')}${pc}</b></div><div class="lsb">${tot?`<em style="width:${(av/tot*100).toFixed(1)}%;background:${cH}"></em><em style="width:${(bv/tot*100).toFixed(1)}%;background:${cA}"></em>`:''}</div></div>`}).join('');
-  $('#lcst').innerHTML=(rows||'<p class="empty">İstatistik henüz yok.</p>')+(rows?`<div class="lsm" data-f data-act="lcall">${this.all?'Daha az göster ‹':'Tüm istatistikler ›'}</div>`:'');
+  $('#lcst').innerHTML=rows||'<p class="empty">İstatistik henüz yok.</p>';
   /* kadro: saha üzerinde diliş */
   const ro=j.rosters||[],rT=[ro.find(r=>String((r.team||{}).id)===hid)||ro[0],ro.find(r=>String((r.team||{}).id)===aid)||ro[1]],tm=[home,away][this.team],R=rT[this.team],col=[cH,cA][this.team];
   const depth=a=>{a=String(a||'').toUpperCase();return a==='G'||a==='GK'?0:/^(LB|RB|CB|CD|D|LWB|RWB|SW)/.test(a)?1:/^DM/.test(a)?2:/^(CM|LM|RM|M)/.test(a)?3:/^(AM|LW|RW|W)/.test(a)?4:/^(F|CF|ST|S)/.test(a)?5:3};
@@ -661,9 +661,12 @@ const LC={open:false,ev:null,lg:null,t:null,
   $('#lcl').innerHTML=ro.length?`<div class="lnh">${[home,away].map((c,k)=>`<div class="btn${k===this.team?' on':''}" data-f data-act="lcteam" data-i="${k}">${nm(c)}</div>`).join('')}<small>${R&&R.formation?esc(R.formation):''}</small></div><div class="lnp"><div class="lnc"></div><div class="lnb"></div>${pitch}</div>${subs?`<div class="lns"><b>Yedekler:</b> ${subs}</div>`:''}`:'<p class="empty">Kadrolar maç başlamadan kısa süre önce açıklanır.</p>';
   /* maç akışı şeridi */
   const mx=Math.max(90,curM,...E.map(e=>e.m)),pos=m=>Math.min(100,m/mx*100);const ic={goal:'⚽',og:'⚽',yel:'<i class="cy"></i>',red:'<i class="cr"></i>',sub:'⇄'};
-  const evh=E.map(e=>{const isH=e.team===hid;return`<div class="lte ${isH?'h':'a'} ${e.kind}" style="left:${pos(e.m).toFixed(1)}%"><span style="${e.kind==='goal'||e.kind==='og'?'background:'+(isH?cH:cA)+';color:'+(isH?'#111':'#fff'):''}">${ic[e.kind]}</span><b>${esc(e.lab)} ${esc(e.kind==='sub'?(e.who+(e.who2?' ↔ '+e.who2:'')):e.who)}</b></div>`}).join('');
+  const AXW=1106,lane={h:[[-1e9],[-1e9]],a:[[-1e9],[-1e9]]};
+  const evh=E.sort((x,y)=>x.m-y.m).map(e=>{const isH=e.team===hid,sd=isH?'h':'a',x=pos(e.m)/100*AXW,txt=e.lab+' '+(e.kind==='sub'?(e.who+(e.who2?' ↔ '+e.who2:'')):e.who),w=Math.min(150,txt.length*5.3)+26;
+   let ln=-1;for(let k=0;k<2;k++){if(x-13>lane[sd][k][0]+6){ln=k;lane[sd][k][0]=x-13+w;break}}let cls=ln<0?' sm':ln===1?' l2':'';if(ln<0){for(let k=0;k<2;k++)if(x-12>lane[sd][k][0]-4){lane[sd][k][0]=Math.max(lane[sd][k][0],x+12);cls=' sm'+(k?' l2':'');break}}
+   return`<div class="lte ${sd} ${e.kind}${cls}" style="left:${pos(e.m).toFixed(1)}%"><span style="${e.kind==='goal'||e.kind==='og'?'background:'+(isH?cH:cA)+';color:'+(isH?'#111':'#fff'):''}">${ic[e.kind]}</span><b>${esc(e.lab)} ${esc(e.kind==='sub'?(e.who+(e.who2?' ↔ '+e.who2:'')):e.who)}</b></div>`}).join('');
   $('#lctl').innerHTML=`<div class="ltt"><b>Maç akışı</b><small>${E.length?'':'Goller, kartlar ve oyuncu değişiklikleri burada görünecek'}</small><span><i style="background:${cH}"></i>${nm(home)} üstte <i style="background:${cA}"></i>${nm(away)} altta</span></div>
-   <div class="lax"><div class="lad" style="width:${pos(curM).toFixed(1)}%"></div>${live?`<div class="lnw" style="left:${pos(curM).toFixed(1)}%"><em>${esc(clk||curM+"'")}</em></div>`:''}<div class="lmk" style="left:${pos(45).toFixed(1)}%"><em>İY</em></div><div class="lmk z" style="left:0"><em>0'</em></div><div class="lmk z" style="left:100%"><em>${mx}'</em></div>${evh}</div>`;
+   <div class="lax"><div class="lad" style="width:${pos(curM).toFixed(1)}%"></div>${live?`<div class="lnw" style="left:${pos(curM).toFixed(1)}%"><em>${esc(clk||curM+"'")}</em></div>`:''}<div class="lmk" style="left:${pos(45).toFixed(1)}%"><em>İY</em></div><div class="lmk z" style="left:0"><em>0'</em></div>${live&&pos(curM)>90?'':`<div class="lmk z" style="left:100%"><em>${mx}'</em></div>`}${evh}</div>`;
   if(keep){const n=$(`#lcomp [data-act="${keep.a}"]${keep.t?`[data-t="${keep.t}"]`:''}${keep.i?`[data-i="${keep.i}"]`:''}`)||$('#lcomp [data-act=lctab].on');if(n)focus(n)}}};
 /* ===== STADYUMA GİRİŞ: maç kanalı açıkken başlama düdüğüne 15 dk ve daha az kala ===== */
 const PREM={on:false,ev:null,t:null,p:null,saved:null,no:{},asked:{},pend:null,
@@ -1388,10 +1391,10 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'lcall':LC.all=!LC.all;return LC.draw();
  case'lstat':if(!LC.ev&&LC.list&&LC.list.length)return LC.pickShow();return LC.show();
  case'lpick':{const x=LC.list[+d.i];const q=$('#lhq');q.classList.remove('on','pick');delete q.dataset.pick;if(!x)return;LC.ev={id:x.e.id,lg:x.lg,e:x.e};LOG.add('info','Maç elle seçildi',{lig:x.lg});LC.show().then(()=>LC.ask(LC.ev));return}
- case'lhy':{const q=$('#lhq');q.classList.remove('on');GOAL.setPick(q.dataset.ev,{yes:1});osd('Gol kutlaması bu maç için açık');PREM.next();return focus($('#lstat'))}
+ case'lhy':{const q=$('#lhq');q.classList.remove('on');GOAL.setPick(q.dataset.ev,{yes:1});osd('Gol kutlaması bu maç için açık');PREM.next();return focus(LC.open?($('#lcomp [data-act=lctab].on')||$('#lcomp [data-act=lctab]')):$('#lstat'))}
  case'rmy':{$('#lhq').classList.remove('on');delete $('#lhq').dataset.rmq;RMOOD.ans=true;if(LV&&LV.radio)RMOOD.start(LV);return focus($('#lpp'))}
- case'lhn':{const q=$('#lhq');if(d.rm){q.classList.remove('on');delete q.dataset.rmq;RMOOD.ans=false;return focus($('#lpp'))}if(q.dataset.pick){q.classList.remove('on','pick');delete q.dataset.pick;return focus($('#lstat'))}q.classList.remove('on');GOAL.setPick(q.dataset.ev,{no:1});PREM.next();return focus(LC.open?$('#lcl [data-f]'):$('#lstat'))}
- case'lht':{const q=$('#lhq');q.classList.remove('on');GOAL.setPick(q.dataset.ev,{lg:q.dataset.lg,ch:LV&&LV.id,team:{id:d.id,name:d.n,c1:d.c1||null,c2:d.c2||null,lg:q.dataset.lg}});LOG.add('info','Maç için takım seçildi',{});osd(trn(d.n)+' gol atınca salon kutlayacak');PREM.next();return focus($('#lstat'))}
+ case'lhn':{const q=$('#lhq');if(d.rm){q.classList.remove('on');delete q.dataset.rmq;RMOOD.ans=false;return focus($('#lpp'))}if(q.dataset.pick){q.classList.remove('on','pick');delete q.dataset.pick;return focus(LC.open?($('#lcomp [data-act=lctab].on')||$('#lcomp [data-act=lctab]')):$('#lstat'))}q.classList.remove('on');GOAL.setPick(q.dataset.ev,{no:1});PREM.next();return focus(LC.open?$('#lcl [data-f]'):$('#lstat'))}
+ case'lht':{const q=$('#lhq');q.classList.remove('on');GOAL.setPick(q.dataset.ev,{lg:q.dataset.lg,ch:LV&&LV.id,team:{id:d.id,name:d.n,c1:d.c1||null,c2:d.c2||null,lg:q.dataset.lg}});LOG.add('info','Maç için takım seçildi',{});osd(trn(d.n)+' gol atınca salon kutlayacak');PREM.next();return focus(LC.open?($('#lcomp [data-act=lctab].on')||$('#lcomp [data-act=lctab]')):$('#lstat'))}
  case'sfil':SF=d.k||null;drawSearch();return focus($(`#sres [data-act=sfil][data-k="${d.k||''}"]`));
  case'rq':Q=d.q;drawSearch();return focus($('#sres [data-f]')||$('[data-act=key]'));
  case'rqclr':RECS=[];save(pkey('rg-rec'),RECS);drawSearch();return focus($('[data-act=key]'));
