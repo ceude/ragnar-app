@@ -752,3 +752,61 @@ html.tv .whoN .wp .av.l{transition:none}
 .whoN .wlh{margin-bottom:24px}
 .whoN .wl{background:linear-gradient(90deg,#0a0d12f2 0,#0a0d12cc 70%,#0a0d1200);width:380px}
 .sgrid .po>img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+/* ================= 1.9.3: NETFLIX TARZI AYRINTI SAYFASI ================= */
+.dN{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden}
+.dN .dbg{position:absolute;top:0;right:0;bottom:0;width:80%;overflow:hidden}
+.dN .dbg img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.dN .dbg::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#0a0d12 0,#0a0d12f2 14%,#0a0d12b0 38%,#0a0d1222 70%,#0a0d1200 100%),linear-gradient(0deg,#0a0d12cc 0,#0a0d1200 35%)}
+.dN .dc{position:absolute;left:64px;top:0;bottom:0;width:540px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.dN .dtl{font-size:54px;font-weight:900;line-height:1;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:14px;text-shadow:0 3px 20px #000a}
+.dN .dtl.m{font-size:44px}.dN .dtl.s{font-size:34px}
+.dN .dmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff}
+.dN .dmeta i{font-style:normal;color:#9aa0aa;font-size:10px}
+.dN .dmeta em{font-style:normal;font-size:11px;font-weight:700;border:1px solid #ffffff90;border-radius:3px;padding:1px 5px;color:#e8e8ec;margin-left:2px}
+.dN .dds{font-size:16px;line-height:1.45;color:#fff;margin:12px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.dN .dcr{margin-top:12px;font-size:13px;line-height:1.55;color:#d6d8de}
+.dN .dcr span{color:#9aa0aa}
+.dN .dact{margin-top:22px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.dN .da{display:flex;align-items:center;gap:14px;width:400px;padding:9px 18px;border-radius:999px;font-size:17px;font-weight:600;color:#e8e8ec;background:transparent;box-shadow:none!important;transform:none!important}
+.dN .da svg{width:22px;height:22px;flex:none}
+.dN .da.fx{background:#f2f2f2;color:#111}
+.dN .spin{margin:20px 0}
+/* bölümler sayfası: solda sezonlar, sağda bölümler */
+.epsN{padding:40px 60px 60px 64px}
+.epsN .eph{margin-bottom:22px}.epsN .eph b{display:block;font-size:30px;font-weight:900;letter-spacing:-.01em;text-transform:uppercase}.epsN .eph small{font-size:14px;color:#9aa0aa;font-weight:600}
+.epsv{display:grid;grid-template-columns:230px 1fr;column-gap:34px;align-content:start}
+.epsv .seas{grid-column:1;grid-row:1/span 300;display:flex;flex-direction:column;gap:4px;align-self:start;position:sticky;top:0;margin:0}
+.epsv>:not(.seas){grid-column:2}
+.epsv .seas .chip{background:transparent;border:0;font-size:18px;font-weight:600;padding:9px 16px;border-radius:999px;color:#b8bcc6;justify-content:flex-start;box-shadow:none!important}
+.epsv .seas .chip.sel{color:#fff;font-weight:800}
+.epsv .seas .chip.fx{background:#f2f2f2;color:#111}
+.epsv .esum{margin:0 0 10px;color:#9aa0aa;font-size:13px}
+/* ================= 1.9.3: NETFLIX TARZI OYNATICI ================= */
+#player .ctop{top:0;left:0;right:0;padding:30px 56px 70px;display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(180deg,#000a 0,#0000 100%)}
+#player .pic{display:flex;gap:22px}
+#player .ctop .btn.ib{background:transparent!important;width:46px;height:46px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#e8e8ec;position:relative;box-shadow:none!important;transform:none!important}
+#player .ctop .btn.ib svg{width:30px;height:30px}
+#player .ctop .btn.ib.fx{color:#fff;background:#ffffff26!important}
+#player .ctop .btn.ib.fx::after{content:attr(data-l);position:absolute;top:54px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+#player .ptt{text-align:right;max-width:560px}
+#player .ptt b{display:block;font-size:22px;font-weight:700;color:#fff}
+#player .ptt small{display:block;margin-top:4px;font-size:15px;font-weight:500;color:#d6d8de}
+#player .cbot{left:0;right:0;bottom:0;padding:70px 56px 30px;background:linear-gradient(0deg,#000c 0,#0000 100%)}
+#player .prow{display:flex;align-items:center;gap:18px}
+#player .btn.pbig{width:58px;height:58px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ffffff24;color:#fff;flex:none;box-shadow:none!important;transform:none!important}
+#player .btn.pbig svg{width:26px;height:26px}
+#player .btn.pbig.fx{background:#fff;color:#000}
+#player #t1,#player #t2{font-size:15px;font-weight:600;color:#fff;min-width:54px;font-variant-numeric:tabular-nums}
+#player #t2{text-align:right}
+#player .prow .trk{flex:1;height:4px;border-radius:2px;background:#ffffff4d;position:relative;margin:0}
+#player .prow .trk #fl{height:100%;background:#e50914;border-radius:2px;position:relative}
+#player .prow .trk #fl::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#e50914}
+#player.sk .prow .trk{height:6px}
+#player .cb{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:10px}
+#player .cb .hk{display:none}
+#player .btn.chp{background:#ffffff1f;color:#e8e8ec;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;box-shadow:none!important;transform:none!important;height:auto}
+#player .btn.chp svg{width:16px;height:16px}
+#player .btn.chp.ico{padding:8px}
+#player .btn.chp.fx{background:#fff;color:#000}
+#ppill{position:absolute;left:56px;bottom:40px;display:none;z-index:6;background:#000a;color:#fff;font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px}
+#player.pz:not(.ui) #ppill{display:block}
