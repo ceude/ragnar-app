@@ -951,7 +951,10 @@ async function startPlay(t){$('#rs').classList.remove('on');$('#perr').classList
 let TLD={},SC=null,LRN=null,MKN={},MKOK=false,MKCHK=0;
 /* ---- harici altyazı: OpenSubtitles ---- */
 const OS_KEY='sk0Yo9XUSwGQmCFwfIBUVST3UIFzpPLm';
+/* sağlayıcının başka dildeki adı ile altyazı sitesindeki adı tutmayan yapımlar: asıl ad ve İngilizce ad da denenir */
+const TALIAS={'was der schnee verbirgt':['Det som göms i snö','The Truth Will Out']};
 const OS={res:null,busy:false,left:null,
+ names(n){const q=this.qname(n),k=q.toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim(),hit=Object.entries(TALIAS).find(([a])=>k.indexOf(a)>=0),al=TALIAS[k]||(hit&&hit[1])||[];return[q,...al]},
  on(){return!!OS_KEY},
  h(){return{'Api-Key':OS_KEY,'X-User-Agent':'Ragnar v'+APPV,'Content-Type':'application/json',Accept:'application/json'}},
  async get(path){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch('https://api.opensubtitles.com/api/v1'+path,{headers:this.h(),signal:c.signal});if(!r.ok)throw new Error('OpenSubtitles '+r.status);return await r.json()}finally{clearTimeout(t)}},
@@ -963,15 +966,16 @@ const OS={res:null,busy:false,left:null,
  qs(o){return Object.keys(o).filter(k=>o[k]!==''&&o[k]!=null).sort().map(k=>k+'='+encodeURIComponent(String(o[k]).toLowerCase())).join('&')},
  /* önce kimlikle (TMDB), olmazsa adla ara; parametreler OpenSubtitles'ın istediği gibi sıralı ve küçük harf */
  async search(it,lang){const id=await this.ids(it),L=this.iso2(lang||'tur'),tries=[],base={languages:L,order_by:'download_count'};
-  if(it.k==='ep'){const ep={season_number:it.season,episode_number:it.num};if(id.ptmdb)tries.push(Object.assign({parent_tmdb_id:id.ptmdb},base,ep));tries.push(Object.assign({query:this.qname(it.sname),type:'episode'},base,ep))}
-  else{if(id.tmdb)tries.push(Object.assign({tmdb_id:id.tmdb},base));const y=(String(it.name).match(/\((\d{4})\)/)||[])[1]||id.year;tries.push(Object.assign({query:this.qname(it.name),type:'movie'},base,y?{year:y}:{}))}
+  if(it.k==='ep'){const ep={season_number:it.season,episode_number:it.num};if(id.ptmdb)tries.push(Object.assign({parent_tmdb_id:id.ptmdb},base,ep));this.names(it.sname).forEach(nm=>tries.push(Object.assign({query:nm,type:'episode'},base,ep)))}
+  else{if(id.tmdb)tries.push(Object.assign({tmdb_id:id.tmdb},base));const y=(String(it.name).match(/\((\d{4})\)/)||[])[1]||id.year;this.names(it.name).forEach(nm=>tries.push(Object.assign({query:nm,type:'movie'},base,y?{year:y}:{})))}
   for(const q of tries){const qs=this.qs(q);const j=await this.get('/subtitles?'+qs);const r=((j&&j.data)||[]).map(d=>{const a=d.attributes||{},f=(a.files||[])[0]||{};return{fid:f.file_id,rel:a.release||f.file_name||'',dl:a.download_count||0,hi:!!a.hearing_impaired,ai:!!(a.ai_translated||a.machine_translated),lang:normLang(a.language)||lang}}).filter(x=>x.fid).sort((a,b)=>(a.ai-b.ai)||(a.hi-b.hi)||(b.dl-a.dl)).slice(0,8);
    this.lastQ=qs;this.lastN=((j&&j.total_count)||0);if(r.length)return r}
   /* IPTV'deki ad başka dilde olabilir (ör. İsveç dizisinin Almanca adı): başlık veritabanında arayıp bulunan yapımın kimliğiyle tekrar dene */
-  try{const nm=this.qname(it.k==='ep'?it.sname:it.name);const fj=await this.get('/features?'+this.qs({query:nm,type:it.k==='ep'?'tvshow':'movie'}));const F=((fj&&fj.data)||[]).slice(0,2);
+  for(const nm of this.names(it.k==='ep'?it.sname:it.name))try{const fj=await this.get('/features?'+this.qs({query:nm,type:it.k==='ep'?'tvshow':'movie'}));const F=((fj&&fj.data)||[]).slice(0,2);
    for(const f of F){const a=f.attributes||{},fid=a.feature_id||f.id;if(!fid)continue;const q=it.k==='ep'?Object.assign({parent_feature_id:fid,season_number:it.season,episode_number:it.num},base):Object.assign({id:fid},base);
     const qs=this.qs(q),j=await this.get('/subtitles?'+qs);const r=((j&&j.data)||[]).map(d=>{const a2=d.attributes||{},fl=(a2.files||[])[0]||{};return{fid:fl.file_id,rel:a2.release||fl.file_name||'',dl:a2.download_count||0,hi:!!a2.hearing_impaired,ai:!!(a2.ai_translated||a2.machine_translated),lang:normLang(a2.language)||lang}}).filter(x=>x.fid).sort((a,b)=>(a.ai-b.ai)||(a.hi-b.hi)||(b.dl-a.dl)).slice(0,8);
     this.lastQ=qs+' ('+(a.original_title||a.title||'')+')';this.lastN=((j&&j.total_count)||0);if(r.length)return r}}catch(e){}
+  
   return[]},
  async fetchSub(fid){const ck='rg-os-'+fid;try{const c=localStorage.getItem(ck);if(c)return c}catch(e){}
   const j=await this.post('/download',{file_id:fid,sub_format:'srt'});if(j.remaining!=null)this.left=j.remaining;if(!j.link)throw new Error(j.message||'İndirme bağlantısı alınamadı');
@@ -998,7 +1002,7 @@ function s2Tick(){if(!EXT2||!EXT2.cues.length||scr!=='player')return;const t=AV.
 /* üst üste binmesin: ikinci altyazı her zaman birincinin üst kenarının 8 px üstünde durur */
 function s2Pos(){const p=$('#sub'),q=$('#sub2');if(!q||q.style.display==='none')return;const cs=getComputedStyle(p),top=p.className==='p-top';
  if(top){q.style.top='';q.style.bottom='70px';return}const base=parseFloat(cs.bottom)||70,vis=p.style.display!=='none'&&p.innerHTML;q.style.top='';q.style.bottom=(base+(vis?p.offsetHeight+8:0))+'px'}
-function extStart(cues,info){extStop();EXT={cues,info,last:-2};AV.silent(true);TRK.cs=-1;scanStop();LRN=null;EXTT=setInterval(extTick,200);trkLabel()}
+function extStart(cues,info){extStop();EXT={cues,info,last:-2};if(SUBAPI){try{webapis.avplay.setSubtitlePosition(0)}catch(e){}SUBAPI=false}AV.silent(true);TRK.cs=-1;scanStop();LRN=null;EXTT=setInterval(extTick,200);trkLabel()}
 function extStop(){clearInterval(EXTT);EXTT=null;if(EXT){EXT=null;$('#sub').style.display='none'}}
 function extTick(){if(!EXT||scr!=='player')return;const t=AV.time()/1000-(pref(PK).sd||0),C=EXT.cues;let lo=0,hi=C.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(C[m].s<=t){k=m;lo=m+1}else hi=m-1}
  const idx=k>=0&&C[k].e>t?k:-1;if(idx===EXT.last)return;EXT.last=idx;subPaint(idx>=0?C[idx].t:'')}
@@ -1077,7 +1081,7 @@ function applyTracks(){extStop();OS.res=null;const pr=pref(PK),au=AV.tracks('AUD
  const ws=wantSub(),same=ws!=='off'?tx.filter(x=>tlang(x)&&lname(tlang(x))===lname(ws)):[];const ts=same.find(x=>!(MKN[x.i]&&(MKN[x.i].forced||MKN[x.i].sdh)))||same[0];
  if(ts){AV.silent(false);AV.sel('TEXT',ts.i);TRK.cs=ts.i;if(!ts.lang)LRN={i:ts.i,txt:'',n:0,verify:ws,chk:MKCHK}}
  else{AV.silent(true);if(tx.some(x=>!tlang(x)))scanStart(ws==='off'?null:ws);else if(ws!=='off')osAuto()}
- trkLabel()}
+ trkLabel();applySubOff()}
 function trkLabel(){const a=TRK.au.find(x=>x.i===TRK.ca),j=TRK.tx.findIndex(x=>x.i===TRK.cs);$('#trk').textContent=`${a?lname(a.lang)+' ses':'Varsayılan ses'}, ${EXT?lname(EXT.info.lang)+' altyazı (internet)':SC?'altyazı dilleri tanınıyor':j>=0?tname(TRK.tx[j],j)+' altyazı':'altyazı kapalı'}`}
 /* dili yazmayan altyazıları sırayla dinleyip tanı; istenen dil bulununca onu aç */
 function scanStart(want,restore,pan){scanStop();const q=TRK.tx.filter(x=>!tlang(x)).map(x=>x.i);if(!q.length)return;SC={q,want:want||null,restore:restore==null?-1:restore,pan:pan?1:0,miss:0,cur:-1,txt:'',n:0,t:null,t0:Date.now()};$('#sub').style.display='none';AV.silent(false);scanNext();trkLabel()}
@@ -1092,7 +1096,10 @@ function subLearn(tx){tx=tx&&subClean(tx);if(SC){if(!tx)return true;const nt=Str
    if(L.verify&&lname(g)!==lname(L.verify)){if(L.chk){const pr0=pref(PK);delete pr0.mk;pr0.mkx=2;savePF();MKN={};MKOK=false;TLD={}}$('#sub').style.display='none';AV.silent(true);TRK.cs=-1;scanStart(L.verify);return true}}}
  return false}
 const subClean=t=>String(t||'').replace(/\{\\[^}]*\}/g,'').replace(/\\[Nn]/g,'\n').replace(/\\h/g,' ').replace(/<[^>]+>/g,'').trim();
-function showSub(tx,d){if(SC&&tx)SC.lastTx=String(tx).trim();if(scr==='player'&&subLearn(tx))return;if(EXT||TRK.cs<0)return;const sd=scr==='player'?(pref(PK).sd||0):0;if(sd>0){setTimeout(()=>{if(!EXT&&TRK.cs>=0)showSub0(tx,d)},sd*1000);return}showSub0(tx,d)}
+let SUBAPI=false;
+/* dosyadaki altyazıyı TV oynatıcısının kendisi kaydırır: iki yöne de çalışır, gecikme ile titremez */
+function applySubOff(){SUBAPI=false;if(!isTV||EXT||scr!=='player')return;const n=pref(PK).sd||0;try{webapis.avplay.setSubtitlePosition(Math.round(n*1000));SUBAPI=true}catch(e){SUBAPI=false}}
+function showSub(tx,d){if(SC&&tx)SC.lastTx=String(tx).trim();if(scr==='player'&&subLearn(tx))return;if(EXT||TRK.cs<0)return;const sd=scr==='player'&&!SUBAPI?(pref(PK).sd||0):0;if(sd>0){setTimeout(()=>{if(!EXT&&TRK.cs>=0)showSub0(tx,d)},sd*1000);return}showSub0(tx,d)}
 function showSub0(tx,d){const el=$('#sub'),pr=pref(PK);clearTimeout(subT);if(!tx){el.style.display='none';s2Pos();return}setTimeout(s2Pos,0);
  el.innerHTML=esc(subClean(tx)).replace(/\n/g,'<br>');el.style.display='block';el.className='p-'+pr.pos;el.style.fontSize={s:'22px',m:'28px',l:'36px'}[pr.size];el.style.color=pr.color;
  el.style.background={none:'transparent',semi:'rgba(0,0,0,.55)',box:'#000'}[pr.bg];el.style.textShadow=pr.bg==='none'?'0 2px 6px #000,0 0 2px #000':'none';subT=setTimeout(()=>el.style.display='none',Math.max(1200,+d||3000))}
@@ -1134,8 +1141,9 @@ function pick(k,v){const pk=panLive?'l:'+LV.id:PK,pr=pref(pk);
  if(k==='s2'){pr.s2=v;savePF();if(v==='off'){s2Stop();osd('İkinci altyazı kapalı')}else s2Start(v);return drawPan()}
  if(k==='audio'){const t=TRK.au.find(x=>String(x.i)===v);if(t){AV.sel('AUDIO',t.i);TRK.ca=t.i;pr.a=t.lang;ppSync()}}
  else if(k==='os'){if(v==='find'){osFind(false);drawPan();return focus($('#pan [data-k="os"]'))}const x=(OS.res||[]).find(r=>String(r.fid)===v);if(x)osUse(x,false);return}
- else if(k==='sd'){const was=pr.sd||0;let n=v==='0'?0:Math.round((was+(+v))*10)/10;n=Math.max(-10,Math.min(10,n));if(n<0&&!EXT){osd('Dosyadaki altyazı yalnızca geciktirilebilir; öne almak internet altyazısında çalışır');n=0}pr.sd=n;if(EXT)EXT.last=-2;savePF();drawPan();return focus($(`#pan [data-k="sd"][data-v="${v}"]`))}
- else if(k==='sub'){extStop();pr.os=null;scanStop();LRN=null;if(v==='-1'){AV.silent(true);TRK.cs=-1;pr.s='off';$('#sub').style.display='none'}else{const t=TRK.tx.find(x=>String(x.i)===v);if(t){AV.silent(false);AV.sel('TEXT',t.i);ppSync();TRK.cs=t.i;if(panLive)pr.s=t.lang;else{const l=tlang(t);if(l)pr.s=l;else LRN={i:t.i,txt:'',n:0,setPref:1}}}}}
+ else if(k==='sd'){const was=pr.sd||0;let n=v==='0'?0:Math.round((was+(+v))*10)/10;n=Math.max(-10,Math.min(10,n));pr.sd=n;applySubOff();if(n<0&&!EXT&&!SUBAPI){osd('Dosyadaki altyazı bu TV\'de yalnızca geciktirilebilir');n=0;pr.sd=0}if(EXT)EXT.last=-2;savePF();
+  {const ob=$(`#pan [data-k="sd"][data-v="${v}"]`),nt=ob&&ob.parentElement.previousElementSibling&&ob.parentElement.previousElementSibling.querySelector('.pnote');if(nt)nt.textContent='Şu an: '+(n>0?'+':'')+n.toFixed(1)+' sn'+(n?(n>0?' (geç gösteriliyor)':' (erken gösteriliyor)'):'');else{drawPan();focus($(`#pan [data-k="sd"][data-v="${v}"]`))}}osd('Altyazı: '+(n>0?'+':'')+n.toFixed(1)+' sn');return}
+ else if(k==='sub'){extStop();pr.os=null;scanStop();LRN=null;if(v==='-1'){AV.silent(true);TRK.cs=-1;pr.s='off';$('#sub').style.display='none'}else{const t=TRK.tx.find(x=>String(x.i)===v);if(t){AV.silent(false);AV.sel('TEXT',t.i);ppSync();applySubOff();TRK.cs=t.i;if(panLive)pr.s=t.lang;else{const l=tlang(t);if(l)pr.s=l;else LRN={i:t.i,txt:'',n:0,setPref:1}}}}}
  else if(k==='fit'){pr.fit=+v;AV.mode(+v===1)}
  else if(k==='hls'){pr.hls=+v;savePF();drawPan();tuneLive(LV,true);return focus($(`#pan [data-k="${k}"][data-v="${v}"]`))}
  else if(k==='sleep'){ST.sleepSel=+v;clearTimeout(SLEEP);if(+v)SLEEP=setTimeout(()=>{exit();toast('Uyku zamanlayıcısı','Yayın kapatıldı.')},+v*60000)}
