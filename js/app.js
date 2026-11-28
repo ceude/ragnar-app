@@ -759,7 +759,9 @@ function rowScroll(e,beh){const rw=e.parentElement,box=rw&&rw.classList.contains
  if(tx!=null)try{rw.scrollTo({left:Math.max(0,Math.round(tx)),behavior:beh})}catch(x){rw.scrollLeft=tx}return true}
 const tail=(e,n)=>{let c=0,x=e;while(c<n&&(x=x.nextElementSibling))c++;return c};
 function focus(e){if(!e)return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,#exitov,#pad'))return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae!==e)ae.blur();cur&&cur.classList.remove('fx');cur=e;e.classList.add('fx');const now=Date.now(),beh=REP||ST.anim===1||now-KT<260?'auto':'smooth';KT=now;rowScroll(e,beh)||(()=>{try{e.scrollIntoView({block:'nearest',inline:'nearest',behavior:beh})}catch(x){}})();
- {const vw=e.closest('#view');if(vw&&!e.closest('.row')&&vw.querySelector('[data-f]')===e){let p=e.parentElement;while(p&&p!==vw.parentElement){if(p.scrollTop)p.scrollTop=0;p=p.parentElement}}}
+ /* yukarı çıkarken: odak kaydırılan alanın en üst satırına geldiyse alanı tamamen başa al (başlıklar ve üstteki kartlar görünsün) */
+ {const vw=e.closest('#view');if(vw){const er=e.getBoundingClientRect();let p=e.parentElement;while(p&&p!==vw.parentElement){if(p.scrollTop>0&&p.scrollHeight>p.clientHeight+2&&!p.classList.contains('row')){let first=null;for(const x of p.querySelectorAll('[data-f]')){if(x.offsetParent){first=x;break}}
+  if(first&&first.getBoundingClientRect().top>=er.top-6){try{p.scrollTo({top:0,behavior:beh})}catch(x){p.scrollTop=0}}}p=p.parentElement}}}
  if(scr==='app'&&!PAD&&e.parentElement&&e.parentElement.classList.contains('row'))rinfo(e);
  if(scr!=='app'||PAD)return;const so=!!e.closest('#side');if(so)$('#catov').classList.remove('on');$('#side').classList.toggle('open',so);$('#app').classList.toggle('sopen',so);const d=e.dataset;
  if(d.pv)miniDraw(REG.get(d.key));
@@ -769,6 +771,8 @@ function focus(e){if(!e)return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,
  if(CTX.length>LCN&&e.parentElement&&e.parentElement.id==='chl'&&tail(e,7)<7){e.parentElement.insertAdjacentHTML('beforeend',CTX.slice(LCN,LCN+40).map(lcc).join(''));LCN+=40}
  if(GRID&&e.parentElement&&e.parentElement.id==='vg'){if(tail(e,13)<13)gridMore();gridTrim(e)}}
 function move(d){if(!cur||!cur.isConnected)return focus(vis()[0]);
+ /* arama ızgarasının en üst satırında yukarı: varsa üstteki filtre çiplerine, yoksa yerinde kal (klavyeye kaymasın) */
+ if(d==='u'&&cur.closest('#sres .sgrid')){const r=cur.getBoundingClientRect(),g=cur.closest('.sgrid');if(![...g.querySelectorAll('[data-f]')].some(x=>x.getBoundingClientRect().bottom<=r.top+4)){const ch=$('#sres .sfil .chip.sel')||$('#sres .sfil [data-f]');if(ch)return focus(ch);try{$('#sres').scrollTo({top:0,behavior:'smooth'})}catch(x){}return}}
  if(d==='l'&&scr==='app'&&cur.classList.contains('key')&&cur.closest('.kb')){const K=[...cur.parentElement.children],r0=cur.getBoundingClientRect();
   const leftKey=K.some(k=>{if(k===cur)return false;const r=k.getBoundingClientRect();return r.right<=r0.left+4&&Math.abs((r.top+r.bottom)/2-(r0.top+r0.bottom)/2)<r0.height*0.6});
   if(!leftKey){if(Date.now()-(move.kbEdge||0)>900){move.kbEdge=Date.now();cur.classList.add('edge');setTimeout(()=>cur&&cur.classList.remove('edge'),350);return}move.kbEdge=0}}
