@@ -382,6 +382,7 @@ V.settings=()=>{const u=ACC.ui||{},ex=+u.exp_date?new Date(+u.exp_date*1000):nul
  <div class="set" data-f data-act="cats" data-t="live">Kategorileri düzenle<span>Canlı TV, filmler, diziler ›</span></div>
  <div class="set" data-f data-act="reload">Listeyi yenile<span>Yeni eklenenleri getir ›</span></div>
  ${SET.map(([k,n,o])=>`<div class="set" data-f data-act="set" data-k="${k}">${n}<span>‹ ${o[ST[k]||0]} ›</span></div>`).join('')}
+ <div class="set" data-f data-act="deepl">Altyazı çevirisi (DeepL)<span>${ST.deepl?'Bağlı · anahtarı değiştir ›':'Bağlı değil · bağla ›'}</span></div>
  <div class="set" data-f data-act="nav" data-v="hue">Philips Hue ışıkları<span>${ST.hue&&ST.hue.u?esc('Bağlı'+(ST.hue.gname?' · '+ST.hue.gname:'')):'Bağlı değil'} ›</span></div>
  <div class="set" data-f data-act="pinchg">PIN kodunu değiştir<span>›</span></div>
  <div class="set" data-f data-act="diag">Son hatalar<span>Sorun bildirmek için ›</span></div>`};
@@ -758,7 +759,7 @@ function rowScroll(e,beh){const rw=e.parentElement,box=rw&&rw.classList.contains
  const rr=rw.getBoundingClientRect(),er=e.getBoundingClientRect(),zx=rr.width/(rw.clientWidth||1)||1;let tx=null;if(er.left<rr.left+4)tx=rw.scrollLeft+(er.left-rr.left)/zx-24;else if(er.right>rr.right-4)tx=rw.scrollLeft+(er.right-rr.right)/zx+24;
  if(tx!=null)try{rw.scrollTo({left:Math.max(0,Math.round(tx)),behavior:beh})}catch(x){rw.scrollLeft=tx}return true}
 const tail=(e,n)=>{let c=0,x=e;while(c<n&&(x=x.nextElementSibling))c++;return c};
-function focus(e){if(!e)return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,#exitov,#pad'))return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae!==e)ae.blur();cur&&cur.classList.remove('fx');cur=e;e.classList.add('fx');const now=Date.now(),beh=REP||ST.anim===1||now-KT<260?'auto':'smooth';KT=now;rowScroll(e,beh)||(()=>{try{e.scrollIntoView({block:'nearest',inline:'nearest',behavior:beh})}catch(x){}})();
+function focus(e){if(!e)return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,#exitov,#pad,#kov'))return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae!==e)ae.blur();cur&&cur.classList.remove('fx');cur=e;e.classList.add('fx');const now=Date.now(),beh=REP||ST.anim===1||now-KT<260?'auto':'smooth';KT=now;rowScroll(e,beh)||(()=>{try{e.scrollIntoView({block:'nearest',inline:'nearest',behavior:beh})}catch(x){}})();
  /* yukarı çıkarken: odak kaydırılan alanın en üst satırına geldiyse alanı tamamen başa al (başlıklar ve üstteki kartlar görünsün) */
  {const vw=e.closest('#view');if(vw){const er=e.getBoundingClientRect();let p=e.parentElement;while(p&&p!==vw.parentElement){if(p.scrollTop>0&&p.scrollHeight>p.clientHeight+2&&!p.classList.contains('row')){let first=null;for(const x of p.querySelectorAll('[data-f]')){if(x.offsetParent){first=x;break}}
   if(first&&first.getBoundingClientRect().top>=er.top-6){try{p.scrollTo({top:0,behavior:beh})}catch(x){p.scrollTop=0}}}p=p.parentElement}}}
@@ -1009,15 +1010,50 @@ function extTick(){if(!EXT||scr!=='player')return;const t=AV.time()/1000-(pref(P
 function subPaint(tx){const el=$('#sub'),pr=pref(PK);if(!tx){el.style.display='none';s2Pos();return}setTimeout(s2Pos,0);
  el.innerHTML=esc(subClean(tx)).replace(/\n/g,'<br>');el.style.display='block';el.className='p-'+pr.pos;el.style.fontSize={s:'22px',m:'28px',l:'36px'}[pr.size];el.style.color=pr.color;
  el.style.background={none:'transparent',semi:'rgba(0,0,0,.55)',box:'#000'}[pr.bg];el.style.textShadow=pr.bg==='none'?'0 2px 6px #000,0 0 2px #000':'none'}
-async function osAuto(){const pr=pref(PK);if(!OS.on()||!PL)return;if(pr.s2&&pr.s2!=='off'&&!EXT2)setTimeout(()=>{if(PL&&!EXT2)s2Start(pr.s2)},1500);if(pr.os){const me=PL;OS.fetchSub(pr.os).then(tx=>{if(PL!==me)return;const c=parseSrt(tx);if(c.length){extStart(c,{fid:pr.os,lang:wantSub(),rel:''});osd(lname(wantSub())+' altyazı internetten eklendi')}}).catch(()=>osFind(true));return}osFind(true)}
+async function osAuto(){const pr=pref(PK);if(!OS.on()||!PL)return;if(pr.s2&&pr.s2!=='off'&&!EXT2)setTimeout(()=>{if(PL&&!EXT2)s2Start(pr.s2)},1500);if(pr.os&&pr.osid&&PL&&pr.osid!==PL.id)pr.os=null;if(pr.os&&String(pr.os).indexOf('tr:')===0){const c=mtLoad(String(pr.os).slice(3));if(c&&c.length){mtShow(c,String(pr.os).slice(3));osd('Türkçe çeviri yüklendi');return}pr.os=null}
+ if(pr.os){const me=PL;OS.fetchSub(pr.os).then(tx=>{if(PL!==me)return;const c=parseSrt(tx);if(c.length){extStart(c,{fid:pr.os,lang:wantSub(),rel:''});osd(lname(wantSub())+' altyazı internetten eklendi')}}).catch(()=>osFind(true));return}osFind(true)}
 async function osFind(auto){if(!OS.on()||OS.busy||!PL||PL.k==='live')return;OS.busy=true;const me=PL,ws=wantSub(),lang=ws==='off'?'tur':ws;
  try{OS.fb=null;const r=await OS.search(PL,lang);if(PL!==me)return;OS.res=r;LOG.add('info','İnternette altyazı arandı',{dil:lang,sonuc:r.length,otomatik:!!auto,sorgu:OS.lastQ||'',toplam:OS.lastN});
-  if(!r.length&&lang!=='eng'){const r2=await OS.search(PL,'eng');if(PL!==me)return;if(r2.length){OS.res=r2;OS.fb=lang;LOG.add('info','İngilizce yedek altyazı bulundu',{sonuc:r2.length,sorgu:OS.lastQ||''});if(auto)await osUse(r2[0],true);return}}
+  if(!r.length&&lang!=='eng'){const r2=await OS.search(PL,'eng');if(PL!==me)return;if(r2.length){OS.res=r2;OS.fb=lang;LOG.add('info','İngilizce yedek altyazı bulundu',{sonuc:r2.length,sorgu:OS.lastQ||''});if(auto){if(pref(PK).mt&&ST.deepl&&lang==='tur')await mtRun(r2[0],true);else await osUse(r2[0],true)}return}}
   if(!r.length){LOG.add('info','İnternette altyazı yok',{dil:lang,sorgu:OS.lastQ||''});if(!auto)osd('İnternette '+lname(lang)+(lang!=='eng'?' ve İngilizce':'')+' altyazı bulunamadı');return}
   if(auto)await osUse(r[0],true)}catch(e){LOG.add('warn','İnternet altyazısı hatası: '+e.message,{});if(!auto)osd('Altyazı aranamadı: '+e.message)}
  finally{OS.busy=false;panRefresh()}}
+/* ===== DeepL: İngilizce altyazıyı Türkçeye çevirir. Anahtar sadece bu TV'de (ST.deepl) saklanır, koda yazılmaz ===== */
+const DL={base(k){return/:fx$/.test(k||'')?'https://api-free.deepl.com':'https://api.deepl.com'},
+ async req(path,body,key){const k=key||ST.deepl;for(let n=0;n<3;n++){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);let r;
+  try{r=await fetch(this.base(k)+path,{method:body?'POST':'GET',headers:{Authorization:'DeepL-Auth-Key '+k,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:c.signal})}finally{clearTimeout(t)}
+  if(r.status===429||r.status>=500){await new Promise(z=>setTimeout(z,1500*(n+1)));continue}
+  if(r.status===456)throw new Error('Bu ayki DeepL çeviri hakkı doldu');if(r.status===403)throw new Error('DeepL anahtarı geçersiz');if(!r.ok)throw new Error('DeepL '+r.status);return await r.json()}throw new Error('DeepL şu an yoğun, biraz sonra tekrar dene')},
+ usage(k){return this.req('/v2/usage',null,k)},
+ async tr(texts,onp){const out=[];for(let i=0;i<texts.length;i+=50){const j=await this.req('/v2/translate',{text:texts.slice(i,i+50),source_lang:'EN',target_lang:'TR',split_sentences:'nonewlines',preserve_formatting:true});
+  (j.translations||[]).forEach(x=>out.push(x.text));if(onp)onp(Math.min(100,Math.round((i+50)/texts.length*100)))}return out}};
+const MTX={busy:false,p:0};
+function mtLoad(fid){try{const v=JSON.parse(localStorage.getItem('rg-tr-'+fid)||'null');return Array.isArray(v)?v.map(x=>({s:x[0],e:x[1],t:x[2]})):null}catch(e){return null}}
+function mtSave(fid,c){try{const ix=JSON.parse(localStorage.getItem('rg-tr-idx')||'[]').filter(x=>x!==fid);ix.push(fid);while(ix.length>8)localStorage.removeItem('rg-tr-'+ix.shift());
+ localStorage.setItem('rg-tr-'+fid,JSON.stringify(c.map(x=>[x.s,x.e,x.t])));localStorage.setItem('rg-tr-idx',JSON.stringify(ix))}catch(e){}}
+function mtShow(c,fid){extStart(c,{fid:'tr:'+fid,lang:'tur',rel:'DeepL makine çevirisi',mt:1});const pr=pref(PK);pr.mt=1;pr.os='tr:'+fid;pr.osid=PL&&PL.id;savePF();panRefresh()}
+async function mtRun(x,auto){if(MTX.busy||!ST.deepl||!x)return;const me=PL,fid=x.fid;const c0=mtLoad(fid);if(c0&&c0.length){mtShow(c0,fid);return osd('Türkçe çeviri yüklendi')}
+ MTX.busy=true;MTX.p=0;panRefresh();osd('İngilizce altyazı Türkçeye çevriliyor…',true);const t0=Date.now();
+ try{const tx=await OS.fetchSub(fid);if(PL!==me)return;const c=parseSrt(tx);if(!c.length)throw new Error('Altyazı dosyası okunamadı');
+  const out=await DL.tr(c.map(q=>subClean(q.t).replace(/\n+/g,' ')),p=>{MTX.p=p;if(scr==='player')osd('Türkçeye çevriliyor… %'+p,true)});if(PL!==me)return;
+  const c2=c.map((q,i)=>({s:q.s,e:q.e,t:out[i]||q.t}));mtSave(fid,c2);mtShow(c2,fid);osd('Türkçe çeviri hazır (makine çevirisi)');
+  LOG.add('info','Altyazı DeepL ile çevrildi',{satir:c.length,karakter:c.reduce((a,q)=>a+q.t.length,0),sn:Math.round((Date.now()-t0)/1000),otomatik:!!auto})}
+ catch(e){osd('Çeviri yapılamadı: '+e.message);LOG.add('warn','DeepL çeviri hatası: '+e.message,{})}finally{MTX.busy=false;panRefresh()}}
+/* telefondan anahtar: TV'de kod ve QR, telefonda anahtarı yapıştırma sayfası (eşleştirme altyapısı) */
+const KEYP={on:false,code:null,secret:null,t:null,back:null,
+ async start(){this.stop(true);this.back=cur;this.on=true;$('#kov').classList.add('on');$('#kst').textContent='Kod alınıyor…';$('#kcode').textContent='';$('#kqr').innerHTML='';focus($('#kov [data-f]'));
+  const n=new Uint32Array(PAIR.rnd(4).buffer)[0],code=String(100000+n%900000),secret=[...PAIR.rnd(18)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  let ok=false;try{ok=await PAIR.rpc('ragnar_pair_create',{p_code:code,p_secret:secret})}catch(e){}if(!this.on)return;if(!ok){$('#kst').textContent='Kod alınamadı, tekrar deneniyor…';this.t=setTimeout(()=>this.on&&this.start(),3000);return}
+  this.code=code;this.secret=secret;this.exp=Date.now()+9.5*60000;const url='https://ceude.github.io/ragnar-app/key/?c='+code;$('#kcode').textContent=code.slice(0,3)+' '+code.slice(3);$('#kst').textContent='Telefonda anahtar bekleniyor…';
+  needQR(()=>{try{$('#kqr').innerHTML=qrSvg(url)}catch(e){}});this.poll()},
+ poll(){clearTimeout(this.t);this.t=setTimeout(async()=>{if(!this.on)return;if(Date.now()>this.exp)return this.start();let p=null;try{p=await PAIR.rpc('ragnar_pair_take',{p_code:this.code,p_secret:this.secret})}catch(e){}
+  if(!this.on)return;if(!p)return this.poll();let o={};try{o=JSON.parse(p)}catch(e){}const k=String(o.deepl||'').trim();if(!k){$('#kst').textContent='Anahtar boş geldi, tekrar gönder.';return this.start()}
+  $('#kst').textContent='Anahtar deneniyor…';try{const u=await DL.usage(k);ST.deepl=k;saveST();const left=Math.max(0,(u.character_limit||0)-(u.character_count||0));this.stop();
+   toast('DeepL bağlandı','Bu ay kalan çeviri hakkı: '+left.toLocaleString('tr-TR')+' karakter. Altyazı panelinde "İngilizceyi Türkçeye çevir" seçeneği çıkacak.','',7000);LOG.add('info','DeepL bağlandı',{kalan:left});if(cv==='settings')render('settings',null,false)}
+  catch(e){$('#kst').textContent=e.message+'. Doğru anahtarı tekrar gönder.';LOG.add('warn','DeepL anahtarı denenemedi: '+e.message,{});this.start()}},2500)},
+ stop(keep){clearTimeout(this.t);if(!this.on)return;this.on=false;$('#kov').classList.remove('on');if(!keep&&this.back&&this.back.isConnected)focus(this.back)}};
 async function osUse(x,auto){const me=PL;try{const tx=await OS.fetchSub(x.fid);if(PL!==me)return;const c=parseSrt(tx);if(!c.length)throw new Error('Altyazı dosyası okunamadı');
-  extStart(c,x);pref(PK).os=x.fid;savePF();osd(lname(x.lang)+' altyazı internetten eklendi'+(OS.left!=null&&OS.left<3?' (bugün '+OS.left+' indirme hakkı kaldı)':''));panRefresh()}
+  extStart(c,x);pref(PK).os=x.fid;pref(PK).osid=PL&&PL.id;pref(PK).mt=0;savePF();osd(lname(x.lang)+' altyazı internetten eklendi'+(OS.left!=null&&OS.left<3?' (bugün '+OS.left+' indirme hakkı kaldı)':''));panRefresh()}
  catch(e){osd('Altyazı indirilemedi: '+e.message);LOG.add('warn','İnternet altyazısı indirilemedi: '+e.message,{})}}
 
 /* MKV dosyasının başındaki parça listesinden altyazı dillerini oku (yayın açılmadan önce, tek kısa istek) */
@@ -1082,7 +1118,7 @@ function applyTracks(){extStop();OS.res=null;const pr=pref(PK),au=AV.tracks('AUD
  if(ts){AV.silent(false);AV.sel('TEXT',ts.i);TRK.cs=ts.i;if(!ts.lang)LRN={i:ts.i,txt:'',n:0,verify:ws,chk:MKCHK}}
  else{AV.silent(true);if(tx.some(x=>!tlang(x)))scanStart(ws==='off'?null:ws);else if(ws!=='off')osAuto()}
  trkLabel();applySubOff()}
-function trkLabel(){const a=TRK.au.find(x=>x.i===TRK.ca),j=TRK.tx.findIndex(x=>x.i===TRK.cs);$('#trk').textContent=`${a?lname(a.lang)+' ses':'Varsayılan ses'}, ${EXT?lname(EXT.info.lang)+' altyazı (internet)':SC?'altyazı dilleri tanınıyor':j>=0?tname(TRK.tx[j],j)+' altyazı':'altyazı kapalı'}`}
+function trkLabel(){const a=TRK.au.find(x=>x.i===TRK.ca),j=TRK.tx.findIndex(x=>x.i===TRK.cs);$('#trk').textContent=`${a?lname(a.lang)+' ses':'Varsayılan ses'}, ${EXT?lname(EXT.info.lang)+(EXT.info.mt?' altyazı (makine çevirisi)':' altyazı (internet)'):SC?'altyazı dilleri tanınıyor':j>=0?tname(TRK.tx[j],j)+' altyazı':'altyazı kapalı'}`}
 /* dili yazmayan altyazıları sırayla dinleyip tanı; istenen dil bulununca onu aç */
 function scanStart(want,restore,pan){scanStop();const q=TRK.tx.filter(x=>!tlang(x)).map(x=>x.i);if(!q.length)return;SC={q,want:want||null,restore:restore==null?-1:restore,pan:pan?1:0,miss:0,cur:-1,txt:'',n:0,t:null,t0:Date.now()};$('#sub').style.display='none';AV.silent(false);scanNext();trkLabel()}
 function panRefresh(){if(scr==='player'&&!$('#pan').classList.contains('hide')&&!panLive){const f=cur&&cur.dataset.k?`#pan [data-k="${cur.dataset.k}"][data-v="${cur.dataset.v}"]`:null;drawPan();focus((f&&$(f))||$('#pan [data-f]'))}}
@@ -1131,6 +1167,7 @@ function drawPan(){const k=panLive?'l:'+LV.id:PK,pr=pref(k),au=TRK.au,tx=TRK.tx;
  const subNote=!panLive&&!MKOK&&!EXT&&tx.some(x=>!tlang(x));
  g.push([subNote?'Altyazı<small class="pnote">Altyazıların dilini tanımak için ekranda konuşma geçmesi gerekiyor; adlar izledikçe dolar.</small>':'Altyazı','sub',[[-1,'Kapalı'],...tx.map((x,j)=>[x.i,panLive?(x.lang?lname(x.lang):'Altyazı '+(j+1)):tname(x,j)+(SC&&!tlang(x)?' (tanınıyor)':'')])],SC?SC.restore:TRK.cs]);
  if(!panLive&&OS.on()){const R=OS.res;g.push(['İnternetten altyazı'+(OS.busy?'<small class="pnote">Aranıyor…</small>':R&&!R.length?'<small class="pnote">Bu içerik için bulunamadı.</small>':OS.fb?'<small class="pnote">'+lname(OS.fb)+' bulunamadı, İngilizce seçenekler gösteriliyor.</small>':''),'os',R&&R.length?R.map(x=>[x.fid,lname(x.lang)+(x.hi?' (işitme engelli)':'')+(x.ai?' (makine çevirisi)':''),(x.rel||'').slice(0,46)+' · '+x.dl+' indirme']):[['find',OS.busy?'Aranıyor…':(lname(wantSub()==='off'?'tur':wantSub())+' altyazı ara')]],EXT?EXT.info.fid:null])}
+ if(!panLive&&OS.on()&&OS.res&&OS.res.some(x=>x.lang==='eng'))g.push(['Türkçeye çevir<small class="pnote">'+(!ST.deepl?'İngilizce altyazıyı makine çevirisiyle Türkçeye çevirmek için önce DeepL anahtarını bağla.':MTX.busy?'Çevriliyor… %'+MTX.p:EXT&&EXT.info.mt?'Şu an DeepL makine çevirisi gösteriliyor. Bu dizinin sonraki bölümlerinde kendiliğinden çevrilir.':'İngilizce altyazı DeepL ile Türkçeye çevrilir; bölüm başına birkaç saniye sürer.')+'</small>','mt',[[ST.deepl?'go':'key',!ST.deepl?'DeepL anahtarını bağla':MTX.busy?'Çevriliyor…':'İngilizceyi Türkçeye çevir']],null]);
  if(!panLive&&OS.on()&&(isDeAudio()||(pr.s2&&pr.s2!=='off'))){g.push(['İkinci altyazı<small class="pnote">'+(EXT2&&EXT2.busy?'Aranıyor…':'Almanca seste iki altyazı birlikte: ikinci altyazı internetten gelir, sarı renkte birincinin hemen üstünde durur.')+'</small>','s2',[['off','Kapalı'],['tur','Türkçe'],['deu','Almanca'],['eng','İngilizce']],pr.s2||'off'])}
  if(!panLive){const sd=pref(PK).sd||0;g.push(['Altyazı zamanlaması<small class="pnote">Şu an: '+(sd>0?'+':'')+sd.toFixed(1)+' sn'+(sd?(sd>0?' (geç gösteriliyor)':' (erken gösteriliyor)'):'')+'</small>','sd',[['-0.5','− 0,5 sn'],['0','Sıfırla'],['0.5','+ 0,5 sn']],null])}
  if(!panLive){g.push(['Boyut','size',[['s','Küçük'],['m','Orta'],['l','Büyük']],pr.size],['Renk','color',[['#fff'],['#ffd84a'],['#7fdcff'],['#b6f08a']],pr.color],['Arka plan','bg',[['none','Yok'],['semi','Yarı saydam'],['box','Kutu']],pr.bg],['Konum','pos',[['alt','Alt'],['mid','Yukarı'],['top','Üst']],pr.pos])}
@@ -1138,6 +1175,7 @@ function drawPan(){const k=panLive?'l:'+LV.id:PK,pr=pref(k),au=TRK.au,tx=TRK.tx;
  $('#pan').innerHTML=`<div class="btn sm" data-f data-act="panx" style="float:right">Kapat</div><h2>${panLive?'Kanal ayarları':'Ses ve altyazı'}</h2><small>Seçimlerin bu ${panLive?'kanal':PL&&PL.k==='ep'?'dizi':'film'} için hatırlanır</small>`+g.map(([t,k,o,sel])=>`<div class="lbl">${t}</div><div class="${k==='audio'||k==='os'||k==='sub'&&o.length>3?'':'opts'}">${o.map(x=>{const s=String(x[0])===String(sel)?' sel':'';
   return k==='audio'||k==='os'&&x[2]?`<div class="op au${s}" data-f data-k="${k}" data-v="${x[0]}"><span>${esc(x[1])}</span><small>${esc(x[2]||'')}</small></div>`:k==='color'?`<div class="op sw${s}" data-f data-k="${k}" data-v="${x[0]}" style="background:${x[0]}"></div>`:`<div class="op${s}${k==='sub'&&o.length>3?' au':''}" data-f data-k="${k}" data-v="${x[0]}">${esc(x[1])}</div>`}).join('')}</div>`).join('')}
 function pick(k,v){const pk=panLive?'l:'+LV.id:PK,pr=pref(pk);
+ if(k==='mt'){if(v==='key'){KEYP.start();return}if(v==='go'){const x=(OS.res||[]).find(r=>r.lang==='eng');if(x)mtRun(x,false);return}return}
  if(k==='s2'){pr.s2=v;savePF();if(v==='off'){s2Stop();osd('İkinci altyazı kapalı')}else s2Start(v);return drawPan()}
  if(k==='audio'){const t=TRK.au.find(x=>String(x.i)===v);if(t){AV.sel('AUDIO',t.i);TRK.ca=t.i;pr.a=t.lang;ppSync()}}
  else if(k==='os'){if(v==='find'){osFind(false);drawPan();return focus($('#pan [data-k="os"]'))}const x=(OS.res||[]).find(r=>String(r.fid)===v);if(x)osUse(x,false);return}
@@ -1312,6 +1350,8 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'catall':{const goC=()=>{$('#catov').classList.remove('on');if(d.t==='live'){return loadCat('live',d.c).then(()=>focus($('#chl [data-f]')||$(`#catl [data-c="${CSS.escape(d.c)}"]`)))}return render('cat',{t:d.t,c:d.c,n:d.n})};if(d.ad&&pinOn()&&!UNL)return pad('pin',goC);return goC()}
  case'open':if(!it)return;if(it.k==='live')return openLive(d.key);return render('detail',d.key);
  case'playv':return openPlayer(it);
+ case'deepl':return KEYP.start();
+ case'kclose':return KEYP.stop();
  case'playv0':return openPlayer(it,0);
  case'deps':if(SEAS)SEAS.cur=SEAS.cur||+SEAS.ss[0];return render('eps',d.key);
  case'playe':return ensureEps(it).then(()=>openPlayer(it));
@@ -1411,6 +1451,7 @@ addEventListener('keydown',e=>{REP=e.repeat;LASTK=Date.now();if($('#ss')){e.prev
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m)return focus(m==='l'||m==='r'?[...$('#toast').querySelectorAll('[data-f]')].find(x=>x!==cur)||cur:cur);if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
  if(PAD){if(dg)return padKey(dg);if(b)return closePad();if(m)return move(m);if(kc===13&&!e.repeat)return ok(cur);return}
+ if(KEYP.on){if(b)return KEYP.stop();if(m)return;if(kc===13)return ok(cur);return}
  if($('#exitov').classList.contains('on')){if(b)return ok($('[data-act=noquit]'));if(m)return move(m);if(kc===13)return ok(cur);return}
  if(kc===13&&e.repeat)return;
  if(scr==='live'&&dg&&!$('#epg').classList.contains('on')){pad('ch',c=>tuneLive(c));return padKey(dg)}
