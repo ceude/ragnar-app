@@ -967,6 +967,11 @@ const OS={res:null,busy:false,left:null,
   else{if(id.tmdb)tries.push(Object.assign({tmdb_id:id.tmdb},base));const y=(String(it.name).match(/\((\d{4})\)/)||[])[1]||id.year;tries.push(Object.assign({query:this.qname(it.name),type:'movie'},base,y?{year:y}:{}))}
   for(const q of tries){const qs=this.qs(q);const j=await this.get('/subtitles?'+qs);const r=((j&&j.data)||[]).map(d=>{const a=d.attributes||{},f=(a.files||[])[0]||{};return{fid:f.file_id,rel:a.release||f.file_name||'',dl:a.download_count||0,hi:!!a.hearing_impaired,ai:!!(a.ai_translated||a.machine_translated),lang:normLang(a.language)||lang}}).filter(x=>x.fid).sort((a,b)=>(a.ai-b.ai)||(a.hi-b.hi)||(b.dl-a.dl)).slice(0,8);
    this.lastQ=qs;this.lastN=((j&&j.total_count)||0);if(r.length)return r}
+  /* IPTV'deki ad başka dilde olabilir (ör. İsveç dizisinin Almanca adı): başlık veritabanında arayıp bulunan yapımın kimliğiyle tekrar dene */
+  try{const nm=this.qname(it.k==='ep'?it.sname:it.name);const fj=await this.get('/features?'+this.qs({query:nm,type:it.k==='ep'?'tvshow':'movie'}));const F=((fj&&fj.data)||[]).slice(0,2);
+   for(const f of F){const a=f.attributes||{},fid=a.feature_id||f.id;if(!fid)continue;const q=it.k==='ep'?Object.assign({parent_feature_id:fid,season_number:it.season,episode_number:it.num},base):Object.assign({id:fid},base);
+    const qs=this.qs(q),j=await this.get('/subtitles?'+qs);const r=((j&&j.data)||[]).map(d=>{const a2=d.attributes||{},fl=(a2.files||[])[0]||{};return{fid:fl.file_id,rel:a2.release||fl.file_name||'',dl:a2.download_count||0,hi:!!a2.hearing_impaired,ai:!!(a2.ai_translated||a2.machine_translated),lang:normLang(a2.language)||lang}}).filter(x=>x.fid).sort((a,b)=>(a.ai-b.ai)||(a.hi-b.hi)||(b.dl-a.dl)).slice(0,8);
+    this.lastQ=qs+' ('+(a.original_title||a.title||'')+')';this.lastN=((j&&j.total_count)||0);if(r.length)return r}}catch(e){}
   return[]},
  async fetchSub(fid){const ck='rg-os-'+fid;try{const c=localStorage.getItem(ck);if(c)return c}catch(e){}
   const j=await this.post('/download',{file_id:fid,sub_format:'srt'});if(j.remaining!=null)this.left=j.remaining;if(!j.link)throw new Error(j.message||'İndirme bağlantısı alınamadı');
@@ -1091,7 +1096,9 @@ function showSub(tx,d){if(SC&&tx)SC.lastTx=String(tx).trim();if(scr==='player'&&
 function showSub0(tx,d){const el=$('#sub'),pr=pref(PK);clearTimeout(subT);if(!tx){el.style.display='none';s2Pos();return}setTimeout(s2Pos,0);
  el.innerHTML=esc(subClean(tx)).replace(/\n/g,'<br>');el.style.display='block';el.className='p-'+pr.pos;el.style.fontSize={s:'22px',m:'28px',l:'36px'}[pr.size];el.style.color=pr.color;
  el.style.background={none:'transparent',semi:'rgba(0,0,0,.55)',box:'#000'}[pr.bg];el.style.textShadow=pr.bg==='none'?'0 2px 6px #000,0 0 2px #000':'none';subT=setTimeout(()=>el.style.display='none',Math.max(1200,+d||3000))}
-function drawT(t){const d=AV.dur()/1000;$('#t1').textContent=fmt(t);$('#t2').textContent=d?fmt(d):'';$('#fl').style.width=d?Math.min(100,t/d*100)+'%':'0'}
+/* parça değişince TV oynatıcısı kendiliğinden durup kalkabiliyor: düğmedeki durumu oynatıcıya yeniden uygula */
+function ppSync(){setTimeout(()=>{if(scr!=='player'||AV.st==='none')return;try{paused?AV.pause():AV.play()}catch(e){}drawPP();$('#player').classList.toggle('pz',!!paused)},400)}
+function drawT(t){if(paused&&SK==null&&scr==='player'){if(drawT.pt!=null&&Math.abs(t-drawT.pt)>0.8){paused=false;try{HUE.pause(false)}catch(e){}drawPP();$('#player').classList.remove('pz')}drawT.pt=t}else drawT.pt=null;const d=AV.dur()/1000;$('#t1').textContent=fmt(t);$('#t2').textContent=d?fmt(d):'';$('#fl').style.width=d?Math.min(100,t/d*100)+'%':'0'}
 function drawPP(){$('#bpp').innerHTML=paused?IC.play:IC.pause;$('#bpp').dataset.l=paused?'Devam':'Durdur'}
 function osd(t,keep){const o=$('#'+scr+' .osd');if(!o)return;o.innerHTML=t;o.classList.toggle('ic',/^\s*<svg/.test(t));o.style.display='block';clearTimeout(osdT);if(!keep)osdT=setTimeout(()=>o.style.display='none',1100)}
 function loadingOn(s,t){const l=$('#'+s+' .ld');l.querySelector('span').textContent=t||'';l.classList.add('on')}
@@ -1099,7 +1106,7 @@ function loadingOff(s){$('#'+s+' .ld').classList.remove('on')}
 function wake(){if(!$('#player').classList.contains('ui')&&SK==null&&PL&&AV.st!=='none')drawT(AV.time()/1000);$('#player').classList.add('ui');clearTimeout(wT);wT=setTimeout(()=>{if(scr==='player'&&!paused&&$('#pan').classList.contains('hide')&&!$('#player .ov.on')&&!$('#nx').classList.contains('on')){if(cur&&cur.closest('#player'))unf();$('#player').classList.remove('ui')}},5000)}
 function pause(){if(AV.st==='none')return;paused=!paused;HUE.pause(paused);paused?AV.pause():AV.play();if(SC){if(paused)clearTimeout(SC.t);else{SC.sw=Date.now();SC.t=setTimeout(()=>scanNext(true),9000)}}if(!$('#player').classList.contains('ui'))osd(paused?IC.pause:IC.play);$('#player').classList.toggle('pz',!!paused);drawPP();wake();if(paused)histSet(PL,AV.time()/1000,AV.dur()/1000)}
 function seek(st){const d=AV.dur()/1000;if(!d)return osd('Bu içerikte sarma yok');if(SK==null)SK=AV.time()/1000;SK=Math.max(0,Math.min(d-2,SK+st));drawT(SK);osd(fmt(SK),paused);
- clearTimeout(SKT);SKT=setTimeout(()=>{AV.seek(SK*1000);SK=null},700)}
+ clearTimeout(SKT);SKT=setTimeout(()=>{AV.seek(SK*1000);SK=null;drawT.pt=null},700)}
 function nextEp(){if(!PL||PL.k!=='ep')return null;const i=EPS.findIndex(e=>e.id===PL.id);return i>=0?EPS[i+1]||null:null}
 function prevEp(){if(!PL||PL.k!=='ep')return null;const i=EPS.findIndex(e=>e.id===PL.id);return i>0?EPS[i-1]:null}
 function showNext(){nxOn=1;const n=nextEp();if(!n)return;nxC=10;$('#nxt').textContent=`S${n.season}:B${n.num}, ${n.name}`;$('#nxc').textContent='10 sn içinde başlıyor';$('#nx').classList.add('on');wake();focus($('[data-act=nxY]'))}
@@ -1125,10 +1132,10 @@ function drawPan(){const k=panLive?'l:'+LV.id:PK,pr=pref(k),au=TRK.au,tx=TRK.tx;
   return k==='audio'||k==='os'&&x[2]?`<div class="op au${s}" data-f data-k="${k}" data-v="${x[0]}"><span>${esc(x[1])}</span><small>${esc(x[2]||'')}</small></div>`:k==='color'?`<div class="op sw${s}" data-f data-k="${k}" data-v="${x[0]}" style="background:${x[0]}"></div>`:`<div class="op${s}${k==='sub'&&o.length>3?' au':''}" data-f data-k="${k}" data-v="${x[0]}">${esc(x[1])}</div>`}).join('')}</div>`).join('')}
 function pick(k,v){const pk=panLive?'l:'+LV.id:PK,pr=pref(pk);
  if(k==='s2'){pr.s2=v;savePF();if(v==='off'){s2Stop();osd('İkinci altyazı kapalı')}else s2Start(v);return drawPan()}
- if(k==='audio'){const t=TRK.au.find(x=>String(x.i)===v);if(t){AV.sel('AUDIO',t.i);TRK.ca=t.i;pr.a=t.lang}}
+ if(k==='audio'){const t=TRK.au.find(x=>String(x.i)===v);if(t){AV.sel('AUDIO',t.i);TRK.ca=t.i;pr.a=t.lang;ppSync()}}
  else if(k==='os'){if(v==='find'){osFind(false);drawPan();return focus($('#pan [data-k="os"]'))}const x=(OS.res||[]).find(r=>String(r.fid)===v);if(x)osUse(x,false);return}
  else if(k==='sd'){const was=pr.sd||0;let n=v==='0'?0:Math.round((was+(+v))*10)/10;n=Math.max(-10,Math.min(10,n));if(n<0&&!EXT){osd('Dosyadaki altyazı yalnızca geciktirilebilir; öne almak internet altyazısında çalışır');n=0}pr.sd=n;if(EXT)EXT.last=-2;savePF();drawPan();return focus($(`#pan [data-k="sd"][data-v="${v}"]`))}
- else if(k==='sub'){extStop();pr.os=null;scanStop();LRN=null;if(v==='-1'){AV.silent(true);TRK.cs=-1;pr.s='off';$('#sub').style.display='none'}else{const t=TRK.tx.find(x=>String(x.i)===v);if(t){AV.silent(false);AV.sel('TEXT',t.i);TRK.cs=t.i;if(panLive)pr.s=t.lang;else{const l=tlang(t);if(l)pr.s=l;else LRN={i:t.i,txt:'',n:0,setPref:1}}}}}
+ else if(k==='sub'){extStop();pr.os=null;scanStop();LRN=null;if(v==='-1'){AV.silent(true);TRK.cs=-1;pr.s='off';$('#sub').style.display='none'}else{const t=TRK.tx.find(x=>String(x.i)===v);if(t){AV.silent(false);AV.sel('TEXT',t.i);ppSync();TRK.cs=t.i;if(panLive)pr.s=t.lang;else{const l=tlang(t);if(l)pr.s=l;else LRN={i:t.i,txt:'',n:0,setPref:1}}}}}
  else if(k==='fit'){pr.fit=+v;AV.mode(+v===1)}
  else if(k==='hls'){pr.hls=+v;savePF();drawPan();tuneLive(LV,true);return focus($(`#pan [data-k="${k}"][data-v="${v}"]`))}
  else if(k==='sleep'){ST.sleepSel=+v;clearTimeout(SLEEP);if(+v)SLEEP=setTimeout(()=>{exit();toast('Uyku zamanlayıcısı','Yayın kapatıldı.')},+v*60000)}
