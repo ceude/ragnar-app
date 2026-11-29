@@ -932,3 +932,7 @@ html.tv .whoN .wp .av.l{transition:none}
 .lte.sm b{display:none}
 .lte b{max-width:150px}
 .ltt span{margin-left:18px!important}
+
+/* 1.11.2 */
+.lte b u{text-decoration:none;color:#c9ccd3}.lte s{display:none;text-decoration:none;font-size:9px;color:#c9ccd3;font-weight:700}
+.lte.sm b{display:none}.lte.sm s{display:block}
