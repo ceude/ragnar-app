@@ -936,3 +936,17 @@ html.tv .whoN .wp .av.l{transition:none}
 /* 1.11.2 */
 .lte b u{text-decoration:none;color:#c9ccd3}.lte s{display:none;text-decoration:none;font-size:9px;color:#c9ccd3;font-weight:700}
 .lte.sm b{display:none}.lte.sm s{display:block}
+/* 1.11.3: maç ekranında yayın daha büyük */
+#lcomp #lcvid{left:24px!important;top:84px!important;width:912px!important;height:513px!important}
+#lctop{left:24px;right:24px;top:12px}
+#lcpan{left:948px!important;right:24px!important;top:84px!important;height:513px!important;padding:12px 14px!important}
+#lctl{left:24px!important;right:24px!important;top:606px!important;height:106px!important;padding:0!important}
+#lctl .ltt{position:absolute;left:20px;top:0;bottom:0;width:120px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px}
+#lctl .ltt small{display:none}
+#lctl .ltt span{margin:0!important;flex-direction:column;align-items:flex-start;gap:3px;font-size:9px}
+#lctl .ltt span i{margin-left:0!important;margin-right:4px}
+#lctl .lax{left:160px!important;right:44px!important;top:52px!important}
+.lte.h{top:-24px!important}.lte.h.l2{top:-45px!important}.lte.a{top:8px!important}.lte.a.l2{top:29px!important}
+.lnp{height:345px}
+#lctl .ltt span em{font-style:normal;display:flex;align-items:center;white-space:nowrap}
+.lnw em{display:none}
