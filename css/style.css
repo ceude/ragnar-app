@@ -990,3 +990,34 @@ html.tv .whoN .wp .av.l{transition:none}
 #side:not(.open) .snp{opacity:0;pointer-events:none}
 #side.open .snp{opacity:1;transition:opacity .15s}
 html.tv #side.open .snp{transition:none}
+
+/* 1.12.3: açılıştaki imza daha belirgin */
+#splash .sby{color:#fff!important;opacity:.9!important;font-size:14px}
+#splash.fw .sby{opacity:0!important}
+/* vitrin (ana sayfa: kaldığın yerden devam; Filmler/Diziler: öne çıkan) */
+.hb2{display:flex;gap:30px;align-items:stretch;margin:6px 0 10px;height:270px}
+.hb2t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.hb2t small{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hb2t>b{font-size:46px;font-weight:900;line-height:1.02;letter-spacing:-.02em;margin:8px 0 8px;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.hb2t>b.s{font-size:34px}
+.hb2t>span{font-size:15px;color:#c9ccd3;font-weight:600}
+.hb2g{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hb2g em{font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid #ffffff40;color:#e6e8ee}.hb2g em.g{background:#2e6b4a55;border-color:#3f9b6b;color:#cdeedc}
+.hb2t p{margin:10px 0 0;font-size:14px;line-height:1.45;color:#dfe2e8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:520px}
+.hb2b{display:flex;gap:10px;margin-top:16px}.hb2b .btn{display:flex;align-items:center;gap:8px;padding:10px 20px;font-size:15px;font-weight:700;border-radius:8px}.hb2b .btn svg{width:16px;height:16px}
+.hb2i{width:470px;flex:none;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 16px 40px #0008}
+.hb2i img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+#brows .hb2{margin-top:0}
+/* stadyuma giriş: yayın görünsün (zemin deliği), büyük yayın, altta son 5 maç */
+#prem{background:transparent!important}
+#prem #premvid{left:250px!important;top:22px!important;width:780px!important;height:439px!important;border-radius:10px!important;box-shadow:0 0 0 2000px #0a0d12!important;z-index:0}
+#prem .pmt,#prem .pmc,#prem .pmf{z-index:1}
+#prem .pmt{top:22px!important;width:210px!important}#prem .pmt.l{left:20px!important}#prem .pmt.r{right:20px!important}
+#prem .pmt img{width:76px!important;height:76px!important}
+#prem .pmc{left:250px!important;width:780px!important;top:470px!important}
+#prem .pmc b{font-size:58px!important;margin:2px 0!important}
+.pmf{position:absolute;left:250px;width:780px;top:585px;text-align:center}
+.pmf small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8a909b;margin-bottom:8px}
+.pmfr{display:flex;justify-content:center;gap:40px}.pmft b{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+.pmfp{display:flex;gap:6px;justify-content:center}.pmfp span{display:flex;flex-direction:column;align-items:center;gap:2px;width:56px}
+.pmfp i{font-style:normal;width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;background:#ffffff22}
+.pmfp .w i{background:#2f9e5b}.pmfp .l i{background:#d9434e}.pmfp .d i{background:#8a909b}
+.pmfp em{font-style:normal;font-size:10px;color:#c9ccd3;font-weight:700}.pmfp u{text-decoration:none;font-size:9px;color:#8a909b}
