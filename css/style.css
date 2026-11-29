@@ -1021,3 +1021,37 @@ html.tv #side.open .snp{transition:none}
 .pmfp i{font-style:normal;width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;background:#ffffff22}
 .pmfp .w i{background:#2f9e5b}.pmfp .l i{background:#d9434e}.pmfp .d i{background:#8a909b}
 .pmfp em{font-style:normal;font-size:10px;color:#c9ccd3;font-weight:700}.pmfp u{text-decoration:none;font-size:9px;color:#8a909b}
+
+/* ================= 1.12.7: STADYUMA GİRİŞ, yayının üstünde TV maç grafiği ================= */
+#prem{background:transparent!important}
+#prem #premvid{display:none!important}
+#prem .pm2sh{position:absolute;pointer-events:none}
+#prem .pm2sh.l{left:0;top:0;bottom:0;width:330px;background:linear-gradient(90deg,#05070bf2 0,#05070bd9 55%,#05070b00 100%)}
+#prem .pm2sh.r{right:0;top:0;bottom:0;width:330px;background:linear-gradient(270deg,#05070bf2 0,#05070bd9 55%,#05070b00 100%)}
+#prem .pm2sh.b{left:0;right:0;bottom:0;height:230px;background:linear-gradient(0deg,#05070bf5 0,#05070bcc 45%,#05070b00 100%)}
+#prem .pm2{position:absolute;top:34px;width:250px;z-index:1}
+#prem .pm2.l{left:30px}#prem .pm2.r{right:30px}
+#prem .pm2h{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:10px;border-bottom:3px solid var(--tc)}
+#prem .pm2.r .pm2h{flex-direction:row-reverse;text-align:right}
+#prem .pm2h img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 12px #000a)}
+#prem .pm2h b{display:block;font-size:22px;font-weight:900;letter-spacing:-.01em;line-height:1.1}
+#prem .pm2h small{display:block;font-size:12px;font-weight:700;color:#c9ccd3;margin-top:3px}
+#prem .pml{display:block;text-align:left}
+#prem .pm2.r .pml{text-align:right}
+#prem .pml div{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#f2f3f6;line-height:1;padding:5px 0}
+#prem .pm2.r .pml div{flex-direction:row-reverse}
+#prem .pml i{font-style:normal;width:26px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--tc);color:#0b0d12;flex:none}
+#prem .pml span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#prem .pm2c{position:absolute;left:50%;top:22px;transform:translateX(-50%);text-align:center;z-index:1;background:#05070bc9;border-radius:14px;padding:10px 22px 10px;box-shadow:0 10px 30px #0008}
+#prem .pm2tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:900;letter-spacing:.18em;color:var(--acc)}
+#prem .pm2tag i{width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 4px #ff4d4d33}
+#prem .pm2vs{display:flex;align-items:center;justify-content:center;gap:10px;margin:5px 0 3px}
+#prem .pm2vs b{font-size:20px;font-weight:900}#prem .pm2vs em{font-style:normal;color:#8a909b;font-weight:700}
+#prem .pm2vs span{width:6px;height:22px;border-radius:3px}
+#prem .pm2c small{font-size:11px;color:#c9ccd3;font-weight:600}
+#prem .pm2cd{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);text-align:center;z-index:1}
+#prem .pm2cd small{display:block;font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--acc)}
+#prem .pm2cd b{display:block;font-size:64px;font-weight:900;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px #000}
+#prem .pmf{position:absolute!important;left:50%!important;width:auto!important;transform:translateX(-50%);top:auto!important;bottom:20px;z-index:1}
+#prem .pmfr{gap:54px}#prem .pmft b{font-size:11px;color:#c9ccd3;letter-spacing:.06em;margin-bottom:5px}
+#prem .pmfp span{width:44px}#prem .pmfp i{width:24px;height:24px;font-size:12px}#prem .pmfp em{font-size:9px}#prem .pmfp u{font-size:8px}
