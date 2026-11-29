@@ -1055,3 +1055,21 @@ html.tv #side.open .snp{transition:none}
 #prem .pmf{position:absolute!important;left:50%!important;width:auto!important;transform:translateX(-50%);top:auto!important;bottom:20px;z-index:1}
 #prem .pmfr{gap:54px}#prem .pmft b{font-size:11px;color:#c9ccd3;letter-spacing:.06em;margin-bottom:5px}
 #prem .pmfp span{width:44px}#prem .pmfp i{width:24px;height:24px;font-size:12px}#prem .pmfp em{font-size:9px}#prem .pmfp u{font-size:8px}
+/* ================= 1.12.8: İSTATİSTİK EKRANI, yayının üstünde TV maç grafiği ================= */
+#lcomp #lcvid{display:none!important}
+#lcomp::before{content:"";position:absolute;right:0;top:0;bottom:0;width:470px;background:linear-gradient(270deg,#05070bf5 0,#05070be0 62%,#05070b00 100%);pointer-events:none;z-index:1}
+#lcomp::after{content:"";position:absolute;left:0;right:0;bottom:0;height:190px;background:linear-gradient(0deg,#05070bf2 0,#05070bb3 50%,#05070b00 100%);pointer-events:none;z-index:1}
+#lcomp #lctop{left:50%!important;right:auto!important;transform:translateX(-50%);top:20px!important;height:auto!important;width:auto!important;min-width:360px;padding:10px 22px 10px!important;border-radius:14px!important;background:#05070bd1!important;box-shadow:0 10px 30px #0008;z-index:3}
+#lcomp #lctop .lct2 b{font-size:38px!important}
+#lcomp #lctop .lcteams{gap:14px!important}
+#lcomp #lctop .lcteams em{font-size:16px!important;font-weight:900!important;max-width:120px!important}
+#lcomp #lctop .lcteams .lg{width:38px!important;height:38px!important}#lcomp #lctop .lcteams .lg img{max-width:38px!important;max-height:38px!important}
+#lcomp #lctop .lcsc{font-size:11px!important;gap:18px!important;margin-top:4px!important}
+#lcomp #lctop .lclg{font-size:10px!important;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)!important;font-weight:800!important}
+#lcomp #lcpan{left:auto!important;right:26px!important;width:370px!important;top:22px!important;height:560px!important;background:transparent!important;border-radius:0!important;padding:0!important;z-index:3}
+#lcomp #lcpan .lctabs{margin-bottom:12px}
+#lcomp #lcst{max-height:500px!important}
+#lcomp .lsr{margin-bottom:7px!important}#lcomp .lsv b{font-size:15px!important;min-width:44px!important}#lcomp .lsv span{font-size:11.5px!important;color:#d8dbe2!important}#lcomp .lsb{height:4px!important}
+#lcomp .lnp{height:380px!important;background:linear-gradient(180deg,#1f6b33d9,#185a2ad9)!important}
+#lcomp .lpp{width:84px!important}#lcomp .lpp b{font-size:10.5px!important;max-width:84px!important}#lcomp .lpp span{width:26px!important;height:26px!important;font-size:11px!important}
+#lcomp #lctl{left:26px!important;right:26px!important;top:auto!important;bottom:16px!important;height:112px!important;background:#05070bc7!important;border-radius:14px!important;z-index:3}
