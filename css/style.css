@@ -950,3 +950,24 @@ html.tv .whoN .wp .av.l{transition:none}
 .lnp{height:345px}
 #lctl .ltt span em{font-style:normal;display:flex;align-items:center;white-space:nowrap}
 .lnw em{display:none}
+/* 1.11.4: yayın en üstte ve daha büyük; skor sağdaki panelin üstünde */
+#lcomp #lcvid{left:20px!important;top:16px!important;width:944px!important;height:531px!important}
+#lctop{left:978px!important;right:20px!important;top:16px!important;height:118px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#11151d;border-radius:12px 12px 0 0;padding:8px 10px 4px}
+#lctop .lct1,#lctop .lct3{display:none!important}
+#lctop .lct2 b{font-size:36px}
+#lctop .lclg{position:static!important;order:-1;font-size:10px}
+#lctop .lcteams{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+#lctop .lcteams .lg{width:30px;height:30px}#lctop .lcteams .lg img{max-width:30px;max-height:30px}
+#lctop .lcteams em{font-style:normal;font-size:12px;font-weight:800;max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lctop .lcsc{font-size:9px;color:#c9ccd3;width:100%;display:flex;justify-content:space-between;gap:6px}#lctop .lcsc span{max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lctop .lcsc span:last-child{text-align:right}
+#lcpan{left:978px!important;right:20px!important;top:134px!important;height:413px!important;border-radius:0 0 12px 12px!important;padding:6px 12px 10px!important}
+.lctabs{margin-bottom:8px}
+.lsr{margin-bottom:3px}.lsv{margin-bottom:2px}.lsv b{font-size:12px;min-width:34px}.lsv span{font-size:10px}.lsb{height:3px}
+#lcst{max-height:360px}
+.lnh{margin-bottom:5px}.lnp{height:300px}.lpp{width:70px}.lpp b{font-size:9px;max-width:70px}.lpp span{width:22px;height:22px;font-size:10px}
+.lns{margin-top:5px;font-size:10px;max-height:28px}
+#lctl{left:20px!important;right:20px!important;top:557px!important;height:151px!important}
+#lctl .lax{top:74px!important}
+#lctop .lcteams{gap:10px}#lctop .lcteams em{font-size:14px;letter-spacing:.04em}#lctop .lcteams .lg{width:34px;height:34px}#lctop .lcteams .lg img{max-width:34px;max-height:34px}
+#lctop .lcteams .lg i{display:none}
+#lctop .lcsc{font-size:10px;margin-top:2px}
