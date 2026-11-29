@@ -835,7 +835,7 @@ function move(d){if(!cur||!cur.isConnected)return focus(vis()[0]);
  if(d==='r'&&scr==='app'&&!PAD&&cur.classList.contains('sn')&&cur.closest('#side')&&!cur.classList.contains('cur')){ok(cur);return}
  if((d==='u'||d==='d')&&cur.hasAttribute('data-scroll')){const b=cur,st=b.scrollTop,mx=b.scrollHeight-b.clientHeight;if(d==='d'&&st<mx-2){b.scrollTop=Math.min(mx,st+180);return}if(d==='u'&&st>2){b.scrollTop=Math.max(0,st-180);return}}
  /* afiş şeritleri arasında yukarı/aşağı: ekranda görünmese de bir üst/alt şeride sırayla geç */
- if((d==='u'||d==='d')&&!PAD&&cur.parentElement&&cur.parentElement.classList.contains('row')){const sc=cur.closest('.rows')||cur.closest('#view');
+ if((d==='u'||d==='d')&&!PAD&&!cur.closest('.ov')&&cur.parentElement&&cur.parentElement.classList.contains('row')){const sc=cur.closest('.rows')||cur.closest('#view');
   if(sc){const R=[...sc.querySelectorAll('.row')].filter(r=>r.dataset.cold||r.querySelector('[data-f]')),i=R.indexOf(cur.parentElement),n=R[i+(d==='u'?-1:1)];
    if(n){const pick=()=>{const f=n.querySelector('[data-f]');try{n.scrollLeft=0}catch(e){}return f};
     if(n.dataset.cold&&BR){delete n.dataset.cold;rowFill(BR,n.dataset.cat,n.dataset.n).then(()=>{const b=pick();if(b)focus(b)});return}
@@ -845,7 +845,7 @@ function move(d){if(!cur||!cur.isConnected)return focus(vis()[0]);
  const pickFrom=L=>{let best=null,bd=1e9;for(const e of L){if(e===cur)continue;if(ver&&scr==='app'&&!PAD&&(!!e.closest('#side'))!==inSide)continue;const r=e.getBoundingClientRect(),dx=r.x+r.width/2-cx,dy=r.y+r.height/2-cy;
   if(!{l:dx<-4,r:dx>4,u:dy<-4,d:dy>4}[d])continue;const h=!ver,ov=h?Math.min(r.y+r.height,c.y+c.height)-Math.max(r.y,c.y)>2:Math.min(r.x+r.width,c.x+c.width)-Math.max(r.x,c.x)>2;
   const sc=(h?Math.abs(dx):Math.abs(dy))+(h?Math.abs(dy):Math.abs(dx))*(ov?0.15:2.5);if(sc<bd){bd=sc;best=e}}return best};
- let best=null;if(ver&&scr==='app'&&!inSide&&!PAD){const A=$$('#view [data-f]');if(A.length<=400)best=pickFrom(A.filter(e=>e.offsetParent!==null))}
+ let best=null;if(ver&&scr==='app'&&!inSide&&!PAD){const ovo=cur.closest('.ov'),A=ovo?[...ovo.querySelectorAll('[data-f]')]:$$('#view [data-f]');if(A.length<=400)best=pickFrom(A.filter(e=>e.offsetParent!==null))}
  if(!best)best=pickFrom(vis());
  if(d==='l'&&best&&scr==='app'&&!inSide&&best.closest('#side'))best=$('#side .sn.cur')||best;
  if(d==='u'&&best&&scr==='app'&&cur.closest('#chl')&&best.closest('#catl'))best=$('#catl .chip.sel')||best;
