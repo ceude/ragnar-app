@@ -986,3 +986,7 @@ html.tv .whoN .wp .av.l{transition:none}
 .avt small{font-size:12px;color:#9aa0aa;font-weight:600}
 .whoN .wp .av.avp{opacity:.8}.whoN .wp.fx .av.avp{opacity:1}
 .prow .av.avp{border-radius:8px}
+/* 1.12.2: menü kapalıyken sol üstteki profil resmi gizli; menü açılınca görünür */
+#side:not(.open) .snp{opacity:0;pointer-events:none}
+#side.open .snp{opacity:1;transition:opacity .15s}
+html.tv #side.open .snp{transition:none}
