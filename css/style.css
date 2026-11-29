@@ -1073,3 +1073,15 @@ html.tv #side.open .snp{transition:none}
 #lcomp .lnp{height:380px!important;background:linear-gradient(180deg,#1f6b33d9,#185a2ad9)!important}
 #lcomp .lpp{width:84px!important}#lcomp .lpp b{font-size:10.5px!important;max-width:84px!important}#lcomp .lpp span{width:26px!important;height:26px!important;font-size:11px!important}
 #lcomp #lctl{left:26px!important;right:26px!important;top:auto!important;bottom:16px!important;height:112px!important;background:#05070bc7!important;border-radius:14px!important;z-index:3}
+/* 1.12.9: istatistiklerde yayın solda küçülür; gölgeler yayının kenarını karartır */
+#lcomp.on{background:transparent!important}
+#lcomp::before{width:430px!important;background:linear-gradient(270deg,#05070b 0,#05070b 70%,#05070bcc 86%,#05070b00 100%)!important}
+#lcomp::after{height:250px!important;background:linear-gradient(0deg,#05070b 0,#05070b 55%,#05070bb3 78%,#05070b00 100%)!important}
+#lcomp #lctop{left:452px!important}
+#lcomp #lctl{background:transparent!important;bottom:18px!important}
+#lcomp::before{width:340px!important;background:linear-gradient(270deg,#05070b 0,#05070b 80%,#05070bcc 90%,#05070b00 100%)!important}
+#lcomp::after{height:200px!important;background:linear-gradient(0deg,#05070b 0,#05070b 62%,#05070bb3 80%,#05070b00 100%)!important}
+#lcomp #lcpan{width:286px!important;right:18px!important}
+#lcomp #lctop{left:480px!important}
+#lcomp .lsv b{font-size:14px!important;min-width:40px!important}#lcomp .lsv span{font-size:11px!important}
+#lcomp .lnp{height:400px!important}#lcomp .lpp{width:70px!important}#lcomp .lpp b{font-size:10px!important;max-width:70px!important}
