@@ -971,3 +971,6 @@ html.tv .whoN .wp .av.l{transition:none}
 #lctop .lcteams{gap:10px}#lctop .lcteams em{font-size:14px;letter-spacing:.04em}#lctop .lcteams .lg{width:34px;height:34px}#lctop .lcteams .lg img{max-width:34px;max-height:34px}
 #lctop .lcteams .lg i{display:none}
 #lctop .lcsc{font-size:10px;margin-top:2px}
+/* 1.11.6: profil seçiminde Netflix gibi ince, köşeleri takip eden beyaz çerçeve (TV'de outline köşeleri yuvarlamıyordu) */
+.whoN .wp .av.l{border-radius:10px!important}
+.whoN .wp.fx .av.l{outline:none!important;border-radius:12px!important;box-shadow:0 0 0 3px #fff,0 14px 34px #000a!important}
