@@ -660,7 +660,7 @@ h1,.tl,.pt,.rt,.btop h1{font-family:Inter,system-ui,sans-serif!important;letter-
 #pbg::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#0a0d12 0,#0a0d12cc 30%,#0a0d1255 70%,#0a0d12aa),linear-gradient(0deg,#0a0d12 0,#0a0d1200 55%)}
 html.tv #pbg{transition:none}
 #view{z-index:1}
-#app:not(.vv-home):not(.vv-series):not(.vv-films) #pbg{display:none}
+#app:not(.vv-home):not(.vv-series):not(.vv-films):not(.vv-me) #pbg{display:none}
 /* ---- şeritler: vitrin yok, şeritler üstten başlar ---- */
 .rows.nx{top:16px}
 #brows.nx{top:84px}
@@ -1085,3 +1085,7 @@ html.tv #side.open .snp{transition:none}
 #lcomp #lctop{left:480px!important}
 #lcomp .lsv b{font-size:14px!important;min-width:40px!important}#lcomp .lsv span{font-size:11px!important}
 #lcomp .lnp{height:400px!important}#lcomp .lpp{width:70px!important}#lcomp .lpp b{font-size:10px!important;max-width:70px!important}
+
+/* izlendi rozeti (poster köşesi) */
+.po .wk{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#000c;color:#fff;display:grid;place-items:center;z-index:3;pointer-events:none}
+.po .wk svg{width:16px;height:16px}
