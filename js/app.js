@@ -534,7 +534,7 @@ V.pinrec=()=>{const ks=RECUP?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'abcdefghijklmnopqrstu
 const AMBRX=/fire\s*place|kamin|[şs][öo]mine|aquarium|akvaryum|ambien|ambiance|relax|chill\s*out|lounge|\bzen\b|myzen|meditat|slow\s*tv|yule|cozy|calm\b|scenic|landscape|manzara|nature\s*(relax|sound|ambien|4k)|rain\s*sound|ya[ğg]mur\s*ses|merry\s*christmas|christmas\s*(fire|ambien|relax|tv)|xmas\s*(fire|tv)/i;
 const AMBNO=/beach|reality|hbo|cinema|movie|film|history|news|haber|sport|spor|kids|[çc]ocuk|citizen|train|xxx|adult|\+18|18\+|erotic|erotik|playboy|hustler|private|brazzers|redlight|dorcel|babes?\b|sexy|hot\s*tv/i;
 let AMBL=[];
-V.amb=()=>`<div class="ptop"><h1>Ambiyans</h1></div><p class="sub2">Şömine, doğa, akvaryum gibi arka plan yayınları, ya da TV'yi saat, hava durumu, takvim ve sanat eserleriyle dekoratif bir ekrana çeviren RAGNAR Ambient.</p><div class="btn" data-f data-act="ambgo" style="margin-bottom:22px">RAGNAR Ambient'i başlat</div><div id="ambl"><div class="spin"></div></div>`;
+V.amb=()=>`<div class="ptop"><h1>Ambiyans</h1></div><p class="sub2">Şömine, doğa, akvaryum gibi arka plan yayınları, ya da TV'yi saat, hava durumu, takvim ve sanat eserleriyle dekoratif bir ekrana çeviren RAGNAR Ambient.</p><div class="ambgo"><div class="btn" data-f data-act="ambgo" data-m="art">Tablolar</div><div class="btn" data-f data-act="ambgo" data-m="posters">Afişler</div><div class="btn" data-f data-act="citygo">Dünya şehirleri</div></div><div id="ambl"><div class="spin"></div></div>`;
 AF.amb=async(a,tok)=>{let L=[],W=[];try{const all=await API.all('live'),ok=new Set(visCats('live',await API.cats('live')).filter(c=>!catLocked(c)).map(c=>c.id)),cn={};(await API.cats('live')).forEach(c=>cn[c.id]=c.name);
   const seen=new Set();L=all.filter(c=>{const n=clean(c.name);if(!ok.has(c.cat)||!AMBRX.test(n)||AMBNO.test(n)||AMBNO.test(cn[c.cat]||'')||isAdult(c.name)||isAdult(cn[c.cat]||''))return false;const k=U(n).replace(/\s+/g,'');if(seen.has(k))return false;seen.add(k);return true}).slice(0,60)}catch(e){}
  try{W=await new Promise(r=>{setTimeout(()=>r([]),4000);const sc=document.createElement('script');sc.src=APPBASE+'amb.js?t='+Math.floor(Date.now()/36e5);sc.onload=()=>{r(window.RAGNAR_AMB||[]);sc.remove()};sc.onerror=()=>{r([]);sc.remove()};document.head.appendChild(sc)})}catch(e){}
@@ -607,6 +607,32 @@ const RADRX=/rad[yi]o|\bfm\b|\bradio\b/i;
 const CCN={TR:'Türkiye',DE:'Almanya',AT:'Avusturya',CH:'İsviçre',UK:'İngiltere',GB:'İngiltere',US:'ABD',FR:'Fransa',NL:'Hollanda',BE:'Belçika',IT:'İtalya',ES:'İspanya',AZ:'Azerbaycan',KKTC:'KKTC',CY:'Kıbrıs',GR:'Yunanistan',AR:'Arapça',RU:'Rusya',PL:'Polonya',RO:'Romanya',BG:'Bulgaristan',AL:'Arnavutluk',KU:'Kürtçe',KURD:'Kürtçe',EXYU:'Balkanlar',BA:'Bosna',RS:'Sırbistan',HR:'Hırvatistan',SE:'İsveç',DK:'Danimarka',NO:'Norveç',PT:'Portekiz',IR:'İran'};
 const ccOf=(...xs)=>{for(const x of xs){const m=String(x||'').match(/^\s*([A-Z]{2,4})\s*[|:\-]/)||String(x||'').match(/\b(TR|DE|UK|US|FR|NL|AZ|KKTC)\b/);if(m)return m[1]}return''};
 let RCC=null;
+/* ===== DÜNYA ŞEHİRLERİ: tam ekran canlı şehir kameraları (YouTube, GitHub Pages'teki kamera sayfası üzerinden) ===== */
+const CAMURL='https://ceude.github.io/ragnar-app/cam/';
+const CAM={L:null,on:false,ci:0,ki:0,mute:false,bad:new Set(),tries:0,t:null,
+ async list(){if(this.L)return this.L;this.L=await new Promise(r=>{const t=setTimeout(()=>r([]),8000);const sc=document.createElement('script');sc.src=APPBASE+'cams.js?t='+Math.floor(Date.now()/36e5);sc.onload=()=>{clearTimeout(t);r(window.RAGNAR_CAMS||[]);sc.remove()};sc.onerror=()=>{clearTimeout(t);r([]);sc.remove()};document.head.appendChild(sc)});return this.L},
+ tm(c){try{return new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:c.tz})}catch(e){return hhmm(new Date())}},
+ async open(ci,ki,mute){const L=await this.list();if(!L.length)return osd('Şehir kamera listesi alınamadı');this.ci=ci||0;this.ki=ki||0;this.mute=!!mute;this.tries=0;this.on=true;ssHide();
+  let el=$('#camv');if(!el){el=document.createElement('div');el.id='camv';el.innerHTML='<iframe id="camf" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" scrolling="no"></iframe><div id="caml"></div><div id="camw"></div>';document.body.appendChild(el)}
+  el.classList.add('on');this.load()},
+ load(){const c=this.L[this.ci],k=c.cams[this.ki];clearTimeout(this.t);$('#camw').textContent='';$('#camw').classList.add('on');$('#camw').textContent=`${c.c} · ${k.n} yükleniyor…`;
+  $('#camf').src=CAMURL+'?v='+encodeURIComponent(k.v)+'&m='+(this.mute?1:0);this.label()},
+ label(){const c=this.L[this.ci],k=c.cams[this.ki],l=$('#caml');if(!l)return;l.innerHTML=`<b>${esc(c.c)}</b><span>${esc(k.n)}</span><small>${this.tm(c)} · ${this.ki+1}/${c.cams.length} · ◀ ▶ kamera, ▲ ▼ şehir</small>`;l.classList.add('on');clearTimeout(this.lt);this.lt=setTimeout(()=>l.classList.remove('on'),6000)},
+ step(dc,dk){const L=this.L;if(dc){this.ci=(this.ci+dc+L.length)%L.length;this.ki=0}else{const n=L[this.ci].cams.length;this.ki=(this.ki+dk+n)%n}this.tries=0;this.load()},
+ skip(why){const c=this.L[this.ci],k=c.cams[this.ki];this.bad.add(k.v);LOG.add('warn','Şehir kamerası açılamadı',{sehir:c.c,kamera:k.n,v:k.v,neden:why});
+  if(++this.tries>=c.cams.length){$('#camw').textContent=`${c.c}: şu an yayında kamera yok. ▲ ▼ ile başka şehre geç.`;$('#camw').classList.add('on');return}
+  osd(`${k.n} şu an yayında değil, sıradakine geçiliyor`);const n=c.cams.length;this.ki=(this.ki+1)%n;this.load()},
+ msg(m){if(!this.on||!m||m.rg!=='cam')return;const c=this.L[this.ci],k=c.cams[this.ki];if(m.v!==k.v)return;
+  if(m.st==='playing'){$('#camw').classList.remove('on');this.tries=0;LOG.add('info','Şehir kamerası oynuyor',{sehir:c.c,kamera:k.n,v:k.v,ses:this.mute?'kapalı':'açık'})}
+  else if(m.st==='quality')LOG.add('info','Şehir kamerası kalitesi',{sehir:c.c,kamera:k.n,kalite:m.q});
+  else if(m.st==='error'||m.st==='notlive'||m.st==='timeout'||m.st==='ended')this.skip(m.st+(m.code!=null?' '+m.code:''))},
+ close(){if(!this.on)return;this.on=false;clearTimeout(this.lt);const el=$('#camv');if(el){$('#camf').src='about:blank';el.classList.remove('on')}LOG.add('info','Şehir kameraları kapatıldı',{})},
+ key(kc){if(kc===37)return this.step(0,-1);if(kc===39)return this.step(0,1);if(kc===38)return this.step(-1,0);if(kc===40)return this.step(1,0);if(kc===13)return this.label();this.close()}};
+addEventListener('message',e=>{try{CAM.msg(e.data)}catch(x){}});
+V.cities=()=>`<div class="ptop"><h1>Dünya şehirleri</h1></div><p class="sub2">Büyük şehirlerden canlı kamera görüntüleri, tam ekran. Önce şehri, sonra kamerayı seç; izlerken ◀ ▶ ile kameralar, ▲ ▼ ile şehirler arasında geçersin.</p><div id="cityl" class="grid"><div class="spin"></div></div>`;
+AF.cities=async(a,tok)=>{const L=await CAM.list();if(tok!==RT)return;$('#cityl').innerHTML=L.length?L.map((c,i)=>`<div class="lc city" data-f data-act="cityo" data-a="${i}"><b>${esc(c.c)}</b><small>${esc(c.ulke)} · ${c.cams.length} kamera · saat ${CAM.tm(c)}</small></div>`).join(''):'<p class="empty">Kamera listesi alınamadı.</p>';focus($('#cityl [data-f]'))};
+V.cityc=a=>`<div class="ptop"><h1 id="cityh">Şehir</h1></div><div id="camls" class="grid"><div class="spin"></div></div>`;
+AF.cityc=async(a,tok)=>{const L=await CAM.list();if(tok!==RT)return;const ci=+a||0,c=L[ci];if(!c)return;$('#cityh').textContent=c.c;$('#camls').innerHTML=c.cams.map((k,i)=>`<div class="lc city" data-f data-act="camo" data-c="${ci}" data-k="${i}"><b>${esc(k.n)}</b><small>Canlı · tam ekran</small></div>`).join('');focus($('#camls [data-f]'))};
 V.radio=()=>`<div class="phead"><h1>Radyo</h1><div class="btn sm" data-f data-act="nav" data-v="rsearch">${IC.search}<span>Radyo ara</span></div></div><p class="sub2">Ülkelere göre canlı radyolar. Sağlayıcında radyo varsa onlar, yoksa ücretsiz internet radyoları (Radio Browser) listelenir.</p><div class="chips" id="rcc"></div><div class="chips" id="rtg" style="margin-top:-10px"></div><div id="rgrid" class="grid"><div class="spin"></div></div>`;
 const rbMap=cc=>r=>({k:'live',id:'rb:'+r.stationuuid,name:(r.name||'').trim(),icon:r.favicon||'',url:r.url_resolved,radio:true,cc:cc||r.countrycode||'',web:1,tags:String(r.tags||'').toLowerCase().split(',').map(x=>x.trim()).filter(Boolean)});
 const GENRE=[['pop',/\bpop\b/,'Pop'],['rock',/rock|metal/,'Rock'],['news',/news|haber|talk|nachrichten/,'Haber ve sohbet'],['folk',/folk|türkü|turku|halk/,'Türkü ve halk'],['arabesk',/arabesk|fantazi/,'Arabesk'],['slow',/slow|romantic|love/,'Slow'],['dance',/dance|electro|house|club|edm/,'Dans'],['rap',/rap|hip.?hop/,'Rap'],['jazz',/jazz|caz|blues/,'Caz'],['classic',/classical|klasik|opera/,'Klasik'],['religious',/relig|islam|dini|kuran/,'Dini'],['sport',/sport|spor/,'Spor'],['oldies',/oldies|80s|90s|70s|nostal/,'Nostalji'],['kids',/kids|çocuk|children/,'Çocuk']];
@@ -1536,7 +1562,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'tmsel':{PROF().ti=+d.i;save('rg-profs',PROFS);nav=[];render('team');return focus($('.tmsw [data-f]'))}
  case'tmdel':{if(!e.dataset.arm){e.dataset.arm='1';e.textContent='Emin misin?';return setTimeout(()=>{if(e.isConnected){delete e.dataset.arm;e.textContent='Kaldır'}},4000)}const p=PROF(),L=teamsOf(p);L.splice(+d.i,1);p.ti=Math.max(0,Math.min(p.ti||0,L.length-1));save('rg-profs',PROFS);render('teams');return focus($('#view [data-f]'))}
  case'tmtab':{const eu=d.w==='eu';$('#tmtl').style.display=eu?'none':'';$('#tmte').style.display=eu?'':'none';{const b=$(eu?'#tmte':'#tmtl'),r=b.querySelector('tr.me');if(r)b.scrollTop=Math.max(0,r.offsetTop-b.clientHeight/2)}$$('[data-act=tmtab]').forEach(x=>x.classList.toggle('sel',x===e));return}
- case'ambgo':return ssShow(true);
+ case'ambgo':return ssShow(true,d.m||'art');
  case'rgen':RGEN=d.g;$$('#rtg .chip').forEach(x=>x.classList.toggle('sel',x===e));return radWebDraw();
  case'radk':RQ=d.v==='DEL'?RQ.slice(0,-1):(RQ+(RQ&&d.v!==' '?d.v.toLocaleLowerCase('tr'):d.v)).slice(0,30);$('#rqbox').innerHTML=esc(RQ)||'<span style="color:var(--dim)">İstasyon adı</span>';return rSearch();
  case'rcc':RCC=d.c;$$('#rcc .chip').forEach(x=>x.classList.toggle('sel',x===e));if(RWEB)return radWeb();return radDraw();
@@ -1550,7 +1576,11 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'hqY':HUE.dim('film');return HQGO&&HQGO();
  case'hqN':return HQGO&&HQGO();
  case'epgfix':{ST.epgOffI=+d.i;ST.epgOff=[0,-1,-2,-3,1,2,3][ST.epgOffI];saveST();Object.keys(API.C).forEach(k=>{if(k[0]==='e')delete API.C[k]});$('#toast').classList.remove('on');osd('Rehber saatleri düzeltildi');if(LV){API.epg(LV.id,4).then(ep=>{LEPG=ep;bandEpg()})}return}
- case'ramb':return ssShow(true);
+ case'ramb':{toast('Radyo çalarken ekranda ne olsun?','',`<div class="bt"><div class="btn sm" data-f data-act="rmode" data-m="art">Tablolar</div><div class="btn sm" data-f data-act="rmode" data-m="posters">Afişler</div><div class="btn sm" data-f data-act="rmode" data-m="cam">Şehir kameraları</div></div>`,12000);return focus($('#toast [data-act=rmode]'))}
+ case'rmode':{$('#toast').classList.remove('on');if(d.m==='cam')return CAM.open(0,0,true);return ssShow(true,d.m)}
+ case'camo':return CAM.open(+d.c,+d.k,false);
+ case'citygo':return render('cities');
+ case'cityo':return render('cityc',d.a);
  case'pmy':{const q=$('#lhq');q.classList.remove('on');delete q.dataset.pmq;if(LC.ev)PREM.start(LC.ev);return}
  case'pmn':{const q=$('#lhq');q.classList.remove('on');delete q.dataset.pmq;PREM.btn();return focus($('#lprem').style.display!=='none'?$('#lprem'):$('#lpp'))}
  case'lprem':{if(LC.ev&&PREM.can(LC.ev))PREM.start(LC.ev);return}
@@ -1652,16 +1682,20 @@ async function artList(){const L=await new Promise(r=>{const t=setTimeout(()=>r(
  const out=L.map(x=>({src:APPBASE+'art/'+x.f,t:x.t,a:[x.a,x.y].filter(Boolean).join(', '),src2:x.f.indexOf('h_')===0?'Ermitaj Müzesi · kamu malı':'Chicago Sanat Enstitüsü · kamu malı',local:1}));for(let i=out.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[out[i],out[k]]=[out[k],out[i]]}return out}
 let SSM=null,SSMI=0,SSART=[],SSAI=0;
 let SSMAN=false;
-function ssShow(force){if($('#ss'))return;SSMAN=!!force;const d=document.createElement('div');d.id='ss';
+let SSMODE='mix';
+/* mode: 'art' (yalnız tablolar), 'posters' (yalnız afişler), 'mix' (ekran koruyucu: afiş ve tablo sırayla) */
+function ssShow(force,mode){if($('#ss'))return;SSMAN=!!force;SSMODE=mode||(force?'art':'mix');const d=document.createElement('div');d.id='ss';
  d.innerHTML=`<div class="ssb" id="ssa"></div><div class="ssb" id="ssb2"></div><div class="ssv"></div><div id="ssw"><div class="ssl"><svg viewBox="16 4 168 262">${HELM}</svg><span>RAGNAR</span></div><div id="ssm"></div></div>`;
- $('#stage').appendChild(d);d.classList.add('on');SSMI=0;const mode=force?'mix':'posters';SSM='posters';ssRender();
- let sec=0;SSI=setInterval(()=>{sec++;ssTick();if((SSM==='posters'&&sec%30===0)||(SSM==='art'&&sec%60===0))ssStep();if(sec%180===0){const w=$('#ssw');if(w)w.style.transform=`translate(${Math.round(Math.random()*16-8)}px,${Math.round(Math.random()*12-6)}px)`}
-  SSMS++;if(SSMAN&&SSMS>=180){SSMS=0;const L=ssList();if(L.length>1){SSM=L[(L.indexOf(SSM)+1)%L.length];ssRender()}}},1000);
- ssDots();LOG.add('info','Ambient açıldı',{duzen:mode,elle:!!force})}
-const SSLN={clock:'Saat ve hava',cal:'Takvim',art:'Sanat',posters:'Afişler'};
-const ssList=()=>SSMAN&&!SSNOART?['posters','art']:['posters'];
-function ssNav(d){if(!$('#ss'))return;const L=ssList();if(L.length<2)return ssHide();SSM=L[(L.indexOf(SSM)+d+L.length)%L.length];SSMS=0;ssRender();ssDots()}
-function ssDots(){if(!$('#ss'))return;let el=$('#ssdots');if(!el){el=document.createElement('div');el.id='ssdots';$('#ss').appendChild(el)}const L=ssList();if(L.length<2){el.classList.remove('on');return}el.innerHTML=L.map(x=>`<i class="${x===SSM?'on':''}"></i>`).join('')+`<span>${SSLN[SSM]} · ◀ ▶ ile değiştir</span>`;el.classList.add('on');clearTimeout(ssDots.t);ssDots.t=setTimeout(()=>el.classList.remove('on'),3000)}
+ $('#stage').appendChild(d);d.classList.add('on');SSMI=0;SSM=SSMODE==='mix'?'posters':SSMODE;if(SSMODE==='mix'&&!ssPics().length)SSM='art';ssRender();
+ const per=()=>SSMODE==='mix'?40:SSM==='art'?60:30;
+ let sec=0;SSI=setInterval(()=>{sec++;ssTick();if(sec%per()===0){if(SSMODE==='mix'&&!SSNOART&&ssPics().length){SSM=SSM==='posters'?'art':'posters';ssRender()}else ssStep()}
+  if(sec%180===0){const w=$('#ssw');if(w)w.style.transform=`translate(${Math.round(Math.random()*16-8)}px,${Math.round(Math.random()*12-6)}px)`}},1000);
+ LOG.add('info','Ambient açıldı',{duzen:SSMODE,elle:!!force})}
+const SSLN={art:'Tablolar',posters:'Afişler'};
+const ssList=()=>[SSM];
+/* sağ/sol: aynı türde sonraki ya da önceki görsel (türler arası geçiş yok) */
+function ssNav(d){if(!$('#ss'))return;if(d<0){if(SSM==='art')SSAI=Math.max(0,SSAI-2);else SSPI=Math.max(0,SSPI-2)}ssStep()}
+function ssDots(){}
 let SSMS=0;
 let SSBT=0;
 function ssBg(src,done,alt,land){const a=$('#ssa'),b=$('#ssb2');if(!a)return;const tk=++SSBT,on=a.classList.contains('on'),el=on?b:a,ot=on?a:b;if(!src){a.classList.remove('on');b.classList.remove('on');return}
@@ -1684,7 +1718,7 @@ async function ssRender(){const m=$('#ssm');if(!m)return;const my=SSM;
 function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remove();return true}
 setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss'))return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
-addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if($('#ss')){e.preventDefault();const k=e.keyCode;if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
+addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
  const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m)return focus(m==='l'||m==='r'?[...$('#toast').querySelectorAll('[data-f]')].find(x=>x!==cur)||cur:cur);if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
