@@ -3,7 +3,6 @@
    Yayında olmayan kameralar TV'de kendiliğinden atlanır ve kayda düşer; liste uygulamayı yeniden kurmadan güncellenir. */
 window.RAGNAR_CAMS=[
  {c:'İstanbul',ulke:'Türkiye',tz:'Europe/Istanbul',cams:[
-  {n:'Haliç, Galata ve Kız Kulesi',v:'MJNan51FocA'},
   {n:'Boğaz',v:'SwyIXGkI4co'},
   {n:'İstanbul turistik kameralar',v:'5UOLtygL3q8'},
   {n:'İstanbul seyir',v:'d-gRCvJZyOU'}]},

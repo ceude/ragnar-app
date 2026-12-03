@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ragnar kamera testi</title>
+<style>
+body{margin:0;padding:24px;background:#0b0d12;color:#e8e8ec;font:14px/1.4 Inter,system-ui,sans-serif}
+h1{font-size:22px;margin:0 0 6px}p{color:#9aa0aa;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;max-width:1200px}td,th{padding:6px 10px;border-bottom:1px solid #222;text-align:left;vertical-align:top}
+th{color:#9aa0aa;font-weight:600}.ok{color:#4ade80;font-weight:700}.no{color:#f87171;font-weight:700}.wait{color:#facc15}
+#pl{position:fixed;right:12px;bottom:12px;display:flex;gap:6px;opacity:.6}#pl>div{width:192px;height:108px}
+textarea{width:100%;max-width:1200px;height:120px;margin-top:16px;background:#111;color:#ccc;border:1px solid #333}
+</style></head><body>
+<h1>Ragnar · canlı kamera testi</h1><p id="st">Hazırlanıyor… Bu sekmeyi açık bırak; her adayı birkaç saniye oynatıp kontrol ediyor (yaklaşık 4–5 dakika).</p>
+<table><thead><tr><th>Şehir</th><th>Video</th><th>Başlık</th><th>Durum</th><th>En yüksek kalite</th></tr></thead><tbody id="tb"></tbody></table>
+<textarea id="out" readonly placeholder="Bitince sonuç burada çıkacak"></textarea>
+<div id="pl"></div>
+<script>
+var C={'İstanbul':['SwyIXGkI4co','5UOLtygL3q8','d-gRCvJZyOU','iq2XBhbqZ8Q','Veq52FdYk0s','MJNan51FocA'],
+'İzmir':['BH_TYtXihYw','XHc7YSTOsXY','S0Ek64OHLB8'],
+'Hamburg':['GF1DYvxDq44','NpOGWHOYjFg','mfpdquRilCk','OmyDLXvaus4'],
+'Berlin':['IRqboacDNFg','rV0QpaPYzl8','4Xg-wkPazp4','bImfEZie92U'],
+'Münih':['GvUGG8ruMOw','AR3wvoQ7uPQ','4_ABTh4a3Js'],
+'Köln':['u3pwYYYeDKE','N7qrT6GdyKY'],
+'Londra':['MXmzsjABC-U','KIl5xCRRff8','DUJlUfX0skE','QrnCh_rh3qE'],
+'Paris':['YkKGantlWH0','Zt-s_60QDBo','pF8CKcwPQwE','2ar2sDGrDzc','d1_Fthp1shc','vcn9CTBnJg8'],
+'Amsterdam':['aF-vNhwW7Ks','Zf9WblufDak','e0VJc932jEI','gLBSnAN-D6I','5YgOu1HrS6A','kv2N_bAny3U'],
+'Barselona':['ob3h2kVmotQ','f4As1FjiF2U','p2n9d3ZNs8E'],
+'Roma':['j39vIidsIJI','Y4Dz9v7wedg','CMyRFwZGko4','54_skPGLNhA','8KEV5CqZPVc'],
+'Venedik':['zKGzYuT5tg0','r8N6IsoIkTk','nviU2HYj-Jc','mt7uE-n0YPI','HkuZmbVsgF4','K_Vg94nBiaY'],
+'Atina':['HEhZQY-WWo8','AGmzP33Rk3Y','xX0IenO5qAk']};
+var Q=[],R=[],tb=document.getElementById('tb'),done=0;
+Object.keys(C).forEach(function(c){C[c].forEach(function(v){Q.push({c:c,v:v})})});
+Q.forEach(function(x,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+x.c+'</td><td><a style="color:#93c5fd" target="_blank" href="https://www.youtube.com/watch?v='+x.v+'">'+x.v+'</a></td><td id="t'+i+'"></td><td id="s'+i+'" class="wait">bekliyor</td><td id="q'+i+'"></td>';tb.appendChild(tr)});
+var RANK=['tiny','small','medium','large','hd720','hd1080','hd1440','hd2160','highres'],NM={tiny:'144p',small:'240p',medium:'360p',large:'480p',hd720:'720p',hd1080:'1080p',hd1440:'1440p',hd2160:'4K',highres:'4K+'};
+function best(l){var b=-1;(l||[]).forEach(function(q){var r=RANK.indexOf(q);if(r>b)b=r});return b<0?'':NM[RANK[b]]}
+function fin(i,st,cls,title,q){var x=Q[i];x.st=st;x.title=title||'';x.q=q||'';document.getElementById('s'+i).textContent=st;document.getElementById('s'+i).className=cls;document.getElementById('t'+i).textContent=title||'';document.getElementById('q'+i).textContent=q||'';
+ done++;document.getElementById('st').textContent=done+' / '+Q.length+' kontrol edildi';if(done===Q.length){document.getElementById('st').textContent='Bitti. Aşağıdaki kutunun ekran görüntüsünü ya da içeriğini gönder.';
+ document.getElementById('out').value=Q.map(function(x){return x.c+' | '+x.v+' | '+x.st+' | '+x.q+' | '+x.title}).join('\n')}}
+function run(i,slot){if(i>=Q.length)return;var x=Q[i],box=document.createElement('div');box.id='p'+i;slot.innerHTML='';slot.appendChild(box);var started=false,ended=false;
+ function next(){if(ended)return;ended=true;try{P.destroy()}catch(e){}run(i+4,slot)}
+ var to=setTimeout(function(){if(!started){fin(i,'açılmadı','no');next()}},15000);
+ var P=new YT.Player(box,{videoId:x.v,width:192,height:108,playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,origin:location.origin},events:{
+  onReady:function(e){try{e.target.mute();e.target.playVideo()}catch(z){}},
+  onError:function(e){clearTimeout(to);if(!started){started=true;fin(i,'hata '+e.data+(e.data==150||e.data==101?' (gömülmeye kapalı)':e.data==100?' (silinmiş/gizli)':''),'no');next()}},
+  onStateChange:function(e){if(e.data!==1||started)return;started=true;clearTimeout(to);var d={};try{d=e.target.getVideoData()||{}}catch(z){}var d1=e.target.getDuration();
+   setTimeout(function(){var d2=e.target.getDuration(),lv=[];try{lv=e.target.getAvailableQualityLevels()}catch(z){}
+    var live=d.isLive===true||(d.isLive!==false&&d2>d1+1);fin(i,live?'CANLI':'kayıt (canlı değil)',live?'ok':'no',d.title,best(lv));next()},5000)}}})}
+window.onYouTubeIframeAPIReady=function(){document.getElementById('st').textContent='Kontrol ediliyor…';for(var k=0;k<4;k++){var s=document.createElement('div');document.getElementById('pl').appendChild(s);run(k,s)}};
+var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+</script></body></html>

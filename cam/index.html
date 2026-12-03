@@ -25,8 +25,9 @@ window.onYouTubeIframeAPIReady=function(){
     if(e.data===1&&!started){started=true;
      var d={};try{d=e.target.getVideoData()||{}}catch(x){}
      var dur=0;try{dur=e.target.getDuration()}catch(x){}
-     /* kayıt olarak kalmış eski yayınları canlı sayma */
-     if(d.isLive===false&&dur>0&&isFinite(dur)){post({st:'notlive',dur:Math.round(dur)});return}
+     /* kayıt olarak kalmış eski yayınları canlı sayma: isLive yoksa süre 5 sn içinde uzuyor mu diye bakılır */
+     if(d.isLive===false){post({st:'notlive',dur:Math.round(dur)});return}
+     if(d.isLive!==true){setTimeout(function(){var d2=0;try{d2=P.getDuration()}catch(x){}if(!(d2>dur+1))post({st:'notlive',dur:Math.round(d2)})},5000)}
      post({st:'playing',title:d.title||''});
      /* tarayıcılar sesli otomatik oynatmayı engeller: sessiz başla, sonra sesi açmayı dene; durursa sessiz devam */
      if(!mute){try{e.target.unMute();e.target.setVolume(100)}catch(x){}
