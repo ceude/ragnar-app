@@ -31,7 +31,7 @@ window.onYouTubeIframeAPIReady=function(){
      /* tarayıcılar sesli otomatik oynatmayı engeller: sessiz başla, sonra sesi açmayı dene; durursa sessiz devam */
      if(!mute){try{e.target.unMute();e.target.setVolume(100)}catch(x){}
       setTimeout(function(){try{if(P.getPlayerState()!==1){P.mute();P.playVideo();post({st:'muted'})}}catch(x){}},1500)}
-     setTimeout(function(){var ql='';try{ql=P.getPlaybackQuality()}catch(x){}post({st:'quality',q:ql})},15000)}
+     [15000,60000].forEach(function(ms){setTimeout(function(){var ql='',lv=[];try{ql=P.getPlaybackQuality();lv=P.getAvailableQualityLevels()||[]}catch(x){}post({st:'quality',q:ql,lv:lv.join(','),sn:ms/1000})},ms)})}
     if(e.data===0)post({st:'ended'})},
    onError:function(e){post({st:'error',code:e.data})}
   }})};

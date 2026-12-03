@@ -608,26 +608,34 @@ const CCN={TR:'Türkiye',DE:'Almanya',AT:'Avusturya',CH:'İsviçre',UK:'İngilte
 const ccOf=(...xs)=>{for(const x of xs){const m=String(x||'').match(/^\s*([A-Z]{2,4})\s*[|:\-]/)||String(x||'').match(/\b(TR|DE|UK|US|FR|NL|AZ|KKTC)\b/);if(m)return m[1]}return''};
 let RCC=null;
 /* ===== DÜNYA ŞEHİRLERİ: tam ekran canlı şehir kameraları (YouTube, GitHub Pages'teki kamera sayfası üzerinden) ===== */
+/* radyo ekranı: üç görünüm arasında ◀ ▶ ile geçilir; şehirlerde birkaç dakikada bir sıradaki şehre geçilir */
+const RMODES=['posters','art','cam'],RMN={posters:'Afişler',art:'Tablolar',cam:'Şehir kameraları'};let RAMB=null;
+function rhint(t){let h=$('#rhint');if(!h){h=document.createElement('div');h.id='rhint';document.body.appendChild(h)}h.textContent=t;h.classList.add('on');clearTimeout(rhint.t);rhint.t=setTimeout(()=>h.classList.remove('on'),3500)}
+function rambGo(m){RAMB=m;if(m==='cam'){ssHide();CAM.open(CAM.ci||0,0,true,true)}else{CAM.close(true);ssHide();ssShow(true,m)}
+ const i=RMODES.indexOf(m);rhint(`${RMN[m]}  ·  ◀ ${RMN[RMODES[(i+2)%3]]}   ${RMN[RMODES[(i+1)%3]]} ▶`)}
+function rambNav(d){const i=RMODES.indexOf(RAMB);rambGo(RMODES[(i+d+3)%3])}
 const CAMURL='https://ceude.github.io/ragnar-app/cam/';
 const CAM={L:null,on:false,ci:0,ki:0,mute:false,bad:new Set(),tries:0,t:null,
  async list(){if(this.L)return this.L;this.L=await new Promise(r=>{const t=setTimeout(()=>r([]),8000);const sc=document.createElement('script');sc.src=APPBASE+'cams.js?t='+Math.floor(Date.now()/36e5);sc.onload=()=>{clearTimeout(t);r(window.RAGNAR_CAMS||[]);sc.remove()};sc.onerror=()=>{clearTimeout(t);r([]);sc.remove()};document.head.appendChild(sc)});return this.L},
  tm(c){try{return new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:c.tz})}catch(e){return hhmm(new Date())}},
- async open(ci,ki,mute){const L=await this.list();if(!L.length)return osd('Şehir kamera listesi alınamadı');this.ci=ci||0;this.ki=ki||0;this.mute=!!mute;this.tries=0;this.on=true;ssHide();
+ async open(ci,ki,mute,radio){const L=await this.list();if(!L.length)return osd('Şehir kamera listesi alınamadı');this.ci=(ci||0)%L.length;this.ki=ki||0;this.mute=!!mute;this.radio=!!radio;this.tries=0;this.on=true;ssHide();
+  clearInterval(this.auto);if(this.radio)this.auto=setInterval(()=>{if(this.on&&this.radio&&this.L.length>1)this.step(1,0)},180000);
   let el=$('#camv');if(!el){el=document.createElement('div');el.id='camv';el.innerHTML='<iframe id="camf" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" scrolling="no"></iframe><div id="caml"></div><div id="camw"></div>';document.body.appendChild(el)}
   el.classList.add('on');this.load()},
  load(){const c=this.L[this.ci],k=c.cams[this.ki];clearTimeout(this.t);$('#camw').textContent='';$('#camw').classList.add('on');$('#camw').textContent=`${c.c} · ${k.n} yükleniyor…`;
   $('#camf').src=CAMURL+'?v='+encodeURIComponent(k.v)+'&m='+(this.mute?1:0);this.label()},
- label(){const c=this.L[this.ci],k=c.cams[this.ki],l=$('#caml');if(!l)return;l.innerHTML=`<b>${esc(c.c)}</b><span>${esc(k.n)}</span><small>${this.tm(c)} · ${this.ki+1}/${c.cams.length} · ◀ ▶ kamera, ▲ ▼ şehir</small>`;l.classList.add('on');clearTimeout(this.lt);this.lt=setTimeout(()=>l.classList.remove('on'),6000)},
+ label(){const c=this.L[this.ci],k=c.cams[this.ki],l=$('#caml');if(!l)return;l.innerHTML=`<b>${esc(c.c)}</b><span>${esc(k.n)}</span><small>${this.tm(c)} · ${this.ki+1}/${c.cams.length} · ${this.radio?'▲ ▼ şehir, ◀ ▶ afiş ve tablolar':'◀ ▶ kamera, ▲ ▼ şehir'}</small>`;l.classList.add('on');clearTimeout(this.lt);this.lt=setTimeout(()=>l.classList.remove('on'),6000)},
  step(dc,dk){const L=this.L;if(dc){this.ci=(this.ci+dc+L.length)%L.length;this.ki=0}else{const n=L[this.ci].cams.length;this.ki=(this.ki+dk+n)%n}this.tries=0;this.load()},
  skip(why){const c=this.L[this.ci],k=c.cams[this.ki];this.bad.add(k.v);LOG.add('warn','Şehir kamerası açılamadı',{sehir:c.c,kamera:k.n,v:k.v,neden:why});
   if(++this.tries>=c.cams.length){$('#camw').textContent=`${c.c}: şu an yayında kamera yok. ▲ ▼ ile başka şehre geç.`;$('#camw').classList.add('on');return}
   osd(`${k.n} şu an yayında değil, sıradakine geçiliyor`);const n=c.cams.length;this.ki=(this.ki+1)%n;this.load()},
  msg(m){if(!this.on||!m||m.rg!=='cam')return;const c=this.L[this.ci],k=c.cams[this.ki];if(m.v!==k.v)return;
   if(m.st==='playing'){$('#camw').classList.remove('on');this.tries=0;LOG.add('info','Şehir kamerası oynuyor',{sehir:c.c,kamera:k.n,v:k.v,ses:this.mute?'kapalı':'açık'})}
-  else if(m.st==='quality')LOG.add('info','Şehir kamerası kalitesi',{sehir:c.c,kamera:k.n,kalite:m.q});
+  else if(m.st==='quality')LOG.add('info','Şehir kamerası kalitesi',{sehir:c.c,kamera:k.n,kalite:m.q,secenekler:m.lv||'',saniye:m.sn});
+  else if(m.st==='muted')LOG.add('warn','Şehir kamerası sesi açılamadı',{sehir:c.c});
   else if(m.st==='error'||m.st==='notlive'||m.st==='timeout'||m.st==='ended')this.skip(m.st+(m.code!=null?' '+m.code:''))},
- close(){if(!this.on)return;this.on=false;clearTimeout(this.lt);const el=$('#camv');if(el){$('#camf').src='about:blank';el.classList.remove('on')}LOG.add('info','Şehir kameraları kapatıldı',{})},
- key(kc){if(kc===37)return this.step(0,-1);if(kc===39)return this.step(0,1);if(kc===38)return this.step(-1,0);if(kc===40)return this.step(1,0);if(kc===13)return this.label();this.close()}};
+ close(quiet){if(!this.on)return;this.on=false;clearTimeout(this.lt);clearInterval(this.auto);if(!quiet)RAMB=null;const el=$('#camv');if(el){$('#camf').src='about:blank';el.classList.remove('on')}LOG.add('info','Şehir kameraları kapatıldı',{})},
+ key(kc){if(this.radio&&(kc===37||kc===39))return rambNav(kc===39?1:-1);if(kc===37)return this.step(0,-1);if(kc===39)return this.step(0,1);if(kc===38)return this.step(-1,0);if(kc===40)return this.step(1,0);if(kc===13)return this.label();this.close()}};
 addEventListener('message',e=>{try{CAM.msg(e.data)}catch(x){}});
 V.cities=()=>`<div class="ptop"><h1>Dünya şehirleri</h1></div><p class="sub2">Büyük şehirlerden canlı kamera görüntüleri, tam ekran. Önce şehri, sonra kamerayı seç; izlerken ◀ ▶ ile kameralar, ▲ ▼ ile şehirler arasında geçersin.</p><div id="cityl" class="grid"><div class="spin"></div></div>`;
 AF.cities=async(a,tok)=>{const L=await CAM.list();if(tok!==RT)return;$('#cityl').innerHTML=L.length?L.map((c,i)=>`<div class="lc city" data-f data-act="cityo" data-a="${i}"><b>${esc(c.c)}</b><small>${esc(c.ulke)} · ${c.cams.length} kamera · saat ${CAM.tm(c)}</small></div>`).join(''):'<p class="empty">Kamera listesi alınamadı.</p>';focus($('#cityl [data-f]'))};
@@ -1576,8 +1584,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'hqY':HUE.dim('film');return HQGO&&HQGO();
  case'hqN':return HQGO&&HQGO();
  case'epgfix':{ST.epgOffI=+d.i;ST.epgOff=[0,-1,-2,-3,1,2,3][ST.epgOffI];saveST();Object.keys(API.C).forEach(k=>{if(k[0]==='e')delete API.C[k]});$('#toast').classList.remove('on');osd('Rehber saatleri düzeltildi');if(LV){API.epg(LV.id,4).then(ep=>{LEPG=ep;bandEpg()})}return}
- case'ramb':{toast('Radyo çalarken ekranda ne olsun?','',`<div class="bt"><div class="btn sm" data-f data-act="rmode" data-m="art">Tablolar</div><div class="btn sm" data-f data-act="rmode" data-m="posters">Afişler</div><div class="btn sm" data-f data-act="rmode" data-m="cam">Şehir kameraları</div></div>`,12000);return focus($('#toast [data-act=rmode]'))}
- case'rmode':{$('#toast').classList.remove('on');if(d.m==='cam')return CAM.open(0,0,true);return ssShow(true,d.m)}
+ case'ramb':return rambGo('posters');
  case'camo':return CAM.open(+d.c,+d.k,false);
  case'citygo':return render('cities');
  case'cityo':return render('cityc',d.a);
@@ -1718,7 +1725,7 @@ async function ssRender(){const m=$('#ssm');if(!m)return;const my=SSM;
 function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remove();return true}
 setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss'))return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
-addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
+addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
  const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m)return focus(m==='l'||m==='r'?[...$('#toast').querySelectorAll('[data-f]')].find(x=>x!==cur)||cur:cur);if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
