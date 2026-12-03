@@ -692,11 +692,11 @@ function radView(it){{const ab=$('#ramb');if(ab)ab.style.display=it&&it.radio?''
  if(!r){r=document.createElement('div');r.id='radv';$('#live').prepend(r)}r.innerHTML=`<div class="rvc">${it.icon?`<img src="${esc(it.icon)}" alt="">`:`<div class="rvi">${IC.radio}</div>`}<b>${esc(clean(it.name))}</b><small>Canlı radyo</small></div>`}
 /* ================= BEBEK UYUTMA: tamamen siyah ekran, isteğe bağlı Hue %20 kırmızı =================
    Açıkken tüm Hue efektleri (film kısma, radyo, gol, kırmızı kart), bildirimler ve ekran koruyucu durur. Ses tuşları dışında her tuş çıkarır. */
-const BABY={on:false,from:null,
+const BABY={on:false,from:null,saved:null,
  ask(el){this.from=el||null;miniStop();const h=HUE.ok();toast('Bebek uyutma',h?'Hue ışıkları %20 parlaklıkta kırmızıya ayarlansın mı?':'Hue ışıkları bağlı değil. Önce bağlamak ister misin?',
   `<div class="bt">${h?'<div class="btn sm pri" data-f data-act="babygo" data-h="1">Evet, kırmızı yap</div><div class="btn sm" data-f data-act="babygo" data-h="0">Hayır, sadece ekranı karart</div>':'<div class="btn sm pri" data-f data-act="babygo" data-h="0">Sadece ekranı karart</div><div class="btn sm" data-f data-act="babygo" data-h="pair">Hue\'yu bağla</div>'}</div>`,60000);
   setTimeout(()=>{const b=$('#toast [data-f]');if(b)focus(b)},60)},
- async light(){if(!HUE.ok())return;const st={on:true,bri:51,xy:hexXY('ff0000'),transitiontime:30};
+ async light(){if(!HUE.ok())return;this.saved=null;try{this.saved=await hueStates()}catch(e){}const st={on:true,bri:51,xy:hexXY('ff0000'),transitiontime:30};
   for(let n=0;n<3;n++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);const r=await fetch(HUE.base()+'/groups/'+ST.hue.g+'/action',{method:'PUT',body:JSON.stringify(st),signal:c.signal});clearTimeout(t);await r.json();LOG.add('info','Bebek uyutma: Hue %20 kırmızı',{oda:ST.hue.gname||ST.hue.g});return}catch(e){await new Promise(r=>setTimeout(r,1200))}}
   LOG.add('warn','Bebek uyutma: Hue ayarlanamadı',{})},
  start(h){if(this.on)return;miniStop();if(RMOOD.on||RMOOD.t){clearInterval(RMOOD.t);RMOOD.t=null;RMOOD.on=false;RMOOD.saved=null}
@@ -705,7 +705,9 @@ const BABY={on:false,from:null,
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()},
  exit(){if(!this.on)return;this.on=false;const d=$('#baby');if(d)d.remove();document.documentElement.classList.remove('baby');
   try{webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_ON)}catch(e){}
-  const b=$('#view [data-act=babyask]');if(b)focus(b);else{render('amb');setTimeout(()=>{const x=$('#view [data-act=babyask]');if(x)focus(x)},300)}}};
+  const fb=()=>{const b=$('#view [data-act=babyask]');if(b)focus(b);else{render('amb');setTimeout(()=>{const x=$('#view [data-act=babyask]');if(x)focus(x)},300)}};fb();
+  if(this.saved)setTimeout(()=>{toast('Işıklar eski hâline dönsün mü?','Bebek uyutmadan önceki ışıklara döner.','<div class="bt"><div class="btn sm pri" data-f data-act="babyrs" data-v="1">Evet, eski hâline dönsün</div><div class="btn sm" data-f data-act="babyrs" data-v="0">Hayır, kırmızı kalsın</div></div>',30000);setTimeout(()=>{const b=$('#toast [data-f]');if(b)focus(b)},60)},350)},
+ rs(v){$('#toast').classList.remove('on');unf();const S=this.saved;this.saved=null;if(v&&S){hueRestoreStates(S);LOG.add('info','Bebek uyutma: ışıklar eski hâline döndü',{})}const b=$('#view [data-act=babyask]');if(b)focus(b)}};
 
 /* ================= PHILIPS HUE: film açılınca odayı kıs, bitince eski hâline getir ================= */
 const HUEO={hr:[16,17,18,19,20,21],lv:[5,10,20,30],lvN:['%5','%10','%20','%30'],pz:[40,60,-1],pzN:['%40','%60','Değişmesin']};
@@ -1605,6 +1607,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'camo':return CAM.open(+d.c,+d.k,false);
  case'citygo':return render('cities');
  case'babyask':return BABY.ask(el);
+ case'babyrs':return BABY.rs(d.v==='1');
  case'babygo':$('#toast').classList.remove('on');unf();if(d.h==='pair')return render('huepair');return BABY.start(d.h==='1');
  case'cityo':return render('cityc',d.a);
  case'pmy':{const q=$('#lhq');q.classList.remove('on');delete q.dataset.pmq;if(LC.ev)PREM.start(LC.ev);return}
