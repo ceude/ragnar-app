@@ -4,8 +4,8 @@
 window.RAGNAR_CAMS=[
  {c:'İstanbul',ulke:'Türkiye',tz:'Europe/Istanbul',cams:[
   {n:'Boğaz',v:'SwyIXGkI4co'},
-  {n:'İstanbul turistik kameralar',v:'5UOLtygL3q8'},
-  {n:'İstanbul seyir',v:'d-gRCvJZyOU'}]},
+  {n:'İstanbul turistik kameralar',v:'5UOLtygL3q8'}
+]},
  {c:'Hamburg',ulke:'Almanya',tz:'Europe/Berlin',cams:[
   {n:'Hamburg Limanı',v:'GF1DYvxDq44'},
   {n:'Liman ve Landungsbrücken',v:'NpOGWHOYjFg'},
