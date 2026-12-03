@@ -1106,6 +1106,3 @@ html.tv #side.open .snp{transition:none}
 .dfc p{margin:0;font-size:14px;line-height:1.35;color:#c9ccd3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dfc em{margin-top:auto;font-style:normal;font-size:12px;color:#8a909b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dfc.fx{box-shadow:0 0 0 3px #fff!important;background:#232837}
-
-/* 1.14.0: TV'de büyük gölgeler yok (her açılışta tüm ekran yeniden boyanıyordu) */
-html.tv #side.open,html.tv #psub,html.tv .hb2i,html.tv #lcomp #lctop,html.tv #prem .pm2c{box-shadow:none!important}

@@ -265,7 +265,7 @@ V.me=()=>{HKEY=null;return`<div class="btop"><h1>Profilim</h1></div><div class="
 /* ---------- Netflix tarzı: odaktaki kart genişler, altında bilgi; sayfanın arkasında odaktaki içeriğin görseli ---------- */
 let PBGK=null,PBGT=null,RIT=null;
 function pbgSet(it){const b=$('#pbg');if(!b||!it)return;const k=reg(it);if(PBGK===k)return;PBGK=k;clearTimeout(PBGT);PBGT=setTimeout(()=>{const sr=it.k==='ep'?REG.get('series:'+it.sid)||{}:it,pic=sr.bd||it.bd||sr.icon||it.icon||it.scover;
-  if(!pic||IMG.bad.has(pic)){b.style.backgroundImage='';b.classList.remove('on');return}const u=isz(pic,(sr.bd||it.bd)?'w780':'w500');const im=new Image();im.onload=()=>{if(PBGK!==k)return;b.style.backgroundImage=`url("${u}")`;b.classList.add('on')};im.src=u},REP?700:400)}
+  if(!pic||IMG.bad.has(pic)){b.style.backgroundImage='';b.classList.remove('on');return}const u=isz(pic,(sr.bd||it.bd)?'w1280':'w500');const im=new Image();im.onload=()=>{if(PBGK!==k)return;b.style.backgroundImage=`url("${u}")`;b.classList.add('on')};im.src=u},REP?700:400)}
 const KTR={vod:'Film',series:'Dizi',ep:'Dizi',live:'Kanal'};
 function rinfoMeta(it){const sr=it.k==='ep'?REG.get('series:'+it.sid)||{}:it,dn=dispName(it.k==='ep'?(it.sname||sr.name||it.name):it.name);
  const parts=[KTR[it.k]||'',sr.genre?String(sr.genre).split(/[,/]/)[0].trim():'',sr.year||dn.y||'',sr.seasons?sr.seasons+' Sezon':'',sr.rating&&+sr.rating?'★ '+(+sr.rating).toFixed(1):''].filter(Boolean);
