@@ -6,7 +6,7 @@ window.addEventListener('error',e=>{try{if(localStorage.getItem('rg-boot')!=='ok
    ========================================================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const save=(k,v)=>{const t0=performance.now();try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}const ms=performance.now()-t0;if(ms>=30&&typeof PERF!=='undefined')PERF.op('kayıt '+k,ms)};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC={me:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),starf:'',radio:ic('<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-4"/><circle cx="15.5" cy="14" r="2.5"/><path d="M6 12h4M6 16h4"/>'),amb:ic('<path d="M12 3c1 3.5 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2 1-3.3 2-4.3.3 1.8 1.3 2.8 2.5 2.8 0-3 0-5.5 0-8z"/>'),team:ic('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>'),home:ic('<path d="M3 11l9-8 9 8v9h-6v-6H9v6H3z"/>'),live:ic('<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/>'),series:ic('<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 5h12"/>'),films:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'),search:ic('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),settings:ic('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'),au:ic('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 010 6"/>'),cc:ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 10.2a2 2 0 100 3.6M16.5 10.2a2 2 0 100 3.6"/>'),
@@ -39,7 +39,7 @@ const AVO=["tilki", "panda", "baykus", "kedi", "ayi", "penguen", "aslan", "tavsa
 const av=(p,sz)=>p.av&&AVS[p.av]?`<i class="av${sz?' '+sz:''} avp" style="background:${AVS[p.av][0]}"><svg viewBox="0 0 100 100" aria-hidden="true">${AVS[p.av][1]}</svg></i>`:`<i class="av${sz?' '+sz:''}" style="background:${PCOL[(p.col||0)%PCOL.length]}">${esc((p.name||'?').trim().charAt(0).toLocaleUpperCase('tr-TR'))}</i>`;
 /* avatarı olmayan profile boşta olan ilk avatarı ver (bir kez, kalıcı) */
 function avFill(){let ch=false;PROFS.forEach(p=>{if(!p.av||!AVS[p.av]){const free=AVO.filter(a=>!PROFS.some(q=>q.av===a));p.av=free[0]||AVO[0];ch=true}});if(ch)save('rg-profs',PROFS)}
-function useProfile(id){PID=id;PGOK=false;save('rg-pid',id);const p=PROF();PF=load(pkey('rg-pf'),{});RECS=load(pkey('rg-rec'),[]);HIST=load(pkey('rg-hist'),{});FAVL=load(pkey('rg-fav'),[]);MYL=load(pkey('rg-my'),[]);try{wtLoad();setTimeout(wtPull,800)}catch(e){}
+function useProfile(id){PID=id;try{dfLoad()}catch(e){}PGOK=false;save('rg-pid',id);const p=PROF();PF=load(pkey('rg-pf'),{});RECS=load(pkey('rg-rec'),[]);HIST=load(pkey('rg-hist'),{});FAVL=load(pkey('rg-fav'),[]);MYL=load(pkey('rg-my'),[]);try{wtLoad();setTimeout(wtPull,800)}catch(e){}
  if(p.sub!=null)ST.sub=p.sub;if(p.aud!=null)ST.aud=p.aud;save('rg-st',ST);UNL=false;SIDX={};drawSide();LOG.add('info','Profil: '+(p.kid?'çocuk':'yetişkin'),{})}
 let PGOK=false;
 function profGate(cb){const p=PROF();if(p.kid&&!PGOK)return pad('pin',()=>{PGOK=true;cb()});cb()}
@@ -215,7 +215,7 @@ function meRows(){
  const my=MYL.slice().reverse().map(poster),cw=cwAll().map(cwCard),
   fl=Object.keys(WT.f).map(id=>({k:'vod',id,name:WT.f[id].name,icon:WT.f[id].icon,ext:WT.f[id].ext||'',ts:WT.f[id].ts})).sort((a,b)=>b.ts-a.ts).map(poster),
   sr=Object.keys(WT.s).filter(id=>WT.s[id].fin).map(id=>({k:'series',id,name:WT.s[id].name,icon:WT.s[id].icon,ts:WT.s[id].fin})).sort((a,b)=>b.ts-a.ts).map(poster);
- const h=row('Listem',my)+row('Devam ettiklerim',cw)+row('İzlenen filmler',fl)+row('Bitirilen diziler',sr);
+ const df=DF.map(dfCard);const h=row('Defterim · '+DF.length+' cümle',df)+row('Listem',my)+row('Devam ettiklerim',cw)+row('İzlenen filmler',fl)+row('Bitirilen diziler',sr);
  return h||'<p class="empty">Henüz bir şey yok. Listene içerik ekle ya da "İzledim" diye işaretle.</p>'}
 
 /* ---------- görsel yardımcılar ---------- */
@@ -265,7 +265,7 @@ V.me=()=>{HKEY=null;return`<div class="btop"><h1>Profilim</h1></div><div class="
 /* ---------- Netflix tarzı: odaktaki kart genişler, altında bilgi; sayfanın arkasında odaktaki içeriğin görseli ---------- */
 let PBGK=null,PBGT=null,RIT=null;
 function pbgSet(it){const b=$('#pbg');if(!b||!it)return;const k=reg(it);if(PBGK===k)return;PBGK=k;clearTimeout(PBGT);PBGT=setTimeout(()=>{const sr=it.k==='ep'?REG.get('series:'+it.sid)||{}:it,pic=sr.bd||it.bd||sr.icon||it.icon||it.scover;
-  if(!pic||IMG.bad.has(pic)){b.style.backgroundImage='';b.classList.remove('on');return}const u=isz(pic,(sr.bd||it.bd)?'w1280':'w500');const im=new Image();im.onload=()=>{if(PBGK!==k)return;b.style.backgroundImage=`url("${u}")`;b.classList.add('on')};im.src=u},250)}
+  if(!pic||IMG.bad.has(pic)){b.style.backgroundImage='';b.classList.remove('on');return}const u=isz(pic,(sr.bd||it.bd)?'w780':'w500');const im=new Image();im.onload=()=>{if(PBGK!==k)return;b.style.backgroundImage=`url("${u}")`;b.classList.add('on')};im.src=u},REP?700:400)}
 const KTR={vod:'Film',series:'Dizi',ep:'Dizi',live:'Kanal'};
 function rinfoMeta(it){const sr=it.k==='ep'?REG.get('series:'+it.sid)||{}:it,dn=dispName(it.k==='ep'?(it.sname||sr.name||it.name):it.name);
  const parts=[KTR[it.k]||'',sr.genre?String(sr.genre).split(/[,/]/)[0].trim():'',sr.year||dn.y||'',sr.seasons?sr.seasons+' Sezon':'',sr.rating&&+sr.rating?'★ '+(+sr.rating).toFixed(1):''].filter(Boolean);
@@ -472,11 +472,11 @@ AF.search=async(sc,tok)=>{sc=sc||'all';const D={};SDATA={sc,D};for(const k of SC
   for(let i=0;i<all.length;i++){const it=all[i];if(!hid.has(it.cat)&&!(pinOn()&&!UNL&&ad.has(it.cat))&&(!kidSet||kidSet.has(it.cat)))out.push([fold(U(clean(it.name))),it]);if(i%1500===1499){await yieldT();if(tok!==RT)return}}
   D[k]=out;SIDX[k]={ck,v:out}}catch(e){D[k]=[]}if(tok!==RT)return;if(Q)drawSearch()}
  if(tok!==RT)return;drawSearch()};
-let SF=null;
+let SF=null,KDT=null;
 let FZ=0;
 function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return m+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){const v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));c.push(v);if(v<mn)mn=v}if(mn>m)return m+1;p=c}return p[b.length]}
-async function fuzzy(q){const my=++FZ,qw=fold(q).split(/\s+/).filter(x=>x.length>=2);if(!qw.length||!SDATA)return;const{D}=SDATA,out=[];let n=0;
- for(const k in D){if(SF&&k!==SF)continue;const L=D[k];for(let i=0;i<L.length;i++){if(++n%4000===0){await yieldT();if(my!==FZ)return}const t=L[i][0];if(t.includes(fold(q)))continue;const tw=t.split(/[^A-Z0-9]+/);
+async function fuzzy(q){const my=++FZ,QF=fold(q),qw=QF.split(/\s+/).filter(x=>x.length>=2);if(!qw.length||!SDATA)return;const{D}=SDATA,out=[];let n=0;
+ for(const k in D){if(SF&&k!==SF)continue;const L=D[k];for(let i=0;i<L.length;i++){if(++n%1200===0){await yieldT();if(my!==FZ)return}const t=L[i][0];if(t.includes(QF))continue;const tw=t.split(/[^A-Z0-9]+/);
   if(qw.every(w=>tw.some(x=>x.indexOf(w)===0||lev(w,x.slice(0,w.length+1),w.length>=7?2:1)<=(w.length>=7?2:1)||lev(w,x,w.length>=7?2:1)<=(w.length>=7?2:1)))){out.push(L[i][1]);if(out.length>=24)break}}if(out.length>=24)break}
  if(my!==FZ||Q!==q||!out.length||!$('#sres'))return;$('#sres').insertAdjacentHTML('beforeend',`<div class="srt" style="margin-top:18px">Bunu mu aradın?</div><div class="sgrid">${out.map(i=>i.k==='live'?`<div class="tvi" data-f data-act="live" data-key="${reg(i)}" style="width:300px">${img(i.icon)}<b>${esc(clean(i.name))}</b></div>`:poster(i)).join('')}</div>`)}
 function drawSearch(){FZ++;$('#qbox').innerHTML=Q?esc(Q.toLocaleLowerCase('tr-TR'))+'<i class="caret"></i>':`<span class="ph">Ara: dizi, film, kanal</span>`;if(!SDATA)return;const{D}=SDATA,R={};let tot=0;
@@ -1171,11 +1171,11 @@ let EXT=null,EXTT=null;
 /* ikinci altyazı (dil öğrenme): internetten gelen ayrı bir altyazı, birincinin hemen üstünde */
 let EXT2=null,EXT2T=null;
 const isDeAudio=()=>{const a=(TRK.au||[]).find(x=>x.i===TRK.ca)||(TRK.au||[])[0];return!!a&&/^(ger|deu|de)$/i.test(a.lang||'')};
-function s2Stop(){clearInterval(EXT2T);EXT2T=null;EXT2=null;const q=$('#sub2');if(q)q.style.display='none'}
+function s2Stop(){clearInterval(EXT2T);EXT2T=null;EXT2=null;const q=$('#sub2');if(q)q.style.display='none';dfChip()}
 async function s2Start(lang){s2Stop();if(!lang||lang==='off'||!OS.on()||!PL)return;const me=PL;EXT2={cues:[],last:-2,lang,busy:true};panRefresh();
  try{const r=await OS.search(PL,lang);if(PL!==me||!EXT2)return;if(!r.length){EXT2=null;osd(lname(lang)+' ikinci altyazı bulunamadı');panRefresh();return}
   const tx=await OS.fetchSub(r[0].fid);if(PL!==me||!EXT2)return;const c=parseSrt(tx);if(!c.length)throw new Error('dosya okunamadı');
-  EXT2={cues:c,last:-2,lang,fid:r[0].fid,rel:null};EXT2T=setInterval(s2Tick,200);LOG.add('info','İkinci altyazı açıldı',{dil:lang});osd('İkinci altyazı: '+lname(lang));if(EXT)s2Sync(false)}
+  EXT2={cues:c,last:-2,lang,fid:r[0].fid,rel:null};EXT2T=setInterval(s2Tick,200);dfChip();LOG.add('info','İkinci altyazı açıldı',{dil:lang});osd('İkinci altyazı: '+lname(lang));if(EXT)s2Sync(false)}
  catch(e){EXT2=null;osd('İkinci altyazı açılamadı');LOG.add('warn','İkinci altyazı hatası: '+e.message,{})}panRefresh()}
 const s2Note=o=>'Şu an: '+(o>0?'+':'')+o.toFixed(1)+' sn'+(EXT2&&EXT2.rel!=null?' · birinciyle otomatik eşitlendi':'');
 const s2Off=()=>{const pr=pref(PK);return(EXT2&&EXT2.rel!=null?(pr.sd||0)+EXT2.rel:0)+(pr.s2d||0)};
@@ -1188,6 +1188,23 @@ function s2Sync(manual){if(!EXT||!EXT2||!EXT.cues.length||!EXT2.cues.length)retu
  let fs=-1,T=[];for(let dl=bd-0.5;dl<=bd+0.5;dl+=0.05){const n=sc(dl,0.2,1);if(n>fs){fs=n;T=[dl]}else if(n===fs)T.push(dl)}const fd=T.length?(T[0]+T[T.length-1])/2:bd;
  EXT2.rel=Math.round(fd*100)/100;const pr=pref(PK);if(manual||pr.s2d==null)pr.s2d=0;savePF();EXT2.last=-2;
  LOG.add('info','İkinci altyazı birinciyle eşitlendi',{kayma:EXT2.rel,eslesen:fs,a:A.length,b:B.length});osd('İkinci altyazı birinciyle eşitlendi ('+(EXT2.rel>0?'+':'')+EXT2.rel.toFixed(1)+' sn)');return true}
+/* ===== ALMANCA (dil) DEFTERİ: çift altyazı açıkken ekrandaki cümle çiftini kaydet; Profilim'de durur ===== */
+let DF=[];const dfLoad=()=>{DF=load(pkey('rg-df'),[])},dfSave=()=>save(pkey('rg-df'),DF);dfLoad();
+const dfOn=()=>!!(scr==='player'&&EXT2&&EXT2.cues&&EXT2.cues.length);
+function dfChip(){const c=$('#dfb');if(c)c.style.display=dfOn()?'':'none'}
+function dfAdd(){if(!dfOn()||!PL)return;const t=AV.time()/1000,C=EXT2.cues,tt=t-s2Off();let k=-1;for(let i=0;i<C.length;i++){if(C[i].s<=tt+0.3)k=i;else break}
+ if(k<0||tt-C[k].e>4)return toast('Kaydedilecek cümle yok','İkinci altyazı ekranda görünürken tekrar dene.',null,2500);
+ const b=subClean(C[k].t).replace(/\n+/g,' ').trim();let a='';
+ if(EXT&&EXT.cues){const P=EXT.cues,pt=t-(pref(PK).sd||0);let j=-1;for(let i=0;i<P.length;i++){if(P[i].s<=pt+0.3)j=i;else break}if(j>=0&&pt-P[j].e<4)a=subClean(P[j].t)}
+ if(!a&&Date.now()-SUBLAST.at<6000)a=SUBLAST.tx;a=String(a||'').replace(/\n+/g,' ').trim();
+ if(DF.some(x=>x.b===b&&x.it&&x.it.id===PL.id))return toast('Bu cümle zaten defterde','',null,2000);
+ const al=EXT?EXT.info.lang:((TRK.tx||[]).find(x=>x.i===TRK.cs)||{}).lang||'';
+ const it=PL,keep={k:it.k,id:it.id,name:it.name,icon:it.icon,ext:it.ext,url:it.url,sid:it.sid,sname:it.sname,scover:it.scover,season:it.season,num:it.num};
+ DF.unshift({id:Date.now().toString(36),ts:Date.now(),t:Math.max(0,Math.floor(C[k].s+s2Off())),b,bl:EXT2.lang,a,al,it:keep});if(DF.length>400)DF.length=400;dfSave();
+ toast('Deftere eklendi',b.length>70?b.slice(0,67)+'…':b,null,2200);LOG.add('info','Deftere cümle eklendi',{dil:EXT2.lang,toplam:DF.length})}
+const dfCard=(x,i)=>{const it=x.it||{},w=dispName(it.k==='ep'?it.sname:it.name).t+(it.k==='ep'?` · S${it.season}:B${it.num}`:'')+' · '+fmt(x.t);
+ return`<div class="dfc" data-f data-act="dfopen" data-i="${esc(x.id)}"><small>${esc(lname(x.bl||''))}</small><b>${esc(x.b)}</b>${x.a?`<p>${esc(x.a)}</p>`:''}<em>${esc(w)}</em></div>`};
+function dfOpen(id){const x=DF.find(y=>y.id===id);if(!x)return;toast(x.b,x.a||'',`<div class="bt"><div class="btn sm pri" data-f data-act="dfgo" data-i="${esc(id)}">${IC.play} Sahneye git</div><div class="btn sm" data-f data-act="dfdel" data-i="${esc(id)}">Sil</div><div class="btn sm" data-f data-act="toastx">Vazgeç</div></div>`,15000);focus($('#toast [data-act=dfgo]'))}
 function s2Tick(){if(!EXT2||!EXT2.cues.length||scr!=='player')return;const t=AV.time()/1000-s2Off(),C=EXT2.cues;let lo=0,hi=C.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(C[m].s<=t){k=m;lo=m+1}else hi=m-1}
  const idx=k>=0&&C[k].e>t?k:-1;if(idx!==EXT2.last){EXT2.last=idx;const q=$('#sub2'),pr=pref(PK);if(idx<0)q.style.display='none';else{q.innerHTML=esc(subClean(C[idx].t)).replace(/\n/g,'<br>');q.style.display='block';
   q.style.fontSize={s:'19px',m:'24px',l:'30px'}[pr.size];q.style.color=pr.color==='#ffd84a'?'#ffffff':'#ffd84a';q.style.background={none:'transparent',semi:'rgba(0,0,0,.55)',box:'#000'}[pr.bg];q.style.textShadow=pr.bg==='none'?'0 2px 6px #000,0 0 2px #000':'none'}}
@@ -1199,7 +1216,7 @@ function extStart(cues,info){extStop();EXT={cues,info,last:-2};if(SUBAPI){try{we
 function extStop(){clearInterval(EXTT);EXTT=null;if(EXT){EXT=null;$('#sub').style.display='none'}}
 function extTick(){if(!EXT||scr!=='player')return;const t=AV.time()/1000-(pref(PK).sd||0),C=EXT.cues;let lo=0,hi=C.length-1,k=-1;while(lo<=hi){const m=(lo+hi)>>1;if(C[m].s<=t){k=m;lo=m+1}else hi=m-1}
  const idx=k>=0&&C[k].e>t?k:-1;if(idx===EXT.last)return;EXT.last=idx;subPaint(idx>=0?C[idx].t:'')}
-function subPaint(tx){const el=$('#sub'),pr=pref(PK);if(!tx){el.style.display='none';s2Pos();return}setTimeout(s2Pos,0);
+function subPaint(tx){const el=$('#sub'),pr=pref(PK);if(tx)SUBLAST={tx:subClean(tx),at:Date.now()};if(!tx){el.style.display='none';s2Pos();return}setTimeout(s2Pos,0);
  el.innerHTML=esc(subClean(tx)).replace(/\n/g,'<br>');el.style.display='block';el.className='p-'+pr.pos;el.style.fontSize={s:'22px',m:'28px',l:'36px'}[pr.size];el.style.color=pr.color;
  el.style.background={none:'transparent',semi:'rgba(0,0,0,.55)',box:'#000'}[pr.bg];el.style.textShadow=pr.bg==='none'?'0 2px 6px #000,0 0 2px #000':'none'}
 async function osAuto(){const pr=pref(PK);if(!OS.on()||!PL)return;if(pr.s2&&pr.s2!=='off'&&!EXT2)setTimeout(()=>{if(PL&&!EXT2)s2Start(pr.s2)},1500);if(pr.os&&pr.osid&&PL&&pr.osid!==PL.id)pr.os=null;if(pr.os&&String(pr.os).indexOf('tr:')===0){const c=mtLoad(String(pr.os).slice(3));if(c&&c.length){mtShow(c,String(pr.os).slice(3));osd('Türkçe çeviri yüklendi');return}pr.os=null}
@@ -1328,7 +1345,8 @@ let SUBAPI=false;
 /* dosyadaki altyazıyı TV oynatıcısının kendisi kaydırır: iki yöne de çalışır, gecikme ile titremez */
 function applySubOff(){SUBAPI=false;if(!isTV||EXT||scr!=='player')return;const n=pref(PK).sd||0;try{webapis.avplay.setSubtitlePosition(Math.round(n*1000));SUBAPI=true}catch(e){SUBAPI=false}}
 function showSub(tx,d){if(SC&&tx)SC.lastTx=String(tx).trim();if(scr==='player'&&subLearn(tx))return;if(EXT||TRK.cs<0)return;const sd=scr==='player'&&!SUBAPI?(pref(PK).sd||0):0;if(sd>0){setTimeout(()=>{if(!EXT&&TRK.cs>=0)showSub0(tx,d)},sd*1000);return}showSub0(tx,d)}
-function showSub0(tx,d){const el=$('#sub'),pr=pref(PK);clearTimeout(subT);if(!tx){el.style.display='none';s2Pos();return}setTimeout(s2Pos,0);
+let SUBLAST={tx:'',at:0};
+function showSub0(tx,d){const el=$('#sub'),pr=pref(PK);clearTimeout(subT);if(tx)SUBLAST={tx:subClean(tx),at:Date.now()};if(!tx){el.style.display='none';s2Pos();return}setTimeout(s2Pos,0);
  el.innerHTML=esc(subClean(tx)).replace(/\n/g,'<br>');el.style.display='block';el.className='p-'+pr.pos;el.style.fontSize={s:'22px',m:'28px',l:'36px'}[pr.size];el.style.color=pr.color;
  el.style.background={none:'transparent',semi:'rgba(0,0,0,.55)',box:'#000'}[pr.bg];el.style.textShadow=pr.bg==='none'?'0 2px 6px #000,0 0 2px #000':'none';subT=setTimeout(()=>el.style.display='none',Math.max(1200,+d||3000))}
 /* parça değişince TV oynatıcısı kendiliğinden durup kalkabiliyor: düğmedeki durumu oynatıcıya yeniden uygula */
@@ -1548,7 +1566,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'sfil':SF=d.k||null;drawSearch();return focus($(`#sres [data-act=sfil][data-k="${d.k||''}"]`));
  case'rq':Q=d.q;drawSearch();return focus($('#sres [data-f]')||$('[data-act=key]'));
  case'rqclr':RECS=[];save(pkey('rg-rec'),RECS);drawSearch();return focus($('[data-act=key]'));
- case'key':Q=d.v==='DEL'?Q.slice(0,-1):(Q+d.v).slice(0,24);return drawSearch();
+ case'key':{Q=d.v==='DEL'?Q.slice(0,-1):(Q+d.v).slice(0,24);FZ++;$('#qbox').innerHTML=Q?esc(Q.toLocaleLowerCase('tr-TR'))+'<i class="caret"></i>':`<span class="ph">Ara: dizi, film, kanal</span>`;clearTimeout(KDT);KDT=setTimeout(()=>{if(cv==='search')drawSearch()},Q.length<=1?60:200);return}
  case'cat':{const lockd=d.ad&&pinOn()&&!UNL;const goIn=()=>{const f=$(d.t==='live'?'#chl [data-f]':'#vg [data-f]');if(f)focus(f)};
   if(lockd)return pad('pin',async()=>{e.innerHTML=e.textContent;await loadCat(d.t,d.c);goIn()});if(!e.classList.contains('sel')){clearTimeout(CT);return loadCat(d.t,d.c).then(goIn)}return goIn()}
  case'catpick':return catPick(d.t);
@@ -1562,6 +1580,10 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'deps':if(SEAS)SEAS.cur=SEAS.cur||+SEAS.ss[0];return render('eps',d.key);
  case'playe':if(e.dataset.lpd){delete e.dataset.lpd;return}return ensureEps(it).then(()=>openPlayer(it));
  case'psub':return psubOpen();
+ case'dfadd':return dfAdd();
+ case'dfopen':return dfOpen(d.i);
+ case'dfgo':{const x=DF.find(y=>y.id===d.i);$('#toast').classList.remove('on');if(!x||!x.it)return;const it=x.it;return(it.k==='ep'?ensureEps(it):Promise.resolve()).then(()=>openPlayer(it,Math.max(0,x.t-3)))}
+ case'dfdel':{DF=DF.filter(y=>y.id!==d.i);dfSave();$('#toast').classList.remove('on');if(cv==='me')render('me',null,false);return}
  case'psgo':{const v=d.v;psubClose();if(v==='who')return profGate(()=>render('who'));render('me');return focus($('#view [data-f]'))}
  case'wtog':return wtToggle(it,e);
  case'wtep':return wtEpAct(d.key,d.m);
@@ -1607,9 +1629,15 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
 const KEYS=['MediaPlayPause','MediaPlay','MediaPause','MediaStop','MediaFastForward','MediaRewind','ChannelUp','ChannelDown','ChannelList','0','1','2','3','4','5','6','7','8','9','ColorF0Red','ColorF1Green','ColorF2Yellow','ColorF3Blue','Info'];
 try{KEYS.forEach(k=>{try{tizen.tvinputdevice.registerKey(k)}catch(e){}})}catch(e){}
 /* akıcılık ölçer: yalnızca tuşa basıldıktan sonraki 0,7 sn boyunca kare sürelerini sayar */
+const PKEY={k:'',t:0};
+const timed=(n,f)=>function(){const t0=performance.now();try{return f.apply(this,arguments)}finally{PERF.op(n,performance.now()-t0)}};
 const PERF={n:0,slow:0,jank:0,max:0,sent:0,until:0,last:0,on:false,
  kick(){this.until=performance.now()+700;if(!this.on){this.on=true;this.last=0;requestAnimationFrame(t=>this.tick(t))}},
- tick(t){if(this.last){const d=t-this.last;this.n++;if(d>34)this.slow++;if(d>100)this.jank++;if(d>this.max)this.max=d}this.last=t;if(t<this.until)requestAnimationFrame(x=>this.tick(x));else this.on=false},
+ tick(t){if(this.last){const d=t-this.last;this.n++;if(d>34)this.slow++;if(d>100)this.jank++;if(d>this.max)this.max=d;if(d>250)this.why(d)}this.last=t;if(t<this.until)requestAnimationFrame(x=>this.tick(x));else this.on=false},
+ /* ağır işlemler kendi sürelerini bırakır; uzun bir kare olunca son işlemlerle birlikte kayda geçer (oturum başına en fazla 25) */
+ ops:[],op(n,ms){if(ms>=30){this.ops.push({n,ms:Math.round(ms),t:performance.now()});if(this.ops.length>8)this.ops.shift()}},logged:0,
+ why(d){if(this.logged>=25)return;const now=performance.now(),rec=this.ops.filter(o=>now-o.t<d+400).sort((a,b)=>b.ms-a.ms);this.logged++;
+  LOG.add('perf','Takılma '+Math.round(d)+' ms',{sayfa:cv,ekran:scr,tus:PKEY.k,tustan_ms:Math.round(now-PKEY.t),odak:cur?(cur.className||cur.tagName).toString().split(' ').slice(0,2).join(' '):'',islem:rec.slice(0,3).map(o=>o.n+' '+o.ms+' ms').join(', ')||'kayıt yok (resim, ağ ya da çöp toplama)'})},
  text(){return this.n?`${this.n} kare ölçüldü, yüzde ${Math.round(this.slow/this.n*100)} yavaş, ${this.jank} takılma, en uzun kare ${Math.round(this.max)} ms`:'henüz ölçüm yok'},
  report(){if(this.n-this.sent<400)return;this.sent=this.n;LOG.add('perf','Akıcılık: '+this.text(),{sayfa:cv})}};
 /* ---- sinematik ekran koruyucu: menülerde tuşa basılmazsa ---- */
@@ -1656,7 +1684,7 @@ async function ssRender(){const m=$('#ssm');if(!m)return;const my=SSM;
 function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remove();return true}
 setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss'))return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
-addEventListener('keydown',e=>{REP=e.repeat;LASTK=Date.now();if($('#ss')){e.preventDefault();const k=e.keyCode;if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
+addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if($('#ss')){e.preventDefault();const k=e.keyCode;if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
  const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m)return focus(m==='l'||m==='r'?[...$('#toast').querySelectorAll('[data-f]')].find(x=>x!==cur)||cur:cur);if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
@@ -1740,6 +1768,7 @@ function psubOpen(){const p=$('#psub');if(!p)return;p.classList.add('on');$('.sn
 function psubClose(back){const p=$('#psub');if(!p||!p.classList.contains('on'))return;p.classList.remove('on');const s=$('.snp');if(s)s.classList.remove('po');if(back&&s)focus(s)}
 function drawSide(){try{avFill()}catch(e){}const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],['team','Takımım'],['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
 try{document.documentElement.lang='tr'}catch(e){}
+try{render=timed('sayfa',render);drawSearch=timed('arama',drawSearch);drawSeason=timed('sezon',drawSeason);rinfo=timed('bilgi',rinfo);drawSide=timed('menü',drawSide)}catch(e){}
 drawSide();
 $('#pad .pgrid').innerHTML=['1','2','3','4','5','6','7','8','9','DEL','0','ok'].map(k=>`<div class="pk" data-f data-act="pk" data-v="${k}">${k==='ok'?'Tamam':k==='DEL'?'Sil':k}</div>`).join('');
 $$('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]));
