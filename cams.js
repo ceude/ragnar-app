@@ -6,34 +6,30 @@ window.RAGNAR_CAMS=[
   {n:'Haliç · Galata ve Kız Kulesi',v:'z28BF_rMXgo'}]},
  {c:'Hamburg',ulke:'Almanya',tz:'Europe/Berlin',cams:[
   {n:'Michel ve liman',v:'OmyDLXvaus4'}]},
- {c:'Berlin',ulke:'Almanya',tz:'Europe/Berlin',cams:[
-  {n:'Alexanderplatz panorama',v:'IRqboacDNFg'}]},
  {c:'Münih',ulke:'Almanya',tz:'Europe/Berlin',cams:[
-  {n:'Şehir kamerası',v:'VAS9A0LRGHA'}]},
+  {n:'Marienplatz',v:'VAS9A0LRGHA'}]},
  {c:'Bremen',ulke:'Almanya',tz:'Europe/Berlin',cams:[
-  {n:'Şehir kamerası',v:'SsyiWrkUjy4'}]},
+  {n:'Marktplatz ve Belediye',v:'SsyiWrkUjy4'}]},
  {c:'Hildesheim',ulke:'Almanya',tz:'Europe/Berlin',cams:[
-  {n:'Şehir kamerası',v:'671yJ4jELFg'}]},
+  {n:'Marktplatz',v:'671yJ4jELFg'}]},
  {c:'Landshut',ulke:'Almanya',tz:'Europe/Berlin',cams:[
-  {n:'Şehir kamerası',v:'7dMb8NW1fD4'}]},
+  {n:'Kloster Furth',v:'7dMb8NW1fD4'}]},
  {c:'Amsterdam',ulke:'Hollanda',tz:'Europe/Amsterdam',cams:[
-  {n:'Şehir kamerası',v:'Gd9d4q6WvUY'}]},
+  {n:'De Dam meydanı',v:'Gd9d4q6WvUY'}]},
  {c:'Prag',ulke:'Çekya',tz:'Europe/Prague',cams:[
-  {n:'Şehir kamerası',v:'kvYMIaXclIE'}]},
+  {n:'Şehir manzarası',v:'kvYMIaXclIE'}]},
  {c:'Venedik',ulke:'İtalya',tz:'Europe/Rome',cams:[
   {n:'Dönen kamera',v:'a1mcaV3Sf9U'}]},
  {c:'Dolomitler',ulke:'İtalya',tz:'Europe/Rome',cams:[
   {n:'Alp panoraması',v:'Y1qp-EVF_oU'}]},
- {c:'Valencia',ulke:'İspanya',tz:'Europe/Madrid',cams:[
-  {n:'Belediye Meydanı',v:'dVAtjVi7bUQ'}]},
  {c:'Porto',ulke:'Portekiz',tz:'Europe/Lisbon',cams:[
   {n:'Ribeira ve Vila Nova de Gaia',v:'uHO6kd7pl8U'}]},
  {c:'New York',ulke:'ABD',tz:'America/New_York',cams:[
   {n:'Times Square',v:'VGnFLdQW39A'}]},
  {c:'Miami',ulke:'ABD',tz:'America/New_York',cams:[
-  {n:'Şehir kamerası',v:'cmkAbDUEoyA'}]},
+  {n:'Hollywood Beach',v:'cmkAbDUEoyA'}]},
  {c:'Las Vegas',ulke:'ABD',tz:'America/Los_Angeles',cams:[
-  {n:'Sapphire',v:'Lwwtbe-5La0'}]},
+  {n:'The Strip',v:'Lwwtbe-5La0'}]},
  {c:'Los Angeles',ulke:'ABD',tz:'America/Los_Angeles',cams:[
   {n:'Venice Beach',v:'EO_1LWqsCNE'}]},
  {c:'Tokyo',ulke:'Japonya',tz:'Asia/Tokyo',cams:[
@@ -48,8 +44,6 @@ window.RAGNAR_CAMS=[
   {n:'İtalya kameraları',v:'OLEAL-U3CiI'}]},
  {c:'İspanya turu',ulke:'Karışık',tz:'Europe/Madrid',cams:[
   {n:'İspanya kameraları',v:'kUfuwa8mDrA'}]},
- {c:'Noel pazarları',ulke:'Avrupa · karışık',tz:'Europe/Berlin',cams:[
-  {n:'Avrupa Noel pazarları',v:'VjLeULeLj-A'}]},
  {c:'Dünya turu',ulke:'Karışık',cams:[
   {n:'earthTV dünya',v:'HfgIFGbdGJ0'}]}
 ];
