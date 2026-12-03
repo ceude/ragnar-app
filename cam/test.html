@@ -9,7 +9,10 @@ th{color:#9aa0aa;font-weight:600}.ok{color:#4ade80;font-weight:700}.no{color:#f8
 #pl{position:fixed;right:12px;bottom:12px;display:flex;gap:6px;opacity:.6}#pl>div{width:192px;height:108px}
 textarea{width:100%;max-width:1200px;height:120px;margin-top:16px;background:#111;color:#ccc;border:1px solid #333}
 </style></head><body>
-<h1>Ragnar · canlı kamera testi</h1><p id="st">Hazırlanıyor… Bu sekmeyi açık bırak; her adayı birkaç saniye oynatıp kontrol ediyor (yaklaşık 4–5 dakika).</p>
+<h1>Ragnar · canlı kamera testi</h1><p id="st">Hazırlanıyor…</p><p>Her linki sessizce birkaç saniye oynatıp canlı mı, gömülebiliyor mu ve en yüksek kalitesi ne, kontrol eder.</p>
+<div style="margin:0 0 16px"><textarea id="inp" style="height:110px;margin:0" placeholder="Kendi linklerini buraya yapıştır, her satıra bir tane. İstersen başına şehir adı yaz:
+İstanbul https://www.youtube.com/watch?v=...
+Hamburg https://youtu.be/..."></textarea><br><button id="go" style="margin-top:8px;padding:8px 18px;border-radius:8px;border:0;background:#f2f2f2;font-weight:700;cursor:pointer">Bu linkleri test et</button> <span style="color:#9aa0aa">Boş bırakırsan hazır aday listesi test edilir.</span></div>
 <table><thead><tr><th>Şehir</th><th>Video</th><th>Başlık</th><th>Durum</th><th>En yüksek kalite</th></tr></thead><tbody id="tb"></tbody></table>
 <textarea id="out" readonly placeholder="Bitince sonuç burada çıkacak"></textarea>
 <div id="pl"></div>
@@ -27,9 +30,12 @@ var C={'İstanbul':['SwyIXGkI4co','5UOLtygL3q8'],
 'Roma':['j39vIidsIJI','Y4Dz9v7wedg','CMyRFwZGko4','54_skPGLNhA','8KEV5CqZPVc'],
 'Venedik':['zKGzYuT5tg0','r8N6IsoIkTk','nviU2HYj-Jc','mt7uE-n0YPI','HkuZmbVsgF4','K_Vg94nBiaY'],
 'Atina':['HEhZQY-WWo8','AGmzP33Rk3Y','xX0IenO5qAk']};
-var Q=[],R=[],tb=document.getElementById('tb'),done=0;
-Object.keys(C).forEach(function(c){C[c].forEach(function(v){Q.push({c:c,v:v})})});
-Q.forEach(function(x,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+x.c+'</td><td><a style="color:#93c5fd" target="_blank" href="https://www.youtube.com/watch?v='+x.v+'">'+x.v+'</a></td><td id="t'+i+'"></td><td id="s'+i+'" class="wait">bekliyor</td><td id="q'+i+'"></td>';tb.appendChild(tr)});
+var Q=[],R=[],tb=document.getElementById('tb'),done=0,API=false,GO=false;
+function fromInput(){var t=document.getElementById('inp').value,L=[];t.split(/\n+/).forEach(function(line){var m=line.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/)||line.match(/(?:^|\s)([\w-]{11})(?:\s|$)/);if(!m)return;var c=line.slice(0,line.indexOf(m[0])).replace(/https?:\S*/g,'').trim()||'?';L.push({c:c,v:m[1]})});return L}
+function start(){if(GO||!API)return;GO=true;document.getElementById('go').disabled=true;var L=fromInput();if(L.length)Q=L;else Object.keys(C).forEach(function(c){C[c].forEach(function(v){Q.push({c:c,v:v})})});build();document.getElementById('st').textContent='Kontrol ediliyor…';for(var k=0;k<4;k++){var s=document.createElement('div');document.getElementById('pl').appendChild(s);run(k,s)}}
+document.getElementById('go').onclick=start;
+function build(){
+Q.forEach(function(x,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+x.c+'</td><td><a style="color:#93c5fd" target="_blank" href="https://www.youtube.com/watch?v='+x.v+'">'+x.v+'</a></td><td id="t'+i+'"></td><td id="s'+i+'" class="wait">bekliyor</td><td id="q'+i+'"></td>';tb.appendChild(tr)})}
 var RANK=['tiny','small','medium','large','hd720','hd1080','hd1440','hd2160','highres'],NM={tiny:'144p',small:'240p',medium:'360p',large:'480p',hd720:'720p',hd1080:'1080p',hd1440:'1440p',hd2160:'4K',highres:'4K+'};
 function best(l){var b=-1;(l||[]).forEach(function(q){var r=RANK.indexOf(q);if(r>b)b=r});return b<0?'':NM[RANK[b]]}
 function fin(i,st,cls,title,q){var x=Q[i];x.st=st;x.title=title||'';x.q=q||'';document.getElementById('s'+i).textContent=st;document.getElementById('s'+i).className=cls;document.getElementById('t'+i).textContent=title||'';document.getElementById('q'+i).textContent=q||'';
@@ -44,6 +50,6 @@ function run(i,slot){if(i>=Q.length)return;var x=Q[i],box=document.createElement
   onStateChange:function(e){if(e.data!==1||started)return;started=true;clearTimeout(to);var d={};try{d=e.target.getVideoData()||{}}catch(z){}var d1=e.target.getDuration();
    setTimeout(function(){var d2=e.target.getDuration(),lv=[];try{lv=e.target.getAvailableQualityLevels()}catch(z){}
     var live=d.isLive===true||(d.isLive!==false&&d2>d1+1);fin(i,live?'CANLI':'kayıt (canlı değil)',live?'ok':'no',d.title,best(lv));next()},5000)}}})}
-window.onYouTubeIframeAPIReady=function(){document.getElementById('st').textContent='Kontrol ediliyor…';for(var k=0;k<4;k++){var s=document.createElement('div');document.getElementById('pl').appendChild(s);run(k,s)}};
+window.onYouTubeIframeAPIReady=function(){API=true;document.getElementById('st').textContent='Hazır. Linklerini yapıştırıp düğmeye bas ya da boş bırakıp bas.'};
 var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 </script></body></html>
