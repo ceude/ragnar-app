@@ -24,6 +24,7 @@ window.RAGNAR_CAMS=[
  {c:'Venedik',ulke:'İtalya',tz:'Europe/Rome',cams:[
   {n:'Büyük Kanal · Ca\' Angeli',v:'zKGzYuT5tg0'},
   {n:'Büyük Kanal · Povoledo',v:'r8N6IsoIkTk'},
+  {n:'Rialto Köprüsü',v:'nviU2HYj-Jc'},
   {n:'Dönen kamera',v:'a1mcaV3Sf9U'}]},
  {c:'Dolomitler',ulke:'İtalya',tz:'Europe/Rome',cams:[
   {n:'Alp panoraması',v:'Y1qp-EVF_oU'}]},
