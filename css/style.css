@@ -1121,3 +1121,8 @@ html.tv #side.open .snp{transition:none}
 
 #rhint{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:9600;padding:1.2vh 2vw;border-radius:99px;background:#000b;color:#fff;font:600 2.2vh Inter,sans-serif;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 #rhint.on{opacity:1}
+
+/* 1.16.0 bebek uyutma: tamamen siyah */
+#baby{position:fixed;left:0;top:0;width:100vw;height:100vh;background:#000;z-index:2147483647;cursor:none}
+html.baby,html.baby body{background:#000!important}
+html.baby #app,html.baby #player,html.baby #toast{visibility:hidden}

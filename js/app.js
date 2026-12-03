@@ -255,7 +255,7 @@ function heroHTML(it,btns){const bd=it.bd||'',pic=bd||it.icon;
 const heroBtns=it=>{const k=reg(it);if(it.k==='ep'){const h=HIST['ep:'+it.id],go=h&&h.t>30;const sk=reg({k:'series',id:it.sid,name:it.sname,icon:it.scover});
   return`<div class="bt"><div class="btn pri" data-f data-act="cw" data-key="${k}">${IC.play} ${go?'Devam et':'İzle'} S${it.season}:B${it.num}</div><div class="btn" data-f data-act="open" data-key="${sk}">Bölümler</div></div>`}
  const h=HIST[it.k+':'+it.id],go=hPart(h);return`<div class="bt"><div class="btn pri" data-f data-act="${it.k==='vod'?'playv':'open'}" data-key="${k}">${IC.play} ${it.k==='series'?'Bölümler':go?'Devam et':'Oynat'}</div><div class="btn" data-f data-act="open" data-key="${k}">Ayrıntılar</div></div>`};
-function toast(title,text,btns,ms){const t=$('#toast');t.innerHTML=`<b>${esc(title)}</b>${text?`<span>${esc(text)}</span>`:''}${btns||''}`;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{t.classList.remove('on');if(cur&&t.contains(cur))unf()},ms||5000)}
+function toast(title,text,btns,ms){if(BABY.on)return;const t=$('#toast');t.innerHTML=`<b>${esc(title)}</b>${text?`<span>${esc(text)}</span>`:''}${btns||''}`;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{t.classList.remove('on');if(cur&&t.contains(cur))unf()},ms||5000)}
 
 /* =========================================================
    GÖRÜNÜMLER
@@ -534,7 +534,7 @@ V.pinrec=()=>{const ks=RECUP?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'abcdefghijklmnopqrstu
 const AMBRX=/fire\s*place|kamin|[şs][öo]mine|aquarium|akvaryum|ambien|ambiance|relax|chill\s*out|lounge|\bzen\b|myzen|meditat|slow\s*tv|yule|cozy|calm\b|scenic|landscape|manzara|nature\s*(relax|sound|ambien|4k)|rain\s*sound|ya[ğg]mur\s*ses|merry\s*christmas|christmas\s*(fire|ambien|relax|tv)|xmas\s*(fire|tv)/i;
 const AMBNO=/beach|reality|hbo|cinema|movie|film|history|news|haber|sport|spor|kids|[çc]ocuk|citizen|train|xxx|adult|\+18|18\+|erotic|erotik|playboy|hustler|private|brazzers|redlight|dorcel|babes?\b|sexy|hot\s*tv/i;
 let AMBL=[];
-V.amb=()=>`<div class="ptop"><h1>Ambiyans</h1></div><p class="sub2">Şömine, doğa, akvaryum gibi arka plan yayınları, ya da TV'yi saat, hava durumu, takvim ve sanat eserleriyle dekoratif bir ekrana çeviren RAGNAR Ambient.</p><div class="ambgo"><div class="btn" data-f data-act="ambgo" data-m="art">Tablolar</div><div class="btn" data-f data-act="ambgo" data-m="posters">Afişler</div><div class="btn" data-f data-act="citygo">Dünya şehirleri</div></div><div id="ambl"><div class="spin"></div></div>`;
+V.amb=()=>`<div class="ptop"><h1>Ambiyans</h1></div><p class="sub2">Şömine, doğa, akvaryum gibi arka plan yayınları, ya da TV'yi saat, hava durumu, takvim ve sanat eserleriyle dekoratif bir ekrana çeviren RAGNAR Ambient.</p><div class="ambgo"><div class="btn" data-f data-act="ambgo" data-m="art">Tablolar</div><div class="btn" data-f data-act="ambgo" data-m="posters">Afişler</div><div class="btn" data-f data-act="citygo">Dünya şehirleri</div><div class="btn" data-f data-act="babyask">Bebek uyutma</div></div><div id="ambl"><div class="spin"></div></div>`;
 AF.amb=async(a,tok)=>{let L=[],W=[];try{const all=await API.all('live'),ok=new Set(visCats('live',await API.cats('live')).filter(c=>!catLocked(c)).map(c=>c.id)),cn={};(await API.cats('live')).forEach(c=>cn[c.id]=c.name);
   const seen=new Set();L=all.filter(c=>{const n=clean(c.name);if(!ok.has(c.cat)||!AMBRX.test(n)||AMBNO.test(n)||AMBNO.test(cn[c.cat]||'')||isAdult(c.name)||isAdult(cn[c.cat]||''))return false;const k=U(n).replace(/\s+/g,'');if(seen.has(k))return false;seen.add(k);return true}).slice(0,60)}catch(e){}
  try{W=await new Promise(r=>{setTimeout(()=>r([]),4000);const sc=document.createElement('script');sc.src=APPBASE+'amb.js?t='+Math.floor(Date.now()/36e5);sc.onload=()=>{r(window.RAGNAR_AMB||[]);sc.remove()};sc.onerror=()=>{r([]);sc.remove()};document.head.appendChild(sc)})}catch(e){}
@@ -690,12 +690,29 @@ function radWebDraw(){const g=GENRE.find(x=>x[0]===RGEN),L=g?RADS.filter(r=>r.ta
 function radDraw(){const L=RADS.filter(c=>!RCC||c.cc===RCC);$('#rgrid').innerHTML=L.length?L.map(i=>`<div class="tvi" data-f data-act="live" data-key="${reg(i)}" style="width:300px">${img(i.icon)}<span>${i.num||''}</span><div><b>${esc(clean(i.name))}</b></div></div>`).join(''):'<p class="empty">Listende radyo yayını bulunamadı.</p>'}
 function radView(it){{const ab=$('#ramb');if(ab)ab.style.display=it&&it.radio?'':'none'}RMOOD.station(it);let r=$('#radv');if(!it||!it.radio){if(r)r.remove();$('#live').classList.remove('radio');return}$('#live').classList.add('radio');
  if(!r){r=document.createElement('div');r.id='radv';$('#live').prepend(r)}r.innerHTML=`<div class="rvc">${it.icon?`<img src="${esc(it.icon)}" alt="">`:`<div class="rvi">${IC.radio}</div>`}<b>${esc(clean(it.name))}</b><small>Canlı radyo</small></div>`}
+/* ================= BEBEK UYUTMA: tamamen siyah ekran, isteğe bağlı Hue %20 kırmızı =================
+   Açıkken tüm Hue efektleri (film kısma, radyo, gol, kırmızı kart), bildirimler ve ekran koruyucu durur. Ses tuşları dışında her tuş çıkarır. */
+const BABY={on:false,from:null,
+ ask(el){this.from=el||null;miniStop();const h=HUE.ok();toast('Bebek uyutma',h?'Hue ışıkları %20 parlaklıkta kırmızıya ayarlansın mı?':'Hue ışıkları bağlı değil. Önce bağlamak ister misin?',
+  `<div class="bt">${h?'<div class="btn sm pri" data-f data-act="babygo" data-h="1">Evet, kırmızı yap</div><div class="btn sm" data-f data-act="babygo" data-h="0">Hayır, sadece ekranı karart</div>':'<div class="btn sm pri" data-f data-act="babygo" data-h="0">Sadece ekranı karart</div><div class="btn sm" data-f data-act="babygo" data-h="pair">Hue\'yu bağla</div>'}</div>`,60000);
+  setTimeout(()=>{const b=$('#toast [data-f]');if(b)focus(b)},60)},
+ async light(){if(!HUE.ok())return;const st={on:true,bri:51,xy:hexXY('ff0000'),transitiontime:30};
+  for(let n=0;n<3;n++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);const r=await fetch(HUE.base()+'/groups/'+ST.hue.g+'/action',{method:'PUT',body:JSON.stringify(st),signal:c.signal});clearTimeout(t);await r.json();LOG.add('info','Bebek uyutma: Hue %20 kırmızı',{oda:ST.hue.gname||ST.hue.g});return}catch(e){await new Promise(r=>setTimeout(r,1200))}}
+  LOG.add('warn','Bebek uyutma: Hue ayarlanamadı',{})},
+ start(h){if(this.on)return;miniStop();if(RMOOD.on||RMOOD.t){clearInterval(RMOOD.t);RMOOD.t=null;RMOOD.on=false;RMOOD.saved=null}
+  if(h)this.light();this.on=true;const d=document.createElement('div');d.id='baby';document.body.appendChild(d);document.documentElement.classList.add('baby');
+  try{webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_OFF)}catch(e){}
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()},
+ exit(){if(!this.on)return;this.on=false;const d=$('#baby');if(d)d.remove();document.documentElement.classList.remove('baby');
+  try{webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_ON)}catch(e){}
+  const b=$('#view [data-act=babyask]');if(b)focus(b);else{render('amb');setTimeout(()=>{const x=$('#view [data-act=babyask]');if(x)focus(x)},300)}}};
+
 /* ================= PHILIPS HUE: film açılınca odayı kıs, bitince eski hâline getir ================= */
 const HUEO={hr:[16,17,18,19,20,21],lv:[5,10,20,30],lvN:['%5','%10','%20','%30'],pz:[40,60,-1],pzN:['%40','%60','Değişmesin']};
 const HUE={saved:null,on:false,busy:false,
  ok(){return!!(ST.hue&&ST.hue.ip&&ST.hue.u&&ST.hue.g)},
  base(){return`http://${ST.hue.ip}/api/${ST.hue.u}`},
- async req(path,method,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);try{const r=await fetch(this.base()+path,{method:method||'GET',body:body?JSON.stringify(body):undefined,signal:c.signal});return await r.json()}finally{clearTimeout(t)}},
+ async req(path,method,body){if(BABY.on&&method&&method!=='GET')throw new Error('bebek modu');const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);try{const r=await fetch(this.base()+path,{method:method||'GET',body:body?JSON.stringify(body):undefined,signal:c.signal});return await r.json()}finally{clearTimeout(t)}},
  eve(){return ST.hueEve==null?1:ST.hueEve},hour(){if(ST.hueHr==null&&ST.hueH!=null&&HUEO.hr[ST.hueH]!=null){ST.hueHr=HUEO.hr[ST.hueH];delete ST.hueH}return ST.hueHr==null?17:ST.hueHr},
  ask(){return this.ok()&&ST.hueOn!==1&&this.when()&&ST.hueAsk!==1&&(!this.on||!!CINE.xy)},auto(){return this.ok()&&ST.hueOn!==1&&this.when()&&ST.hueAsk===1},
  when(){if(this.eve()===0)return true;const h=new Date().getHours();return h>=this.hour()||h<6},
@@ -1587,6 +1604,8 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'ramb':return rambGo('posters');
  case'camo':return CAM.open(+d.c,+d.k,false);
  case'citygo':return render('cities');
+ case'babyask':return BABY.ask(el);
+ case'babygo':$('#toast').classList.remove('on');unf();if(d.h==='pair')return render('huepair');return BABY.start(d.h==='1');
  case'cityo':return render('cityc',d.a);
  case'pmy':{const q=$('#lhq');q.classList.remove('on');delete q.dataset.pmq;if(LC.ev)PREM.start(LC.ev);return}
  case'pmn':{const q=$('#lhq');q.classList.remove('on');delete q.dataset.pmq;PREM.btn();return focus($('#lprem').style.display!=='none'?$('#lprem'):$('#lpp'))}
@@ -1691,7 +1710,7 @@ let SSM=null,SSMI=0,SSART=[],SSAI=0;
 let SSMAN=false;
 let SSMODE='mix';
 /* mode: 'art' (yalnız tablolar), 'posters' (yalnız afişler), 'mix' (ekran koruyucu: afiş ve tablo sırayla) */
-function ssShow(force,mode){if($('#ss'))return;SSMAN=!!force;SSMODE=mode||(force?'art':'mix');const d=document.createElement('div');d.id='ss';
+function ssShow(force,mode){if($('#ss')||BABY.on)return;SSMAN=!!force;SSMODE=mode||(force?'art':'mix');const d=document.createElement('div');d.id='ss';
  d.innerHTML=`<div class="ssb" id="ssa"></div><div class="ssb" id="ssb2"></div><div class="ssv"></div><div id="ssw"><div class="ssl"><svg viewBox="16 4 168 262">${HELM}</svg><span>RAGNAR</span></div><div id="ssm"></div></div>`;
  $('#stage').appendChild(d);d.classList.add('on');SSMI=0;SSM=SSMODE==='mix'?'posters':SSMODE;if(SSMODE==='mix'&&!ssPics().length)SSM='art';ssRender();
  const per=()=>SSMODE==='mix'?40:SSM==='art'?60:30;
@@ -1723,9 +1742,9 @@ async function ssRender(){const m=$('#ssm');if(!m)return;const my=SSM;
  if(my==='art'){m.innerHTML=`<div class="sst art"><small id="sss"></small><b id="ssn"></b></div>${clockB}`;ssTick();try{if(!SSART.length){SSART=await artList();SSAI=Math.floor(Math.random()*SSART.length)}}catch(e){}if(SSM!==my)return;if(SSART.length)ssStep();else artNext();return}
  ssBg('')}
 function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remove();return true}
-setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss'))return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
+setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss')||BABY.on)return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
-addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
+addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(BABY.on){e.preventDefault();const k=e.keyCode;if(k===447||k===448||k===449||e.repeat)return;return BABY.exit()}if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
  const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m)return focus(m==='l'||m==='r'?[...$('#toast').querySelectorAll('[data-f]')].find(x=>x!==cur)||cur:cur);if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
