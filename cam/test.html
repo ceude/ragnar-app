@@ -12,27 +12,16 @@ textarea{width:100%;max-width:1200px;height:120px;margin-top:16px;background:#11
 <h1>Ragnar · canlı kamera testi</h1><p id="st">Hazırlanıyor…</p><p>Her linki sessizce birkaç saniye oynatıp canlı mı, gömülebiliyor mu ve en yüksek kalitesi ne, kontrol eder.</p>
 <div style="margin:0 0 16px"><textarea id="inp" style="height:110px;margin:0" placeholder="Kendi linklerini buraya yapıştır, her satıra bir tane. İstersen başına şehir adı yaz:
 İstanbul https://www.youtube.com/watch?v=...
-Hamburg https://youtu.be/..."></textarea><br><button id="go" style="margin-top:8px;padding:8px 18px;border-radius:8px;border:0;background:#f2f2f2;font-weight:700;cursor:pointer">Bu linkleri test et</button> <span style="color:#9aa0aa">Boş bırakırsan hazır aday listesi test edilir.</span></div>
+Hamburg https://youtu.be/..."></textarea><br><button id="go" style="margin-top:8px;padding:8px 18px;border-radius:8px;border:0;background:#f2f2f2;font-weight:700;cursor:pointer">Bu linkleri test et</button> <span style="color:#9aa0aa">Boş bırakırsan uygulamadaki kamera listesi test edilir.</span></div>
 <table><thead><tr><th>Şehir</th><th>Video</th><th>Başlık</th><th>Durum</th><th>En yüksek kalite</th></tr></thead><tbody id="tb"></tbody></table>
 <textarea id="out" readonly placeholder="Bitince sonuç burada çıkacak"></textarea>
 <div id="pl"></div>
+<script src="../cams.js"></script>
 <script>
-var C={'İstanbul':['SwyIXGkI4co','5UOLtygL3q8'],
-'İzmir':['BH_TYtXihYw','XHc7YSTOsXY'],
-'Hamburg':['GF1DYvxDq44','NpOGWHOYjFg','mfpdquRilCk','OmyDLXvaus4'],
-'Berlin':['IRqboacDNFg','rV0QpaPYzl8','4Xg-wkPazp4','bImfEZie92U'],
-'Münih':['GvUGG8ruMOw','AR3wvoQ7uPQ','4_ABTh4a3Js'],
-'Köln':['u3pwYYYeDKE','N7qrT6GdyKY'],
-'Londra':['MXmzsjABC-U','KIl5xCRRff8','DUJlUfX0skE','QrnCh_rh3qE'],
-'Paris':['YkKGantlWH0','Zt-s_60QDBo','pF8CKcwPQwE','2ar2sDGrDzc','d1_Fthp1shc','vcn9CTBnJg8'],
-'Amsterdam':['aF-vNhwW7Ks','Zf9WblufDak','e0VJc932jEI','gLBSnAN-D6I','5YgOu1HrS6A','kv2N_bAny3U'],
-'Barselona':['ob3h2kVmotQ','f4As1FjiF2U','p2n9d3ZNs8E'],
-'Roma':['j39vIidsIJI','Y4Dz9v7wedg','CMyRFwZGko4','54_skPGLNhA','8KEV5CqZPVc'],
-'Venedik':['zKGzYuT5tg0','r8N6IsoIkTk','nviU2HYj-Jc','mt7uE-n0YPI','HkuZmbVsgF4','K_Vg94nBiaY'],
-'Atina':['HEhZQY-WWo8','AGmzP33Rk3Y','xX0IenO5qAk']};
+var C=[];
 var Q=[],R=[],tb=document.getElementById('tb'),done=0,API=false,GO=false;
-function fromInput(){var t=document.getElementById('inp').value,L=[];t.split(/\n+/).forEach(function(line){var m=line.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/)||line.match(/(?:^|\s)([\w-]{11})(?:\s|$)/);if(!m)return;var c=line.slice(0,line.indexOf(m[0])).replace(/https?:\S*/g,'').trim()||'?';L.push({c:c,v:m[1]})});return L}
-function start(){if(GO||!API)return;GO=true;document.getElementById('go').disabled=true;var L=fromInput();if(L.length)Q=L;else Object.keys(C).forEach(function(c){C[c].forEach(function(v){Q.push({c:c,v:v})})});build();document.getElementById('st').textContent='Kontrol ediliyor…';for(var k=0;k<4;k++){var s=document.createElement('div');document.getElementById('pl').appendChild(s);run(k,s)}}
+function fromInput(){var t=document.getElementById('inp').value,L=[],seen={},re=/([^\n:]*?)\s*:?\s*https?:\/\/\S*?(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})\S*/g,m;while((m=re.exec(t))){if(seen[m[2]])continue;seen[m[2]]=1;L.push({c:m[1].trim()||'?',v:m[2]})}if(!L.length)t.split(/\n+/).forEach(function(line){var b=line.match(/^\s*(.*?)\s*([\w-]{11})\s*$/);if(b&&!seen[b[2]]){seen[b[2]]=1;L.push({c:b[1]||'?',v:b[2]})}});return L}
+function start(){if(GO||!API)return;GO=true;document.getElementById('go').disabled=true;var L=fromInput();if(L.length)Q=L;else (window.RAGNAR_CAMS||[]).forEach(function(c){c.cams.forEach(function(k){Q.push({c:c.c,v:k.v})})});if(!Q.length){GO=false;document.getElementById('go').disabled=false;return}build();document.getElementById('st').textContent='Kontrol ediliyor…';for(var k=0;k<4;k++){var s=document.createElement('div');document.getElementById('pl').appendChild(s);run(k,s)}}
 document.getElementById('go').onclick=start;
 function build(){
 Q.forEach(function(x,i){var tr=document.createElement('tr');tr.innerHTML='<td>'+x.c+'</td><td><a style="color:#93c5fd" target="_blank" href="https://www.youtube.com/watch?v='+x.v+'">'+x.v+'</a></td><td id="t'+i+'"></td><td id="s'+i+'" class="wait">bekliyor</td><td id="q'+i+'"></td>';tb.appendChild(tr)})}

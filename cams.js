@@ -3,8 +3,7 @@
    Yayında olmayan ya da gömülmeye kapalı olanlar TV'de atlanır ve kayda düşer. */
 window.RAGNAR_CAMS=[
  {c:'İstanbul',ulke:'Türkiye',tz:'Europe/Istanbul',cams:[
-  {n:'Haliç · Galata ve Kız Kulesi',v:'z28BF_rMXgo'},
-  {n:'Turistik kameralar',v:'5UOLtygL3q8'}]},
+  {n:'Haliç · Galata ve Kız Kulesi',v:'z28BF_rMXgo'}]},
  {c:'Hamburg',ulke:'Almanya',tz:'Europe/Berlin',cams:[
   {n:'Michel ve liman',v:'OmyDLXvaus4'}]},
  {c:'Berlin',ulke:'Almanya',tz:'Europe/Berlin',cams:[
@@ -22,9 +21,6 @@ window.RAGNAR_CAMS=[
  {c:'Prag',ulke:'Çekya',tz:'Europe/Prague',cams:[
   {n:'Şehir kamerası',v:'kvYMIaXclIE'}]},
  {c:'Venedik',ulke:'İtalya',tz:'Europe/Rome',cams:[
-  {n:'Büyük Kanal · Ca\' Angeli',v:'zKGzYuT5tg0'},
-  {n:'Büyük Kanal · Povoledo',v:'r8N6IsoIkTk'},
-  {n:'Rialto Köprüsü',v:'nviU2HYj-Jc'},
   {n:'Dönen kamera',v:'a1mcaV3Sf9U'}]},
  {c:'Dolomitler',ulke:'İtalya',tz:'Europe/Rome',cams:[
   {n:'Alp panoraması',v:'Y1qp-EVF_oU'}]},
