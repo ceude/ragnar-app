@@ -1126,3 +1126,9 @@ html.tv #side.open .snp{transition:none}
 #baby{position:fixed;left:0;top:0;width:100vw;height:100vh;background:#000;z-index:2147483647;cursor:none}
 html.baby,html.baby body{background:#000!important}
 html.baby #app,html.baby #player,html.baby #toast{visibility:hidden}
+
+/* 1.17.0 jenerik atla */
+#isk{position:absolute;right:40px;bottom:118px;display:none;z-index:4;padding:12px 26px;font-size:16px;background:rgba(242,242,242,.92);color:#0a0d12}
+#isk.on{display:flex}
+#player:not(.ui) #isk{bottom:40px}
+#isk.fx{background:#fff!important;color:#000!important;box-shadow:0 0 0 3px rgba(255,255,255,.35)!important}

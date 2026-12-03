@@ -1165,10 +1165,36 @@ const pref=k=>PF[k]||(PF[k]={a:null,s:null,size:'m',color:'#fff',bg:'semi',pos:'
 const savePF=()=>save(pkey('rg-pf'),PF);
 (()=>{const ks=Object.keys(PF);if(ks.length>500){ks.slice(0,ks.length-300).forEach(k=>delete PF[k]);savePF()}})();
 
+/* ---------- jenerik ve özet atlama: TheIntroDB (topluluk veritabanı, TMDB kimliği + sezon + bölüm) ----------
+   Bölüm başlayınca o bölümün açılış jeneriği (ve varsa önceki bölümler özeti) saniyeleri sorulur.
+   Bölüm o kısma gelince 1,5 sn sonra düğme çıkar; OK jeneriğin bitişinden 1,5 sn öncesine götürür. */
+const ISK={seg:[],k:'',g:null,fs:null,
+ cache(){return this.c||(this.c=load('rg-isk',{}))},
+ async load(it){this.seg=[];this.g=null;this.fs=null;this.hide();const k=this.k=it.k+':'+it.id;if(it.k!=='ep')return;
+  let id='';try{id=String((await OS.ids(it)).ptmdb||'')}catch(e){}if(k!==this.k)return;
+  if(!id){LOG.add('info','Jenerik: dizinin TMDB kimliği yok',{dizi:it.sname});return}
+  const C=this.cache(),ck=id+':'+it.season+':'+it.num,old=C[ck];let segs=null;
+  if(old&&Date.now()-old.at<(old.s.length?30:2)*864e5)segs=old.s;
+  else{try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);let j={};
+    try{const r=await fetch('https://api.theintrodb.org/v4/media?tmdb_id='+encodeURIComponent(id)+'&season='+(+it.season)+'&episode='+(+it.num),{signal:ctl.signal});
+     if(r.status!==404){if(!r.ok)throw new Error('TheIntroDB '+r.status);j=await r.json()}}finally{clearTimeout(t)}
+    segs=[];[['recap','Özeti atla'],['intro','Jeneriği atla']].forEach(([ty,lb])=>{const a=(j&&j[ty])||[];const x=a[0];if(!x||x.end_ms==null)return;const s0=(x.start_ms||0)/1000,e0=x.end_ms/1000;if(e0-s0>=8)segs.push({s:s0,e:e0,l:lb})});
+    C[ck]={s:segs,at:Date.now()};const ks=Object.keys(C);if(ks.length>400)ks.slice(0,ks.length-300).forEach(x=>delete C[x]);save('rg-isk',C)}
+   catch(e){if(k===this.k)LOG.add('warn','Jenerik bilgisi alınamadı: '+(e.name==='AbortError'?'zaman aşımı':e.message),{dizi:it.sname,bolum:'S'+it.season+'B'+it.num});return}
+   if(k===this.k)LOG.add('info',segs.length?'Jenerik bilgisi bulundu':'Bu bölüm için jenerik bilgisi yok',{dizi:it.sname,bolum:'S'+it.season+'B'+it.num,kisimlar:segs.map(g=>g.l+' '+fmt(g.s)+'–'+fmt(g.e)).join(', ')})}
+  if(k===this.k)this.seg=segs||[]},
+ hide(){const b=$('#isk');if(b&&b.classList.contains('on')){b.classList.remove('on');if(cur===b)unf()}},
+ tick(t){const g=this.seg.find(x=>t>=x.s+1.5&&t<x.e-2.5)||null,b=$('#isk');if(!b)return;
+  if(!g){this.g=null;return this.hide()}
+  if(g!==this.g){this.g=g;const sp=b.querySelector('span');if(sp)sp.textContent=g.l+' ›'}
+  if(!b.classList.contains('on'))b.classList.add('on');
+  if(this.fs!==g&&!cur&&!$('#player .ov.on')&&$('#pan').classList.contains('hide')){this.fs=g;focus(b)}},
+ go(){const g=this.g;if(!g)return;this.hide();this.g=null;try{AV.seek(Math.max(0,g.e-1.5)*1000)}catch(e){}SK=null;drawT.pt=null;drawT(Math.max(0,g.e-1.5));unf();skMark()}};
+
 /* ---------- film ve dizi oynatıcı ---------- */
 let PL=null,PK='',paused=false,osdT,hold=0,wT,SK=null,SKT,nxOn=0,nxC=0,TRK={au:[],tx:[]},subT,saveT=0,tryN=0;
 function openPlayer(it,start){s2Stop();if(scr!=='player')retSel=cur?selOf(cur):null;PL=it;PK=it.k==='ep'?'s:'+it.sid:'v:'+it.id;miniStop();
- go('player');paused=false;nxOn=0;{const nb=$('#nxb');if(nb)nb.classList.remove('on')}SK=null;$('#player').classList.add('ui');$('#pt').textContent=dispName(it.k==='ep'?it.sname:it.name).t;
+ go('player');paused=false;nxOn=0;{const nb=$('#nxb');if(nb)nb.classList.remove('on')}ISK.load(it);SK=null;$('#player').classList.add('ui');$('#pt').textContent=dispName(it.k==='ep'?it.sname:it.name).t;
  $('#pe').textContent=it.k==='ep'?`S${it.season}: B${it.num}${epTitle(it)?' “'+epTitle(it)+'”':''}`:'';$('#beps').style.display='none';{const nb=$('#pnx');if(nb)nb.style.display=it.k==='ep'?'':'none';const pe=$('#peps');if(pe)pe.style.display=it.k==='ep'?'':'none'}$('#player').classList.remove('pz');
  $('#player').append($('#pan'));hidePan();unf();['#nx','#rs','#perr','#hueq'].forEach(s=>$(s).classList.remove('on'));$('#sub').style.display='none';$('#player .osd').style.display='none';
  $('#t1').textContent='0:00';$('#t2').textContent='';$('#fl').style.width='0';$('#trk').textContent='';drawPP();
@@ -1463,9 +1489,9 @@ function pKey(e,m,b,cu,cd,pp,ff,rw){wake();setTimeout(skMark,0);const pan=!$('#p
  if(pan||ov){if(m)move(m);else if(e.keyCode===13)ok(cur);return}
  if(pp)return pause();if(ff||rw)return seek(ff?30:-30);
  if(cu||cd){const n=cu?nextEp():prevEp();if(n){histSet(PL,AV.time()/1000,AV.dur()/1000);return openPlayer(n,0)}return osd(PL.k!=='ep'?'Film':cu?'Son bölüm':'İlk bölüm')}
- if(cur){if(m){const nbOn=()=>{const n=$('#nxb');return n&&n.classList.contains('on')?n:null};if(cur.id==='nxb'){if(m==='d'){unf();return skMark()}if(m==='u')return focus($('#player [data-act=back]'));return}const bot=cur.closest('.cbot'),top=cur.closest('.ctop'),row=cur.closest('.prow'),chips=cur.closest('.cb');if(cur.id==='bpp'&&(m==='l'||m==='r')){if(!e.repeat)hold=0;hold++;const st=hold<5?10:hold<15?30:60;return seek(m==='r'?st:-st)}if(m==='u'&&chips)return focus($('#bpp'));if(m==='d'&&row)return focus($('#player .cb [data-f]'));if(m==='d'&&top&&nbOn())return focus(nbOn());if((m==='u'&&row)||(m==='d'&&top)){unf();return skMark()}if((m==='u'&&top)||(m==='d'&&chips))return;move(m);return}if(e.keyCode===13)return ok(cur)}
+ if(cur){if(m){const nbOn=()=>{const n=$('#nxb');return n&&n.classList.contains('on')?n:null};if(cur.id==='nxb'||cur.id==='isk'){if(m==='d'){unf();return skMark()}if(m==='u')return focus($('#player [data-act=back]'));return}const bot=cur.closest('.cbot'),top=cur.closest('.ctop'),row=cur.closest('.prow'),chips=cur.closest('.cb');if(cur.id==='bpp'&&(m==='l'||m==='r')){if(!e.repeat)hold=0;hold++;const st=hold<5?10:hold<15?30:60;return seek(m==='r'?st:-st)}if(m==='u'&&chips)return focus($('#bpp'));if(m==='d'&&row)return focus($('#player .cb [data-f]'));if(m==='d'&&top&&nbOn())return focus(nbOn());if((m==='u'&&row)||(m==='d'&&top)){unf();return skMark()}if((m==='u'&&top)||(m==='d'&&chips))return;move(m);return}if(e.keyCode===13)return ok(cur)}
  if(m==='l'||m==='r'){if(!e.repeat)hold=0;hold++;const st=hold<5?10:hold<15?30:60;return seek(m==='r'?st:-st)}
- if(m==='u'){const nb=$('#nxb');if(nb&&nb.classList.contains('on')&&$('#player').classList.contains('ui'))return focus(nb);return focus($('#player [data-act=back]'))}
+ if(m==='u'){const nb=$('#isk.on')||$('#nxb');if(nb&&nb.classList.contains('on')&&$('#player').classList.contains('ui'))return focus(nb);return focus($('#player [data-act=back]'))}
  if(e.keyCode===13){if(!paused&&AV.st!=='none')pause();return focus($('#bpp'))}
  if(m==='d')return focus($('#bpp'))}
 
@@ -1663,7 +1689,8 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'rsY':return startPlay(+d.t||0);case'rsN':return startPlay(0);
  case'prst':return startPlay(0);
  case'peps':histSet(PL,AV.time()/1000,AV.dur()/1000);return exitTo(true);
- case'nxY':return playNext();case'nxN':$('#nx').classList.remove('on');return unf();
+ case'nxY':return playNext();
+ case'iskY':return ISK.go();case'nxN':$('#nx').classList.remove('on');return unf();
  case'retry':return startPlay(Math.max(0,AV.time()/1000||PL.start||0));
  case'panel':case'lset':return openPan();
  case'panx':hidePan();return panLive?focus($('[data-act=lset]')):unf();
@@ -1789,6 +1816,7 @@ setInterval(()=>{const d=new Date(),hm=hhmm(d);if(hm!==CLK){CLK=hm;$('#clk').tex
    else{const it=LV;AV.close();if(okR){loadingOn('live','Yeniden bağlanılıyor');setTimeout(()=>{if(LV===it&&scr==='live')liveOpen()},1200)}else liveFail(it,'takıldı')}}}
  if(scr==='player'&&PL&&AV.st==='play'&&!paused){const t=AV.time()/1000,du=AV.dur()/1000;if(++saveT>=10){saveT=0;histSet(PL,t,du)}
   if($('#nx').classList.contains('on')){nxC--;$('#nxc').textContent=nxC+' sn içinde başlıyor';if(nxC<=0)playNext()}
+  ISK.tick(t);
   {const nb=$('#nxb'),on=PL&&PL.k==='ep'&&du>120&&du-t<=tail8(du,true)&&!!nextEp();if(nb&&nb.classList.contains('on')!==on){nb.classList.toggle('on',on);if(!on&&cur===nb)unf()}
    if(nb&&on){const left=Math.max(0,Math.ceil(du-t)),txt=left<=15?`${left} saniye sonra otomatik başlayacak`:'';const sm=nb.querySelector('small');if(sm&&sm.textContent!==txt){sm.textContent=txt;nb.classList.toggle('cd',!!txt)}}}}
  if(scr==='live'&&LV&&d.getSeconds()%30===0)bandEpg();
