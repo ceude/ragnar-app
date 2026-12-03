@@ -940,7 +940,7 @@ function focus(e){if(!e)return;if(e.closest&&e.closest('#side')&&$('#app').class
  /* yukarı çıkarken: odak kaydırılan alanın en üst satırına geldiyse alanı tamamen başa al (başlıklar ve üstteki kartlar görünsün) */
  {const vw=e.closest('#view');if(vw){const er=e.getBoundingClientRect();let p=e.parentElement;while(p&&p!==vw.parentElement){if(p.scrollTop>0&&p.scrollHeight>p.clientHeight+2&&!p.classList.contains('row')){let first=null;for(const x of p.querySelectorAll('[data-f]')){if(x.offsetParent){first=x;break}}
   if(first&&first.getBoundingClientRect().top>=er.top-6){try{p.scrollTo({top:0,behavior:beh})}catch(x){p.scrollTop=0}}}p=p.parentElement}}}
- if(scr!=='app'||PAD)return;const so=!!e.closest('#side');if(so)$('#catov').classList.remove('on');$('#side').classList.toggle('open',so);$('#app').classList.toggle('sopen',so);const d=e.dataset;
+ if(!e.closest('#psub'))psubClose();if(scr!=='app'||PAD)return;const so=!!e.closest('#side');if(so)$('#catov').classList.remove('on');$('#side').classList.toggle('open',so);$('#app').classList.toggle('sopen',so);const d=e.dataset;
  if(d.pv)miniDraw(REG.get(d.key));
  if(d.act==='season'&&e.closest('#eseas')){clearTimeout(focus.st);focus.st=setTimeout(()=>{if(cur===e&&SEAS&&SEAS.cur!==+d.s)drawSeason(+d.s)},260)}
  if(d.act==='cat'){clearTimeout(CT);if(!e.classList.contains('sel')&&!(d.ad&&pinOn()&&!UNL))CT=setTimeout(()=>{if(cur===e)loadCat(d.t,d.c)},350)}
@@ -1561,6 +1561,8 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'playv0':return openPlayer(it,0);
  case'deps':if(SEAS)SEAS.cur=SEAS.cur||+SEAS.ss[0];return render('eps',d.key);
  case'playe':if(e.dataset.lpd){delete e.dataset.lpd;return}return ensureEps(it).then(()=>openPlayer(it));
+ case'psub':return psubOpen();
+ case'psgo':{const v=d.v;psubClose();if(v==='who')return profGate(()=>render('who'));render('me');return focus($('#view [data-f]'))}
  case'wtog':return wtToggle(it,e);
  case'wtep':return wtEpAct(d.key,d.m);
  case'cw':return it.k==='ep'?ensureEps(it).then(()=>openPlayer(it)):openPlayer(it);
@@ -1659,6 +1661,7 @@ addEventListener('keydown',e=>{REP=e.repeat;LASTK=Date.now();if($('#ss')){e.prev
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m)return focus(m==='l'||m==='r'?[...$('#toast').querySelectorAll('[data-f]')].find(x=>x!==cur)||cur:cur);if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
  if(PAD){if(dg)return padKey(dg);if(b)return closePad();if(m)return move(m);if(kc===13&&!e.repeat)return ok(cur);return}
+ if(scr==='app'&&cur&&cur.closest&&cur.closest('#psub')){if(b||m==='l')return psubClose(1);if(m==='u'||m==='d'){const L=[...$$('#psub .psi')],n=L[L.indexOf(cur)+(m==='d'?1:-1)];if(n)focus(n);return}if(m==='r')return}
  if(KEYP.on){if(b)return KEYP.stop();if(m)return;if(kc===13)return ok(cur);return}
  if($('#exitov').classList.contains('on')){if(b)return ok($('[data-act=noquit]'));if(m)return move(m);if(kc===13)return ok(cur);return}
  if(kc===13&&e.repeat)return;
@@ -1731,7 +1734,11 @@ function introSynth(c){const t0=c.currentTime+.05,M=c.createGain(),cp=c.createDy
  [41.2,55,61.7].forEach(f=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(lp2);o.start(ts);o.stop(ts+2.6)})}
 function replayIntro(){const s=$('#splash');s.replaceWith(s.cloneNode(true));introSound()}
 /* ---------- başlangıç ---------- */
-function drawSide(){try{avFill()}catch(e){}const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="nav" data-v="who">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profili değiştir</small></span><em>›</em></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['me','Profilim'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],['team','Takımım'],['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
+/* profil alt menüsü: profil kutusunun sağında Profilim ve Profili değiştir; odak üsttekinde başlar */
+const ICX_SWP=ic('<path d="M7 7h11l-3-3M17 17H6l3 3"/>');
+function psubOpen(){const p=$('#psub');if(!p)return;p.classList.add('on');$('.snp').classList.add('po');focus($('#psub .psi'))}
+function psubClose(back){const p=$('#psub');if(!p||!p.classList.contains('on'))return;p.classList.remove('on');const s=$('.snp');if(s)s.classList.remove('po');if(back&&s)focus(s)}
+function drawSide(){try{avFill()}catch(e){}const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],['team','Takımım'],['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
 try{document.documentElement.lang='tr'}catch(e){}
 drawSide();
 $('#pad .pgrid').innerHTML=['1','2','3','4','5','6','7','8','9','DEL','0','ok'].map(k=>`<div class="pk" data-f data-act="pk" data-v="${k}">${k==='ok'?'Tamam':k==='DEL'?'Sil':k}</div>`).join('');
