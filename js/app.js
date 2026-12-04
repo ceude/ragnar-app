@@ -611,9 +611,44 @@ parent.postMessage('rgcl-ready','*');`,
  async run(fn){const t0=Date.now();try{const R=await this.frame();return await fn(R)}finally{this.kill();LOG.add('info','Tahmin ligi yüklendi',{sn:Math.round((Date.now()-t0)/100)/10})}}};
 V.cl=()=>`<div class="ptop clh"><h1>Şampiyonlar Ligi tahmin ligi</h1><div class="clhb" id="clhb"></div></div><div id="clb"><div class="spin"></div></div>`;
 function clDate(iso){const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
-function clLoginView(err){$('#clhb').innerHTML='';$('#clb').innerHTML=`<div class="cllg"><p class="sub2">Tahmin sitesindeki kullanıcı adın ve şifrenle giriş yap. Bu TV'de bir kez girmen yeterli.</p>
- <input data-f id="clu" placeholder="Kullanıcı adı" autocomplete="off" autocapitalize="off"><input data-f id="clp" type="password" placeholder="Şifre" autocomplete="off"><div id="clerr">${esc(err||'')}</div><div class="btn pri" data-f data-act="cllogin">Giriş yap</div></div>`;
- const p=$('#clp');if(p)p.addEventListener('keydown',e=>{if(e.keyCode===13){e.preventDefault();e.stopPropagation();p.blur();clLogin()}});focus($('#clu'))}
+/* tahmin ligi girişi: solda kendi klavyemiz, sağda telefonla QR girişi */
+const CLKB={f:'u',u:'',p:'',up:false,
+ rows:['1234567890','qwertyuıop','asdfghjkli','zxcvbnmşğü','öç._-@!?#*'],
+ keys(){const U=s=>this.up?s.toLocaleUpperCase('tr-TR'):s;return this.rows.map(r=>[...r].map(k=>`<div class="key" data-f data-act="clk" data-v="${esc(k)}">${esc(U(k))}</div>`).join('')).join('')+
+  `<div class="key w2${this.up?' on':''}" data-f data-act="clk" data-v="UP" aria-label="Büyük harf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4l7 8h-4v7H9v-7H5z"/></svg></div><div class="key w4" data-f data-act="clk" data-v=" " aria-label="Boşluk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4h16v-4"/></svg></div><div class="key w2" data-f data-act="clk" data-v="DEL" aria-label="Sil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6h11v12H9l-6-6z"/><path d="M12.5 9.5l5 5m0-5l-5 5"/></svg></div><div class="key w2" data-f data-act="clk" data-v="CLR">Temizle</div>`},
+ draw(){const u=$('#clfu'),p=$('#clfp');if(!u)return;const c='<i class="caret"></i>';
+  u.innerHTML=this.u?esc(this.u)+(this.f==='u'?c:''):(this.f==='u'?c:'')+'<span class="ph">kullanıcı adın</span>';
+  p.innerHTML=this.p?'<b class="dots">'+'•'.repeat(this.p.length)+'</b>'+(this.f==='p'?c:''):(this.f==='p'?c:'')+'<span class="ph">şifren</span>';
+  document.querySelectorAll('.clfld').forEach(x=>x.classList.toggle('on',x.dataset.k===this.f))},
+ key(v){if(v==='UP'){this.up=!this.up;const kb=$('#clkb');if(kb){const fv=cur&&cur.dataset.v;kb.innerHTML=this.keys();focus(kb.querySelector(`[data-v="${fv}"]`)||kb.querySelector('[data-f]'))}return}
+  const k=this.f;let s=this[k];if(v==='DEL')s=s.slice(0,-1);else if(v==='CLR')s='';else s=(s+(this.up?v.toLocaleUpperCase('tr-TR'):v)).slice(0,40);
+  if(k==='u')s=s.toLocaleLowerCase('tr-TR').replace(/\s+/g,'');this[k]=s;this.draw();const e=$('#clerr');if(e&&e.textContent&&!/yapılıyor/.test(e.textContent))e.textContent=''}};
+const CLQ={code:null,secret:null,exp:0,t:null,
+ async start(){this.stop();const b=$('#clqr');if(!b)return;if(!PAIR.ok()){$('#clqrw').style.display='none';return}
+  const n=new Uint32Array(PAIR.rnd(4).buffer)[0],code=String(100000+n%900000),secret=[...PAIR.rnd(18)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  let ok=false;try{ok=await PAIR.rpc('ragnar_pair_create',{p_code:code,p_secret:secret})}catch(e){if($('#clqr')){$('#clpc').textContent='––– –––';$('#clqi').textContent='Telefonla giriş şu an kullanılamıyor. Soldan girebilirsin.'}this.t=setTimeout(()=>this.alive()&&this.start(),30000);return}
+  if(!this.alive())return;if(!ok){this.t=setTimeout(()=>this.start(),400);return}
+  this.code=code;this.secret=secret;this.exp=Date.now()+9.5*60000;const base=CFG.pairPage.replace(/\/?$/,'/'),url=`${base}?c=${code}&t=cl`;
+  $('#clpc').textContent=code.slice(0,3)+' '+code.slice(3);$('#clqu').textContent=base.replace(/^https?:\/\//,'').replace(/\/$/,'')+'/cl';
+  b.style.visibility='hidden';needQR(()=>{try{b.innerHTML=qrSvg(url);b.style.visibility=''}catch(e){}});this.poll()},
+ alive(){return scr==='app'&&cv==='cl'&&!!$('#clqr')},
+ poll(){clearTimeout(this.t);this.t=setTimeout(async()=>{if(!this.alive()||!this.code)return this.stop();if(Date.now()>this.exp)return this.start();
+  let p=null;try{p=await PAIR.rpc('ragnar_pair_take',{p_code:this.code,p_secret:this.secret})}catch(e){}
+  if(!p||!this.alive())return this.poll();this.stop();let o={};try{o=JSON.parse(p)}catch(e){}
+  if(o.k!=='cl'||!o.r){$('#clqi').textContent='Telefondan gelen bilgi okunamadı, tekrar dene.';return this.start()}
+  $('#clqi').textContent='Telefondan giriş geldi, bağlanıyor…';
+  try{const r=await fetch(CFG.supabaseUrl.replace(/\/+$/,'')+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:o.r})});
+   const s=await r.json();if(!r.ok||!s.access_token)throw new Error((s&&(s.msg||s.error_description))||('HTTP '+r.status));if(!s.expires_at)s.expires_at=Math.floor(Date.now()/1000)+(s.expires_in||3600);
+   localStorage.setItem(CLL.key,JSON.stringify(s));LOG.add('info','Tahmin ligine telefonla giriş yapıldı',{});CLL.ms=null;clLoad()}
+  catch(e){LOG.add('warn','Tahmin ligi telefon girişi: '+e.message,{});if(this.alive()){$('#clqi').textContent='Bağlanamadı, tekrar dene.';this.start()}}},3000)},
+ stop(){clearTimeout(this.t);this.t=null;this.code=null}};
+function clLoginView(err){$('#clhb').innerHTML='';CLKB.f='u';
+ $('#clb').innerHTML=`<div class="cl2"><div class="cl2l"><div class="cl2t">Giriş yap</div><p class="cl2s">Tahmin sitesindeki kullanıcı adın ve şifren. Bu TV'de bir kez girmen yeterli.</p>
+  <div class="clfld" data-f data-act="clfld" data-k="u"><small>Kullanıcı adı</small><span id="clfu"></span></div><div class="clfld" data-f data-act="clfld" data-k="p"><small>Şifre</small><span id="clfp"></span></div>
+  <div class="clkb" id="clkb">${CLKB.keys()}</div><div id="clerr">${esc(err||'')}</div><div class="btn pri cl2b" data-f data-act="cllogin">Giriş yap</div></div>
+ <div class="cl2or"><span>ya da</span></div>
+ <div class="cl2r" id="clqrw"><div class="cl2t">Telefonla giriş</div><div id="clqr"></div><div class="pcode" id="clpc">––– –––</div><p id="clqi">Telefonunun kamerasıyla QR kodu okut ve tahmin sitesindeki bilgilerinle giriş yap. TV kendiliğinden bağlanır.</p><p class="cl2u">Kamera okumazsa <span id="clqu"></span> adresine gir, bu kodu yaz.</p></div></div>`;
+ CLKB.draw();focus($('#clkb [data-f]'));CLQ.start()}
 function clDraw(){const D=CLT.d;if(!D||cv!=='cl')return;
  $('#clhb').innerHTML=`<span class="clme">${esc(D.user)}</span><div class="btn sm" data-f data-act="clref">Yenile</div><div class="btn sm" data-f data-act="clout">Çıkış yap</div>`;
  const n=Date.now(),M=D.ms.slice();const live=M.filter(m=>m.live),past=M.filter(m=>m.started&&!m.live).sort((a,b)=>Date.parse(b.ko)-Date.parse(a.ko)),next=M.filter(m=>!m.started).sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko));
@@ -629,12 +664,12 @@ function clPreds(){const D=CLT.d,m=D&&D.ms.find(x=>x.id===CLT.sel),b=$('#clpr');
  const R=m.preds.slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(a.h==null)-(b.h==null)||a.name.localeCompare(b.name,'tr'));
  b.innerHTML=`<table class="tmt clt"><tr><th>Oyuncu</th><th>Tahmin</th><th>Durum</th><th>Puan</th></tr>${R.map(p=>`<tr class="${p.me?'me':''} ct-${p.type||'x'}"><td>${esc(p.name)}</td><td>${p.h!=null?p.h+' – '+p.a:'–'}</td><td>${p.type?T[p.type]||'':m.live?'':'–'}</td><td><b>${p.pts!=null?p.pts:''}</b></td></tr>`).join('')}</table>${m.live?'<p class="sub2">Canlı maçta puanlar geçici.</p>':''}`}
 async function clLoad(quiet){const tok=RT;if(!quiet&&!CLT.d)$('#clb').innerHTML='<div class="spin"></div>';
- try{const D=await CLT.run(R=>R.data());if(tok!==RT||cv!=='cl')return;if(D&&D.login){CLT.d=null;return clLoginView()}CLT.d=D;const f=cur&&cur.dataset&&cur.dataset.act;clDraw();focus($(f==='clm'?`#clb [data-act=clm][data-id="${CLT.sel}"]`:'#clb [data-act=clm]')||$('#view [data-f]'))}
+ try{const D=await CLT.run(R=>R.data());if(tok!==RT||cv!=='cl')return;if(D&&D.login){CLT.d=null;return clLoginView()}CLQ.stop();CLT.d=D;const f=cur&&cur.dataset&&cur.dataset.act;clDraw();focus($(f==='clm'?`#clb [data-act=clm][data-id="${CLT.sel}"]`:'#clb [data-act=clm]')||$('#view [data-f]'))}
  catch(e){LOG.add('warn','Tahmin ligi: '+e.message,{});if(tok!==RT||cv!=='cl')return;if(CLT.d){osd('Yenilenemedi: '+e.message);return}$('#clb').innerHTML=`<p class="empty">${esc(e.message)}</p><div class="btn sm" data-f data-act="clref">Tekrar dene</div>`;focus($('#clb [data-f]'))}}
-async function clLogin(){const u=($('#clu')||{}).value||'',p=($('#clp')||{}).value||'',er=$('#clerr');if(u.trim().length<2||p.length<6){if(er)er.textContent='Kullanıcı adı en az 2, şifre en az 6 karakter olmalı.';return}
+async function clLogin(){const u=CLKB.u,p=CLKB.p,er=$('#clerr');if(u.trim().length<2||p.length<6){if(er)er.textContent='Kullanıcı adı en az 2, şifre en az 6 karakter olmalı.';return}
  if(er)er.textContent='Giriş yapılıyor…';const tok=RT;
  try{const D=await CLT.run(async R=>{await R.login(u,p);return R.data()});if(tok!==RT||cv!=='cl')return;if(D.login)return clLoginView('Giriş yapılamadı.');CLT.d=D;CLT.sel=null;clDraw();focus($('#clb [data-act=clm]')||$('#view [data-f]'));LOG.add('info','Tahmin ligine giriş yapıldı',{})}
- catch(e){if(tok!==RT||cv!=='cl')return;const m=/invalid login/i.test(e.message)?'Kullanıcı adı ya da şifre yanlış.':e.message;clLoginView(m);focus($('#clp'))}}
+ catch(e){if(tok!==RT||cv!=='cl')return;const m=/invalid login/i.test(e.message)?'Kullanıcı adı ya da şifre yanlış.':e.message;const er2=$('#clerr');if(er2&&$('#clkb'))er2.textContent=m;else clLoginView(m)}}
 AF.cl=async(a,tok)=>{if(CLT.d){clDraw();focus($('#clb [data-act=clm].sel')||$('#clb [data-act=clm]'))}clLoad(!!CLT.d)};
 /* Canlı yayında: izlenen maç tahmin liginde varsa ve başladıysa "Tahminleri gör" butonu; basınca sağ altta herkesin tahmini */
 const CLL={key:'sb-kuuwdpzyeovkfjoradwq-auth-token',ms:null,mt:0,ev:null,m:null,busy:0,
@@ -800,7 +835,7 @@ const NOISE={ac:null,src:null,g:null,el:null,
   const el=this.el=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/wav'})));el.loop=true;el.volume=0.6;const pr=el.play();if(pr&&pr.catch)pr.catch(e=>LOG.add('warn','Beyaz gürültü yedek yöntemi çalmadı: '+e.message,{}));LOG.add('info','Bebek uyutma: beyaz gürültü (yedek yöntem)',{})}catch(e){LOG.add('warn','Beyaz gürültü yedek hata: '+e.message,{})}},
  stop(){try{if(this.src){this.src.stop()}}catch(e){}try{if(this.ac&&this.ac.close)this.ac.close()}catch(e){}try{if(this.el){this.el.pause();this.el.removeAttribute('src');this.el.load()}}catch(e){}this.ac=this.src=this.g=this.el=null}};
 const BABY={on:false,from:null,saved:null,
- ask(el){this.from=el||null;miniStop();const h=HUE.ok();toast('Bebek uyutma',h?'Hue ışıkları %20 parlaklıkta kırmızıya ayarlansın mı?':'Hue ışıkları bağlı değil. Önce bağlamak ister misin?',
+ ask(el){this.from=el||null;miniStop();const h=HUE.ok();if(!h)return this.start(false);toast('Bebek uyutma',h?'Hue ışıkları %20 parlaklıkta kırmızıya ayarlansın mı?':'Hue ışıkları bağlı değil. Önce bağlamak ister misin?',
   `<div class="bt">${h?'<div class="btn sm pri" data-f data-act="babygo" data-h="1">Evet, kırmızı yap</div><div class="btn sm" data-f data-act="babygo" data-h="0">Hayır, sadece ekranı karart</div>':'<div class="btn sm pri" data-f data-act="babygo" data-h="0">Sadece ekranı karart</div><div class="btn sm" data-f data-act="babygo" data-h="pair">Hue\'yu bağla</div>'}</div>`,60000,true);
   setTimeout(()=>{const b=$('#toast [data-f]');if(b)focus(b)},60)},
  async light(){if(!HUE.ok())return;this.saved=null;try{this.saved=await hueStates()}catch(e){}const st={on:true,bri:51,xy:hexXY('ff0000'),transitiontime:30};
@@ -957,7 +992,7 @@ const PREM={on:false,ev:null,t:null,p:null,saved:null,no:{},asked:{},pend:null,
  offer(m){this.btn();if(!this.can(m)||this.asked[m.id])return;const q=$('#lhq');if(q.classList.contains('on')){this.pend=m;return}this.ask(m)},
  next(){const m=this.pend;this.pend=null;if(m&&LC.ev&&LC.ev.id===m.id)setTimeout(()=>this.offer(m),300)},
  ask(m){this.asked[m.id]=1;const q=$('#lhq');delete q.dataset.pick;delete q.dataset.rmq;q.classList.remove('pick');q.dataset.pmq='1';$('#lhqt').textContent='Stadyuma giriş başlatılsın mı?';
-  $('#lhqp').textContent='Maça '+Math.max(1,Math.round((Date.parse(m.e.date)-Date.now())/6e4))+' dakika var. Yayın küçülür, iki yanda takımlar ve ilk 11\'ler, ortada geri sayım; Hue bağlıysa ışıklar takım renklerine bürünür. Bantdaki "Stadyuma giriş" düğmesiyle maç başlayana kadar istediğin zaman açıp kapatabilirsin.';
+  $('#lhqp').textContent='Maça '+Math.max(1,Math.round((Date.parse(m.e.date)-Date.now())/6e4))+' dakika var. Yayın küçülür, iki yanda takımlar ve ilk 11\'ler, ortada geri sayım'+(HUE.ok()?'; ışıklar takım renklerine bürünür':'')+'. Bantdaki "Stadyuma giriş" düğmesiyle maç başlayana kadar istediğin zaman açıp kapatabilirsin.';
   $('#lhqb').innerHTML='<div class="btn pri" data-f data-act="pmy">Evet</div><div class="btn" data-f data-act="pmn">Hayır</div>';q.classList.add('on');focus($('#lhqb [data-f]'))},
  can(m){if(!m||!m.e||this.no[m.id])return false;const c=(m.e.competitions||[])[0]||{},st=((c.status||{}).type||{}).state,k=Date.parse(m.e.date),left=k-Date.now();return st==='pre'&&left>0&&left<=15*6e4},
  async start(m){if(this.on)return;this.on=true;this.ev=m;const el=$('#prem'),c=(m.e.competitions||[])[0]||{},cs=c.competitors||[],h=cs.find(x=>x.homeAway==='home')||cs[0]||{},a=cs.find(x=>x!==h)||{};
@@ -1705,6 +1740,8 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'clpopx':return CLL.close();
  case'clref':return clLoad(!!CLT.d);
  case'cllogin':return clLogin();
+ case'clk':return CLKB.key(d.v);
+ case'clfld':CLKB.f=d.k;CLKB.draw();return focus($('#clkb [data-f]'));
  case'clout':{const tok=RT;CLT.run(R=>R.out()).catch(()=>{}).then(()=>{CLT.d=null;if(tok===RT&&cv==='cl')clLoginView()});return}
  case'clm':{CLT.sel=isNaN(+d.id)?d.id:+d.id;document.querySelectorAll('#clb .clm').forEach(x=>x.classList.toggle('sel',x===e));return clPreds()}
  case'login':{let acc;try{acc=parseLogin($('#in1').value,$('#in2').value,$('#in3').value)}catch(x){$('#lerr').textContent=x.message;return focus($('#in1'))}return doLogin(acc)}
