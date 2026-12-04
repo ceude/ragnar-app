@@ -588,12 +588,14 @@ window.RGCL={
  out:async function(){try{await sb.auth.signOut()}catch(e){}session=null;return true},
  data:async function(){var s=await this.ses();if(!s)return{login:true};
   await loadProfile();await loadAll();try{await loadResults()}catch(e){}
-  var rows=buildLeaderboard().map(function(r){return{rank:r.rank,name:r.username,pts:r.pts,exact:r.exact,delta:r.delta||0,live:r.livePts||0,me:r.id===s.user.id}});
+  var AV=function(f){try{return(f&&typeof favFlagUrl==='function'&&favFlagUrl(f))||''}catch(e){return''}},INI=function(u){try{return typeof initials==='function'?initials(u):String(u||'?').slice(0,2).toUpperCase()}catch(e){return'?'}},LG=function(t){try{return(t&&typeof TEAM_LOGO!=='undefined'&&TEAM_LOGO[t])||''}catch(e){return''}};
+  var FAV={};profiles.forEach(function(p){FAV[p.id]=p.fav_team});
+  var rows=buildLeaderboard().map(function(r){return{rank:r.rank,name:r.username,pts:r.pts,exact:r.exact,outc:r.outc||0,delta:r.delta||0,live:r.livePts||0,last:r.lastPts||0,me:r.id===s.user.id,av:AV(r.fav),ini:INI(r.username),champ:r.champion?trName(r.champion):'',champLogo:LG(r.champion),champAlive:!!r.champAlive,champPts:r.champPickPts||0,champBonus:r.champBonus||0}});
   var P={};predsAll.forEach(function(p){(P[p.match_id]||(P[p.match_id]={}))[p.user_id]=p});Object.keys(predsMine).forEach(function(k){var p=predsMine[k];(P[p.match_id]||(P[p.match_id]={}))[p.user_id]=p});
   var pl=profiles.filter(function(p){return!isHiddenUser(p.username)}),n=Date.now();
   var ms=matches.filter(function(m){return m.team_home&&m.team_away&&m.kickoff}).map(function(m){var X=P[m.id]||{},st=Date.parse(m.kickoff)<=n||!!m.finished||isInPlay(m);
-   var pr=pl.map(function(p){var x=X[p.id]||null,g=grade(x,m),ex=g&&x&&isDerby(m)?derbyExtraPtsFor(p.id):0;return{name:p.username,me:p.id===s.user.id,h:x?x.home:null,a:x?x.away:null,pts:g?g.pts+ex:null,type:g?g.type:null}});
-   return{id:m.id,home:trName(m.team_home),away:trName(m.team_away),ko:m.kickoff,stage:m.stage,hs:m.home_score,as:m.away_score,fin:!!m.finished,live:isInPlay(m),started:st,preds:pr}});
+   var pr=pl.map(function(p){var x=X[p.id]||null,g=grade(x,m),ex=g&&x&&isDerby(m)?derbyExtraPtsFor(p.id):0;return{name:p.username,me:p.id===s.user.id,h:x?x.home:null,a:x?x.away:null,pts:g?g.pts+ex:null,type:g?g.type:null,av:AV(FAV[p.id]),ini:INI(p.username)}});
+   return{id:m.id,home:trName(m.team_home),away:trName(m.team_away),hl:LG(m.team_home),al:LG(m.team_away),ko:m.kickoff,stage:m.stage,stn:(typeof STAGE_NOUN!=='undefined'&&STAGE_NOUN[m.stage])||'',hs:m.home_score,as:m.away_score,fin:!!m.finished,live:isInPlay(m),started:st,preds:pr}});
   return{user:(me&&me.username)||'',rows:rows,ms:ms,t:n}}};
 sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 parent.postMessage('rgcl-ready','*');`,
@@ -609,7 +611,7 @@ parent.postMessage('rgcl-ready','*');`,
   fr.p.catch(()=>{if(this.fr===fr)this.kill()});return fr.p},
  kill(){if(this.fr){try{this.fr.el.remove()}catch(e){}this.fr=null}},
  async run(fn){const t0=Date.now();try{const R=await this.frame();return await fn(R)}finally{this.kill();LOG.add('info','Tahmin ligi yüklendi',{sn:Math.round((Date.now()-t0)/100)/10})}}};
-V.cl=()=>`<div class="ptop clh"><h1>Şampiyonlar Ligi tahmin ligi</h1><div class="clhb" id="clhb"></div></div><div id="clb"><div class="spin"></div></div>`;
+V.cl=()=>`<div class="ptop clh"><h1 class="clh1">Tahmin ligi</h1><div class="clhb" id="clhb"></div></div><div id="clb"><div class="spin"></div></div>`;
 function clDate(iso){const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
 /* tahmin ligi girişi: solda kendi klavyemiz, sağda telefonla QR girişi */
 const CLKB={f:'u',u:'',p:'',up:false,
@@ -642,27 +644,32 @@ const CLQ={code:null,secret:null,exp:0,t:null,
    localStorage.setItem(CLL.key,JSON.stringify(s));LOG.add('info','Tahmin ligine telefonla giriş yapıldı',{});CLL.ms=null;clLoad()}
   catch(e){LOG.add('warn','Tahmin ligi telefon girişi: '+e.message,{});if(this.alive()){$('#clqi').textContent='Bağlanamadı, tekrar dene.';this.start()}}},3000)},
  stop(){clearTimeout(this.t);this.t=null;this.code=null}};
-function clLoginView(err){$('#clhb').innerHTML='';CLKB.f='u';
+function clLoginView(err){$('#clhb').innerHTML='';{const h=$('.clh1');if(h)h.style.display=''}CLKB.f='u';
  $('#clb').innerHTML=`<div class="cl2"><div class="cl2l"><div class="cl2t">Giriş yap</div><p class="cl2s">Tahmin sitesindeki kullanıcı adın ve şifren. Bu TV'de bir kez girmen yeterli.</p>
   <div class="clfld" data-f data-act="clfld" data-k="u"><small>Kullanıcı adı</small><span id="clfu"></span></div><div class="clfld" data-f data-act="clfld" data-k="p"><small>Şifre</small><span id="clfp"></span></div>
   <div class="clkb" id="clkb">${CLKB.keys()}</div><div id="clerr">${esc(err||'')}</div><div class="btn pri cl2b" data-f data-act="cllogin">Giriş yap</div></div>
  <div class="cl2or"><span>ya da</span></div>
  <div class="cl2r" id="clqrw"><div class="cl2t">Telefonla giriş</div><div id="clqr"></div><div class="pcode" id="clpc">––– –––</div><p id="clqi">Telefonunun kamerasıyla QR kodu okut ve tahmin sitesindeki bilgilerinle giriş yap. TV kendiliğinden bağlanır.</p><p class="cl2u">Kamera okumazsa <span id="clqu"></span> adresine gir, bu kodu yaz.</p></div></div>`;
  CLKB.draw();focus($('#clkb [data-f]'));CLQ.start()}
-function clDraw(){const D=CLT.d;if(!D||cv!=='cl')return;
- $('#clhb').innerHTML=`<span class="clme">${esc(D.user)}</span><div class="btn sm" data-f data-act="clref">Yenile</div><div class="btn sm" data-f data-act="clout">Çıkış yap</div>`;
- const n=Date.now(),M=D.ms.slice();const live=M.filter(m=>m.live),past=M.filter(m=>m.started&&!m.live).sort((a,b)=>Date.parse(b.ko)-Date.parse(a.ko)),next=M.filter(m=>!m.started).sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko));
+const clAv=r=>`<i class="clav">${r.av?`<img src="${esc(r.av)}" alt="">`:esc(r.ini||'?')}</i>`;
+const clCr=(u,n)=>u?`<img class="clcr" src="${esc(u)}" alt="">`:`<i class="clcr clcr0">${esc(String(n||'?').charAt(0))}</i>`;
+const CLTYPE={exact:'Tam skor',outc:'Sonuç',bad:'Tutmadı',none:'Tahmin yok',void:'Geçersiz'};
+function clDraw(){const D=CLT.d;if(!D||cv!=='cl')return;const meR=D.rows.find(r=>r.me);{const h=$('.clh1');if(h)h.style.display='none'}
+ $('#clhb').innerHTML='';
+ const M=D.ms.slice(),live=M.filter(m=>m.live),past=M.filter(m=>m.started&&!m.live).sort((a,b)=>Date.parse(b.ko)-Date.parse(a.ko)),next=M.filter(m=>!m.started).sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko));
  const L=[...live,...next.slice(0,2),...past.slice(0,8)];if(CLT.sel==null||!L.some(m=>m.id===CLT.sel))CLT.sel=(live[0]||past[0]||next[0]||{}).id;
- const lb=D.rows.length?`<table class="tmt clt"><tr><th></th><th>Oyuncu</th><th>Tam</th><th>Puan</th></tr>${D.rows.map(r=>`<tr class="${r.me?'me':''}"><td>${r.rank}</td><td>${r.delta>0?'<i class="clu">▲</i>':r.delta<0?'<i class="cld">▼</i>':''}${esc(r.name)}${r.live?` <small class="cll">canlı +${r.live}</small>`:''}</td><td>${r.exact}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table>`:'<p class="empty">Henüz oyuncu yok.</p>';
- const mc=L.map(m=>`<div class="tmm clm${m.live?' live':''}${m.id===CLT.sel?' sel':''}" data-f data-act="clm" data-id="${esc(String(m.id))}"><small>${m.live?'CANLI':m.started?(m.fin?'Bitti':'Başladı'):clDate(m.ko)}</small><b>${esc(m.home)} – ${esc(m.away)}</b>${m.hs!=null&&m.as!=null?`<span>${m.hs} – ${m.as}</span>`:''}</div>`).join('')||'<p class="empty">Maç bulunamadı.</p>';
- $('#clb').innerHTML=`<div class="clg"><div><div class="rt">Lider tablosu</div>${lb}</div><div><div class="rt">Maçlar</div><div class="clms">${mc}</div></div><div><div class="rt" id="clpt">Tahminler</div><div id="clpr"></div></div></div>`;
+ const hero=`<div class="clhero"><div class="clstars"></div><div class="clhl"><small>ŞAMPİYONLAR LİGİ · TAHMİN LİGİ</small><b>${meR?'Merhaba, '+esc(D.user||meR.name):'Tahmin ligi'}</b>${live.length?`<span class="cllive"><i></i>${live.length} maç canlı</span>`:next[0]?`<span class="clnx">Sıradaki: ${esc(next[0].home)} – ${esc(next[0].away)} · ${esc(clDate(next[0].ko))}</span>`:''}<div class="clhact"><div class="btn sm" data-f data-act="clref">Yenile</div><div class="btn sm" data-f data-act="clout">Çıkış yap</div></div></div>
+  ${meR?`<div class="clst"><div><small>Sıra</small><b>${meR.rank}<em>/${D.rows.length}</em></b></div><div><small>Puan</small><b>${meR.pts}</b></div><div><small>Tam skor</small><b>${meR.exact}</b></div>${meR.champ?`<div class="clch${meR.champAlive||meR.champBonus?'':' out'}"><small>Şampiyon tahmini</small><span>${clCr(meR.champLogo,meR.champ)}<b>${esc(meR.champ)}</b></span><em>${meR.champBonus?'+'+meR.champBonus+' kazandı':meR.champAlive?'+'+meR.champPts+' · yolda':'elendi'}</em></div>`:''}</div>`:''}</div>`;
+ const lb=D.rows.length?D.rows.map(r=>`<div class="clr${r.me?' me':''}${r.rank<=3?' r'+r.rank:''}"><span class="clrk">${r.rank}</span>${clAv(r)}<span class="clnm"><b>${esc(r.name)}</b><small>${r.exact} tam · ${r.outc} sonuç${r.live?` · <em class="cll">canlı +${r.live}</em>`:r.last?` · son maç +${r.last}`:''}</small></span>${r.delta>0?'<i class="clu">▲</i>':r.delta<0?'<i class="cld">▼</i>':'<i class="cleq"></i>'}<b class="clpt">${r.pts}</b></div>`).join(''):'<p class="empty">Henüz oyuncu yok.</p>';
+ const st=m=>m.live?'<span class="clpill lv"><i></i>CANLI</span>':m.started?`<span class="clpill">${m.fin?'Bitti':'Başladı'}</span>`:`<span class="clpill nx">${esc(clDate(m.ko))}</span>`;
+ const mc=L.map(m=>`<div class="clmt${m.live?' live':''}${m.id===CLT.sel?' sel':''}" data-f data-act="clm" data-id="${esc(String(m.id))}"><div class="clmh">${st(m)}<small>${esc(m.stn||'')}</small></div><div class="clmb"><span class="clteam">${clCr(m.hl,m.home)}<b>${esc(m.home)}</b></span><span class="clsc">${m.hs!=null&&m.as!=null?m.hs+'<i>–</i>'+m.as:'<i>vs</i>'}</span><span class="clteam r"><b>${esc(m.away)}</b>${clCr(m.al,m.away)}</span></div></div>`).join('')||'<p class="empty">Maç bulunamadı.</p>';
+ $('#clb').innerHTML=`${hero}<div class="clg2"><div class="clcard"><div class="clct">Lider tablosu</div><div class="cllb">${lb}</div></div><div class="clcard"><div class="clct">Maçlar</div><div class="clms2">${mc}</div></div><div class="clcard cldet" id="cldet"></div></div>`;
  clPreds()}
-function clPreds(){const D=CLT.d,m=D&&D.ms.find(x=>x.id===CLT.sel),b=$('#clpr');if(!b)return;if(!m){b.innerHTML='';return}
- $('#clpt').textContent=m.home+' – '+m.away;const mine=m.preds.find(p=>p.me);
- if(!m.started){b.innerHTML=`<p class="sub2">${esc(clDate(m.ko))}</p><p class="empty">Diğer oyuncuların tahminleri maç başlayınca görünür.</p><p class="clmy">${mine&&mine.h!=null?`Senin tahminin: <b>${mine.h} – ${mine.a}</b>`:'Bu maça henüz tahmin girmedin. Tahmini telefondan girebilirsin.'}</p>`;return}
- const T={exact:'Tam skor',outc:'Sonuç',bad:'Tutmadı',none:'Tahmin yok',void:'Derbi geçersiz'};
+function clPreds(){const D=CLT.d,m=D&&D.ms.find(x=>x.id===CLT.sel),b=$('#cldet');if(!b)return;if(!m){b.innerHTML='';return}const mine=m.preds.find(p=>p.me);
+ const head=`<div class="cldh"><span class="clteam c">${clCr(m.hl,m.home)}<b>${esc(m.home)}</b></span><div class="cldsc">${m.hs!=null&&m.as!=null?`<b>${m.hs} – ${m.as}</b>`:'<b class="vs">vs</b>'}<small>${m.live?'<span class="clpill lv"><i></i>CANLI</span>':esc(m.stn||'')}</small></div><span class="clteam c">${clCr(m.al,m.away)}<b>${esc(m.away)}</b></span></div>`;
+ if(!m.started){b.innerHTML=head+`<div class="clwait"><b>${esc(clDate(m.ko))}</b><p>Diğer oyuncuların tahminleri maç başlayınca açılır.</p><div class="clmine">${mine&&mine.h!=null?`<small>Senin tahminin</small><span>${mine.h} – ${mine.a}</span>`:'<small>Henüz tahmin girmedin</small><p>Tahmini telefondan girebilirsin.</p>'}</div></div>`;return}
  const R=m.preds.slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(a.h==null)-(b.h==null)||a.name.localeCompare(b.name,'tr'));
- b.innerHTML=`<table class="tmt clt"><tr><th>Oyuncu</th><th>Tahmin</th><th>Durum</th><th>Puan</th></tr>${R.map(p=>`<tr class="${p.me?'me':''} ct-${p.type||'x'}"><td>${esc(p.name)}</td><td>${p.h!=null?p.h+' – '+p.a:'–'}</td><td>${p.type?T[p.type]||'':m.live?'':'–'}</td><td><b>${p.pts!=null?p.pts:''}</b></td></tr>`).join('')}</table>${m.live?'<p class="sub2">Canlı maçta puanlar geçici.</p>':''}`}
+ b.innerHTML=head+`<div class="clpl">${R.map(p=>`<div class="clp${p.me?' me':''} ct-${p.type||'x'}">${clAv(p)}<b class="clpn">${esc(p.name)}</b><span class="clpg">${p.h!=null?p.h+' – '+p.a:'–'}</span><span class="clpt2">${p.type?CLTYPE[p.type]||'':''}</span><b class="clpp">${p.pts!=null&&p.h!=null?'+'+p.pts:''}</b></div>`).join('')}</div>${m.live?'<p class="clnote">Canlı maçta puanlar geçici.</p>':''}`}
 async function clLoad(quiet){const tok=RT;if(!quiet&&!CLT.d)$('#clb').innerHTML='<div class="spin"></div>';
  try{const D=await CLT.run(R=>R.data());if(tok!==RT||cv!=='cl')return;if(D&&D.login){CLT.d=null;return clLoginView()}CLQ.stop();CLT.d=D;const f=cur&&cur.dataset&&cur.dataset.act;clDraw();focus($(f==='clm'?`#clb [data-act=clm][data-id="${CLT.sel}"]`:'#clb [data-act=clm]')||$('#view [data-f]'))}
  catch(e){LOG.add('warn','Tahmin ligi: '+e.message,{});if(tok!==RT||cv!=='cl')return;if(CLT.d){osd('Yenilenemedi: '+e.message);return}$('#clb').innerHTML=`<p class="empty">${esc(e.message)}</p><div class="btn sm" data-f data-act="clref">Tekrar dene</div>`;focus($('#clb [data-f]'))}}
@@ -692,7 +699,7 @@ const CLL={key:'sb-kuuwdpzyeovkfjoradwq-auth-token',ms:null,mt:0,ev:null,m:null,
    CLT.d=D;const m=D.ms.find(x=>x.id===id);if(!m){p.querySelector('.cpb').innerHTML='<p class="empty">Maç tahmin listesinde bulunamadı.</p>';return}
    p.querySelector('.cph small').textContent=m.home+' – '+m.away+(m.hs!=null&&m.as!=null?'  '+m.hs+' – '+m.as:'');
    const T={exact:'Tam skor',outc:'Sonuç',bad:'Tutmadı',none:'Tahmin yok',void:'Geçersiz'};const R=m.preds.slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(a.h==null)-(b.h==null)||a.name.localeCompare(b.name,'tr'));
-   p.querySelector('.cpb').innerHTML=`<table class="tmt clt"><tr><th>Oyuncu</th><th>Tahmin</th><th>Durum</th><th>Puan</th></tr>${R.map(x=>`<tr class="${x.me?'me':''} ct-${x.type||'x'}"><td>${esc(x.name)}</td><td>${x.h!=null?x.h+' – '+x.a:'–'}</td><td>${x.type?T[x.type]||'':''}</td><td><b>${x.pts!=null?x.pts:''}</b></td></tr>`).join('')}</table>${m.live?'<small class="cpn">Canlı maçta puanlar geçici.</small>':''}`}
+   p.querySelector('.cpb').innerHTML=`<div class="clpl">${R.map(p=>`<div class="clp${p.me?' me':''} ct-${p.type||'x'}">${clAv(p)}<b class="clpn">${esc(p.name)}</b><span class="clpg">${p.h!=null?p.h+' – '+p.a:'–'}</span><span class="clpt2">${p.type?CLTYPE[p.type]||'':''}</span><b class="clpp">${p.pts!=null&&p.h!=null?'+'+p.pts:''}</b></div>`).join('')}</div>${m.live?'<small class="cpn">Canlı maçta puanlar geçici.</small>':''}`}
   catch(e){if($('#clpop')===p)p.querySelector('.cpb').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}};
 setInterval(()=>{if(scr==='live')CLL.check()},15000);
 let TPL='tur.1';
@@ -1743,7 +1750,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'clk':return CLKB.key(d.v);
  case'clfld':CLKB.f=d.k;CLKB.draw();return focus($('#clkb [data-f]'));
  case'clout':{const tok=RT;CLT.run(R=>R.out()).catch(()=>{}).then(()=>{CLT.d=null;if(tok===RT&&cv==='cl')clLoginView()});return}
- case'clm':{CLT.sel=isNaN(+d.id)?d.id:+d.id;document.querySelectorAll('#clb .clm').forEach(x=>x.classList.toggle('sel',x===e));return clPreds()}
+ case'clm':{CLT.sel=isNaN(+d.id)?d.id:+d.id;document.querySelectorAll('#clb .clmt').forEach(x=>x.classList.toggle('sel',x===e));return clPreds()}
  case'login':{let acc;try{acc=parseLogin($('#in1').value,$('#in2').value,$('#in3').value)}catch(x){$('#lerr').textContent=x.message;return focus($('#in1'))}return doLogin(acc)}
  case'logout':AV.close();ACC=null;save('rg-acc',null);API.C={};go('login');return focus($('#in1'));
  case'reload':API.C={};['live','vod','series'].forEach(k=>save('rg-c-'+k+'-'+(ACC.u||''),null));toast('Liste yenileniyor','');return(ACC.type==='m3u'?M3U.load(ACC.url):Promise.resolve()).then(()=>render('home')).catch(x=>toast('Yenilenemedi',x.message));
