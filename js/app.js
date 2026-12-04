@@ -257,7 +257,7 @@ function heroHTML(it,btns){const bd=it.bd||'',pic=bd||it.icon;
 const heroBtns=it=>{const k=reg(it);if(it.k==='ep'){const h=HIST['ep:'+it.id],go=h&&h.t>30;const sk=reg({k:'series',id:it.sid,name:it.sname,icon:it.scover});
   return`<div class="bt"><div class="btn pri" data-f data-act="cw" data-key="${k}">${IC.play} ${go?'Devam et':'İzle'} S${it.season}:B${it.num}</div><div class="btn" data-f data-act="open" data-key="${sk}">Bölümler</div></div>`}
  const h=HIST[it.k+':'+it.id],go=hPart(h);return`<div class="bt"><div class="btn pri" data-f data-act="${it.k==='vod'?'playv':'open'}" data-key="${k}">${IC.play} ${it.k==='series'?'Bölümler':go?'Devam et':'Oynat'}</div><div class="btn" data-f data-act="open" data-key="${k}">Ayrıntılar</div></div>`};
-function toast(title,text,btns,ms){if(BABY.on)return;const t=$('#toast');t.innerHTML=`<b>${esc(title)}</b>${text?`<span>${esc(text)}</span>`:''}${btns||''}`;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{t.classList.remove('on');if(cur&&t.contains(cur))unf()},ms||5000)}
+function toast(title,text,btns,ms,mid){if(BABY.on)return;const t=$('#toast');t.classList.toggle('mid',!!mid);t.innerHTML=`<b>${esc(title)}</b>${text?`<span>${esc(text)}</span>`:''}${btns||''}`;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>{t.classList.remove('on');if(cur&&t.contains(cur))unf()},ms||5000)}
 
 /* =========================================================
    GÖRÜNÜMLER
@@ -643,12 +643,14 @@ const CAM={L:null,on:false,ci:0,ki:0,mute:false,bad:new Set(),tries:0,t:null,
   else if(m.st==='muted')LOG.add('warn','Şehir kamerası sesi açılamadı',{sehir:c.c});
   else if(m.st==='error'||m.st==='notlive'||m.st==='timeout'||m.st==='ended')this.skip(m.st+(m.code!=null?' '+m.code:''))},
  close(quiet){if(!this.on)return;this.on=false;clearTimeout(this.lt);clearInterval(this.auto);clearInterval(this.kt);if(!quiet)RAMB=null;const el=$('#camv');if(el){$('#camf').src='about:blank';el.classList.remove('on')}LOG.add('info','Şehir kameraları kapatıldı',{})},
- key(kc){if(this.radio&&(kc===37||kc===39))return rambNav(kc===39?1:-1);if(kc===37)return this.step(0,-1);if(kc===39)return this.step(0,1);if(kc===38)return this.step(-1,0);if(kc===40)return this.step(1,0);if(kc===13)return this.label();this.close()}};
+ key(kc){if(this.radio&&(kc===37||kc===39))return rambNav(kc===39?1:-1);if(kc===37)return this.step(0,-1);if(kc===39)return this.step(0,1);if(kc===38)return this.step(-1,0);if(kc===40)return this.step(1,0);if(kc===13)return this.label();const rad=this.radio;this.close();ssHide();if(!rad)this.back()},
+ /* kameradan çıkınca şehrin kamera listesine dön, en son izlenen kamera seçili olsun */
+ back(){if(scr!=='app')return;if(cv==='cityc'||cv==='cities'){const ci=String(this.ci||0);if(cv==='cityc'&&nav.length&&String(nav[nav.length-1][1])!==ci)nav[nav.length-1]=['cityc',ci];render('cityc',ci,false)}}};
 addEventListener('message',e=>{try{CAM.msg(e.data)}catch(x){}});
 V.cities=()=>`<div class="ptop"><h1>Dünya şehirleri</h1></div><p class="sub2">Büyük şehirlerden canlı kamera görüntüleri, tam ekran. Önce şehri, sonra kamerayı seç; izlerken ◀ ▶ ile kameralar, ▲ ▼ ile şehirler arasında geçersin.</p><div id="cityl" class="grid"><div class="spin"></div></div>`;
-AF.cities=async(a,tok)=>{const L=await CAM.list();if(tok!==RT)return;$('#cityl').innerHTML=L.length?L.map((c,i)=>`<div class="lc city" data-f data-act="cityo" data-a="${i}"><b>${esc(c.c)}</b><small>${esc(c.ulke)} · ${c.cams.length} kamera · saat ${CAM.tm(c)}</small></div>`).join(''):'<p class="empty">Kamera listesi alınamadı.</p>';focus($('#cityl [data-f]'))};
+AF.cities=async(a,tok)=>{const L=await CAM.list();if(tok!==RT)return;$('#cityl').innerHTML=L.length?L.map((c,i)=>`<div class="lc city" data-f data-act="cityo" data-a="${i}"><b>${esc(c.c)}</b><small>${esc(c.ulke)} · ${c.cams.length} kamera · saat ${CAM.tm(c)}</small></div>`).join(''):'<p class="empty">Kamera listesi alınamadı.</p>';focus(($('#cityl [data-a="'+(CAM.ci||0)+'"]'))||$('#cityl [data-f]'))};
 V.cityc=a=>`<div class="ptop"><h1 id="cityh">Şehir</h1></div><div id="camls" class="grid"><div class="spin"></div></div>`;
-AF.cityc=async(a,tok)=>{const L=await CAM.list();if(tok!==RT)return;const ci=+a||0,c=L[ci];if(!c)return;$('#cityh').textContent=c.c;$('#camls').innerHTML=c.cams.map((k,i)=>`<div class="lc city" data-f data-act="camo" data-c="${ci}" data-k="${i}"><b>${esc(k.n)}</b><small>Canlı · tam ekran</small></div>`).join('');focus($('#camls [data-f]'))};
+AF.cityc=async(a,tok)=>{const L=await CAM.list();if(tok!==RT)return;const ci=+a||0,c=L[ci];if(!c)return;$('#cityh').textContent=c.c;$('#camls').innerHTML=c.cams.map((k,i)=>`<div class="lc city" data-f data-act="camo" data-c="${ci}" data-k="${i}"><b>${esc(k.n)}</b><small>Canlı · tam ekran</small></div>`).join('');focus(($('#camls [data-k="'+(CAM.ci===ci?(CAM.ki||0):0)+'"]'))||$('#camls [data-f]'))};
 V.radio=()=>`<div class="phead"><h1>Radyo</h1><div class="btn sm" data-f data-act="nav" data-v="rsearch">${IC.search}<span>Radyo ara</span></div></div><p class="sub2">Ülkelere göre canlı radyolar. Sağlayıcında radyo varsa onlar, yoksa ücretsiz internet radyoları (Radio Browser) listelenir.</p><div class="chips" id="rcc"></div><div class="chips" id="rtg" style="margin-top:-10px"></div><div id="rgrid" class="grid"><div class="spin"></div></div>`;
 const rbMap=cc=>r=>({k:'live',id:'rb:'+r.stationuuid,name:(r.name||'').trim(),icon:r.favicon||'',url:r.url_resolved,radio:true,cc:cc||r.countrycode||'',web:1,tags:String(r.tags||'').toLowerCase().split(',').map(x=>x.trim()).filter(Boolean)});
 const GENRE=[['pop',/\bpop\b/,'Pop'],['rock',/rock|metal/,'Rock'],['news',/news|haber|talk|nachrichten/,'Haber ve sohbet'],['folk',/folk|türkü|turku|halk/,'Türkü ve halk'],['arabesk',/arabesk|fantazi/,'Arabesk'],['slow',/slow|romantic|love/,'Slow'],['dance',/dance|electro|house|club|edm/,'Dans'],['rap',/rap|hip.?hop/,'Rap'],['jazz',/jazz|caz|blues/,'Caz'],['classic',/classical|klasik|opera/,'Klasik'],['religious',/relig|islam|dini|kuran/,'Dini'],['sport',/sport|spor/,'Spor'],['oldies',/oldies|80s|90s|70s|nostal/,'Nostalji'],['kids',/kids|çocuk|children/,'Çocuk']];
@@ -700,21 +702,31 @@ function radView(it){{const ab=$('#ramb');if(ab)ab.style.display=it&&it.radio?''
  if(!r){r=document.createElement('div');r.id='radv';$('#live').prepend(r)}r.innerHTML=`<div class="rvc">${it.icon?`<img src="${esc(it.icon)}" alt="">`:`<div class="rvi">${IC.radio}</div>`}<b>${esc(clean(it.name))}</b><small>Canlı radyo</small></div>`}
 /* ================= BEBEK UYUTMA: tamamen siyah ekran, isteğe bağlı Hue %20 kırmızı =================
    Açıkken tüm Hue efektleri (film kısma, radyo, gol, kırmızı kart), bildirimler ve ekran koruyucu durur. Ses tuşları dışında her tuş çıkarır. */
+const NOISE={ac:null,src:null,g:null,el:null,
+ buf(ac){const sr=ac.sampleRate,f=Math.floor(sr*0.3),m=Math.floor(sr*6),n=m+f,b=ac.createBuffer(2,m,sr);for(let c=0;c<2;c++){const t=new Float32Array(n);let y=0;for(let i=0;i<n;i++){y+=((Math.random()*2-1)-y)*0.45;t[i]=y*0.9}
+   const o=b.getChannelData(c);for(let i=0;i<m;i++)o[i]=t[i];for(let i=0;i<f;i++){const k=i/f;o[i]=t[i]*k+t[m+i]*(1-k)}}return b},
+ start(){this.stop();const AC=window.AudioContext||window.webkitAudioContext;
+  try{if(!AC)throw new Error('AudioContext yok');const ac=this.ac=new AC();if(ac.resume)ac.resume();const src=this.src=ac.createBufferSource();src.buffer=this.buf(ac);src.loop=true;const g=this.g=ac.createGain();g.gain.value=0;src.connect(g);g.connect(ac.destination);src.start(0);g.gain.setTargetAtTime(0.5,ac.currentTime,2.5);
+   LOG.add('info','Bebek uyutma: beyaz gürültü başladı',{durum:ac.state,hiz:ac.sampleRate});setTimeout(()=>{if(this.ac===ac&&ac.state!=='running'){LOG.add('warn','Beyaz gürültü: ses bağlamı çalışmıyor, yedek yöntem',{durum:ac.state});this.alt()}},1500)}
+  catch(e){LOG.add('warn','Beyaz gürültü hatası: '+e.message,{});this.alt()}},
+ alt(){try{const sr=11025,n=sr*6,u=new Uint8Array(44+n*2),v=new DataView(u.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);let y=0;for(let i=0;i<n;i++){y+=((Math.random()*2-1)-y)*0.45;v.setInt16(44+i*2,Math.round(y*0.9*16000),true)}
+  const el=this.el=new Audio(URL.createObjectURL(new Blob([u],{type:'audio/wav'})));el.loop=true;el.volume=0.6;const pr=el.play();if(pr&&pr.catch)pr.catch(e=>LOG.add('warn','Beyaz gürültü yedek yöntemi çalmadı: '+e.message,{}));LOG.add('info','Bebek uyutma: beyaz gürültü (yedek yöntem)',{})}catch(e){LOG.add('warn','Beyaz gürültü yedek hata: '+e.message,{})}},
+ stop(){try{if(this.src){this.src.stop()}}catch(e){}try{if(this.ac&&this.ac.close)this.ac.close()}catch(e){}try{if(this.el){this.el.pause();this.el.removeAttribute('src');this.el.load()}}catch(e){}this.ac=this.src=this.g=this.el=null}};
 const BABY={on:false,from:null,saved:null,
  ask(el){this.from=el||null;miniStop();const h=HUE.ok();toast('Bebek uyutma',h?'Hue ışıkları %20 parlaklıkta kırmızıya ayarlansın mı?':'Hue ışıkları bağlı değil. Önce bağlamak ister misin?',
-  `<div class="bt">${h?'<div class="btn sm pri" data-f data-act="babygo" data-h="1">Evet, kırmızı yap</div><div class="btn sm" data-f data-act="babygo" data-h="0">Hayır, sadece ekranı karart</div>':'<div class="btn sm pri" data-f data-act="babygo" data-h="0">Sadece ekranı karart</div><div class="btn sm" data-f data-act="babygo" data-h="pair">Hue\'yu bağla</div>'}</div>`,60000);
+  `<div class="bt">${h?'<div class="btn sm pri" data-f data-act="babygo" data-h="1">Evet, kırmızı yap</div><div class="btn sm" data-f data-act="babygo" data-h="0">Hayır, sadece ekranı karart</div>':'<div class="btn sm pri" data-f data-act="babygo" data-h="0">Sadece ekranı karart</div><div class="btn sm" data-f data-act="babygo" data-h="pair">Hue\'yu bağla</div>'}</div>`,60000,true);
   setTimeout(()=>{const b=$('#toast [data-f]');if(b)focus(b)},60)},
  async light(){if(!HUE.ok())return;this.saved=null;try{this.saved=await hueStates()}catch(e){}const st={on:true,bri:51,xy:hexXY('ff0000'),transitiontime:30};
   for(let n=0;n<3;n++){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);const r=await fetch(HUE.base()+'/groups/'+ST.hue.g+'/action',{method:'PUT',body:JSON.stringify(st),signal:c.signal});clearTimeout(t);await r.json();LOG.add('info','Bebek uyutma: Hue %20 kırmızı',{oda:ST.hue.gname||ST.hue.g});return}catch(e){await new Promise(r=>setTimeout(r,1200))}}
   LOG.add('warn','Bebek uyutma: Hue ayarlanamadı',{})},
  start(h){if(this.on)return;miniStop();if(RMOOD.on||RMOOD.t){clearInterval(RMOOD.t);RMOOD.t=null;RMOOD.on=false;RMOOD.saved=null}
-  if(h)this.light();this.on=true;const d=document.createElement('div');d.id='baby';document.body.appendChild(d);document.documentElement.classList.add('baby');
+  if(h)this.light();NOISE.start();this.on=true;const d=document.createElement('div');d.id='baby';document.body.appendChild(d);document.documentElement.classList.add('baby');
   try{webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_OFF)}catch(e){}
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()},
- exit(){if(!this.on)return;this.on=false;const d=$('#baby');if(d)d.remove();document.documentElement.classList.remove('baby');
+ exit(){if(!this.on)return;this.on=false;NOISE.stop();const d=$('#baby');if(d)d.remove();document.documentElement.classList.remove('baby');
   try{webapis.appcommon.setScreenSaver(webapis.appcommon.AppCommonScreenSaverState.SCREEN_SAVER_ON)}catch(e){}
   const fb=()=>{const b=$('#view [data-act=babyask]');if(b)focus(b);else{render('amb');setTimeout(()=>{const x=$('#view [data-act=babyask]');if(x)focus(x)},300)}};fb();
-  if(this.saved)setTimeout(()=>{toast('Işıklar eski hâline dönsün mü?','Bebek uyutmadan önceki ışıklara döner.','<div class="bt"><div class="btn sm pri" data-f data-act="babyrs" data-v="1">Evet, eski hâline dönsün</div><div class="btn sm" data-f data-act="babyrs" data-v="0">Hayır, kırmızı kalsın</div></div>',30000);setTimeout(()=>{const b=$('#toast [data-f]');if(b)focus(b)},60)},350)},
+  if(this.saved)setTimeout(()=>{toast('Işıklar eski hâline dönsün mü?','Bebek uyutmadan önceki ışıklara döner.','<div class="bt"><div class="btn sm pri" data-f data-act="babyrs" data-v="1">Evet, eski hâline dönsün</div><div class="btn sm" data-f data-act="babyrs" data-v="0">Hayır, kırmızı kalsın</div></div>',30000,true);setTimeout(()=>{const b=$('#toast [data-f]');if(b)focus(b)},60)},350)},
  rs(v){$('#toast').classList.remove('on');unf();const S=this.saved;this.saved=null;if(v&&S){hueRestoreStates(S);LOG.add('info','Bebek uyutma: ışıklar eski hâline döndü',{})}const b=$('#view [data-act=babyask]');if(b)focus(b)}};
 
 /* ================= PHILIPS HUE: film açılınca odayı kıs, bitince eski hâline getir ================= */
@@ -1650,7 +1662,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'babyask':return BABY.ask(e);
  case'babyrs':return BABY.rs(d.v==='1');
  case'babygo':$('#toast').classList.remove('on');unf();if(d.h==='pair')return render('huepair');return BABY.start(d.h==='1');
- case'cityo':return render('cityc',d.a);
+ case'cityo':CAM.ci=+d.a;CAM.ki=0;return render('cityc',d.a);
  case'pmy':{const q=$('#lhq');q.classList.remove('on');delete q.dataset.pmq;if(LC.ev)PREM.start(LC.ev);return}
  case'pmn':{const q=$('#lhq');q.classList.remove('on');delete q.dataset.pmq;PREM.btn();return focus($('#lprem').style.display!=='none'?$('#lprem'):$('#lpp'))}
  case'lprem':{if(LC.ev&&PREM.can(LC.ev))PREM.start(LC.ev);return}
@@ -1787,7 +1799,7 @@ async function ssRender(){const m=$('#ssm');if(!m)return;const my=SSM;
  if(my==='art'){m.innerHTML=`<div class="sst art"><small id="sss"></small><b id="ssn"></b></div>${clockB}`;ssTick();try{if(!SSART.length){SSART=await artList();SSAI=Math.floor(Math.random()*SSART.length)}}catch(e){}if(SSM!==my)return;if(SSART.length)ssStep();else artNext();return}
  ssBg('')}
 function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remove();return true}
-setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss')||BABY.on)return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
+setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss')||BABY.on||CAM.on)return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
 addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(BABY.on){e.preventDefault();const k=e.keyCode;if(k===447||k===448||k===449||e.repeat)return;return BABY.exit()}if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009,461].includes(kc))return;
  const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===461||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
