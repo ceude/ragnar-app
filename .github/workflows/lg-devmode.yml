@@ -1,0 +1,28 @@
+# LG TV'deki geliştirici modu oturumunu kendiliğinden uzatır (TV'ye dokunmadan).
+# Kurulum: repo Settings > Secrets and variables > Actions > New repository secret
+#   Ad: LG_DEVMODE_TOKEN   Değer: webOS Dev Manager'daki oturum anahtarı (sessionToken)
+# Birden fazla LG TV için LG_DEVMODE_TOKEN_2 gibi ek anahtarlar eklenebilir.
+name: LG geliştirici modu yenile
+on:
+  schedule:
+    - cron: '23 4 */3 * *'
+  workflow_dispatch:
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Oturumu uzat
+        env:
+          T1: ${{ secrets.LG_DEVMODE_TOKEN }}
+          T2: ${{ secrets.LG_DEVMODE_TOKEN_2 }}
+        run: |
+          ok=1
+          for t in "$T1" "$T2"; do
+            [ -z "$t" ] && continue
+            r=$(curl -sS --max-time 30 "https://developer.lge.com/secure/ResetDevModeSession.dev?sessionToken=$t" || true)
+            echo "yenile: $r"
+            echo "$r" | grep -q '"result":"success"' || ok=0
+            c=$(curl -sS --max-time 30 "https://developer.lge.com/secure/CheckDevModeSession.dev?sessionToken=$t" || true)
+            echo "kalan: $c"
+          done
+          [ "$ok" = 1 ]

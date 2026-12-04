@@ -285,7 +285,7 @@ html.vid #mv{border-radius:0}
 
 /* sabit yerleşim: sahne ekrana göre hesaplanır, kapsayıcıya bağlı değil */
 #stage{position:fixed!important;left:0;top:0;transform-origin:0 0!important}
-html.tv #hv{display:none!important}
+html.tv #hv{display:none!important} html.tv.lg #hv{display:block!important;object-fit:contain}
 html.tv.vid #wrap,html.tv.vid #stage{background:transparent!important}
 
 /* ---- TV performansı: GPU'yu yoran efektleri kapat ---- */

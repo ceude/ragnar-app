@@ -13,6 +13,8 @@ const IC={me:ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 
  play:ic('<path d="M7 5l12 7-12 7z" fill="currentColor"/>'),pause:ic('<path d="M8 5v14M16 5v14" stroke-width="2.6"/>'),prev:ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/>'),guide:ic('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>'),lock:ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>'),bell:ic('<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>'),re:ic('<path d="M4 4v6h6"/><path d="M5 15a8 8 0 102-8.5L4 10"/>'),star:ic('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),check:ic('<path d="M5 12.5l4.5 4.5L19 7" stroke-width="2.4"/>')};
 IC.starf=IC.star.replace(/fill="none"/,'fill="currentColor"');
 const isTV=typeof webapis!=='undefined'&&!!webapis.avplay;
+const isLG=!isTV&&(/Web0S|webOS|NetCast/i.test(navigator.userAgent)||typeof window.webOSSystem!=='undefined'||typeof window.PalmSystem!=='undefined');
+const PLAT=isTV?'samsung':isLG?'lg':'tarayici';
 const U=s=>String(s||'').toLocaleUpperCase('tr');
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return(s>=3600?(s/3600|0)+':':'')+String((s%3600)/60|0).padStart(s>=3600?2:1,'0')+':'+String(s%60).padStart(2,'0')};
 const hhmm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -1103,7 +1105,7 @@ const LOG={q:[],seen:{},n:0,t0:Date.now(),ft:null,
   if(ST.logs===1||!PAIR.ok())return;m=this.clean(m).slice(0,500);const k=l+'|'+m,now=Date.now();if(this.seen[k]&&now-this.seen[k]<60000)return;this.seen[k]=now;
   if(now-this.t0>60000){this.t0=now;this.n=0}if(++this.n>20)return;
   let cc={};try{cc=c?JSON.parse(this.clean(JSON.stringify(c))):{}}catch(e){}
-  this.q.push({l,m,c:Object.assign({ekran:scr,sayfa:cv,tv:isTV,ua:navigator.userAgent.slice(0,140)},cc)});clearTimeout(this.ft);this.ft=setTimeout(()=>this.flush(),4000)},
+  this.q.push({l,m,c:Object.assign({ekran:scr,sayfa:cv,tv:isTV,plat:PLAT,ua:navigator.userAgent.slice(0,140)},cc)});clearTimeout(this.ft);this.ft=setTimeout(()=>this.flush(),4000)},
  async flush(){if(!this.q.length)return;const items=this.q.splice(0,20);try{await PAIR.rpc('ragnar_log',{p_device:DEV,p_ver:APPV,p_items:items})}catch(e){}if(this.q.length)setTimeout(()=>this.flush(),2000)}};
 addEventListener('error',e=>LOG.add('error',e.message||'Script hatası',{dosya:String(e.filename||'').split('/').pop(),satir:e.lineno,sutun:e.colno,stack:e.error&&e.error.stack?String(e.error.stack).slice(0,900):''}));
 addEventListener('unhandledrejection',e=>{const r=e.reason;LOG.add('error','Promise: '+((r&&r.message)||r),{stack:r&&r.stack?String(r.stack).slice(0,900):''})});
@@ -1122,8 +1124,9 @@ const AV={st:'none',cb:{},url:'',v:null,lt:-1,same:0,buf:false,
    a.prepareAsync(()=>{if(this.url!==url)return;this.st='ready';const go=()=>{try{a.play();this.st='play';this.e('ready')}catch(e){this.e('error',e)}};
     if(this.cb.start>0)a.seekTo(Math.floor(this.cb.start*1000),go,go);else go()},er=>{if(this.url===url)this.e('error',er)})}
    catch(e){this.e('error',e)}}
-  else{const v=this.v=$('#hv');this.rect(rect);v.onwaiting=()=>{this.buf=true;this.e('buf',true)};v.onplaying=()=>{this.buf=false;this.e('buf',false)};v.ontimeupdate=()=>this.e('time',v.currentTime*1000);v.onended=()=>this.e('end');v.onerror=()=>this.e('error',v.error);
-   v.src=url;v.onloadedmetadata=()=>{if(this.cb.start>0)v.currentTime=this.cb.start;v.play().then(()=>{this.st='play';this.e('ready')}).catch(er=>this.e('error',er))}}},
+  else{const v=this.v=$('#hv');this.rect(rect);this.tt=null;this.sp=0;v.onwaiting=()=>{this.buf=true;this.e('buf',true)};v.onplaying=()=>{this.buf=false;this.e('buf',false)};v.ontimeupdate=()=>this.e('time',v.currentTime*1000);v.onended=()=>this.e('end');
+   v.onerror=()=>{if(this.url!==url)return;const me=v.error,c=me&&me.code;this.e('error',{name:'MEDIA_ERR_'+(['','ABORTED','NETWORK','DECODE','SRC_NOT_SUPPORTED'][c]||c||'?'),message:(me&&me.message)||''})};
+   v.preload='auto';v.src=url;let rd=false;v.onloadedmetadata=()=>{if(rd||this.url!==url)return;rd=true;if(this.cb.start>0)try{v.currentTime=this.cb.start}catch(e){}this.st='ready';v.play().then(()=>{if(this.url!==url)return;this.st='play';this.e('ready')}).catch(er=>{if(this.url===url)this.e('error',er)})}}},
  e(n,...x){const f=this.cb[n];if(f)try{f(...x)}catch(e){}},
  rect(r){if(isTV){try{webapis.avplay.setDisplayRect(r?r.x:0,r?r.y:0,r?r.w:1920,r?r.h:1080)}catch(e){}}else if(this.v){const s=this.v.style,k=innerWidth/1920;if(r)Object.assign(s,{left:r.x*k+'px',top:r.y*k+'px',width:r.w*k+'px',height:r.h*k+'px'});else Object.assign(s,{left:'0',top:'0',width:'100%',height:'100%'})}},
  play(){try{isTV?webapis.avplay.play():this.v.play();this.st='play'}catch(e){}},
@@ -1131,12 +1134,18 @@ const AV={st:'none',cb:{},url:'',v:null,lt:-1,same:0,buf:false,
  seek(ms){try{isTV?webapis.avplay.seekTo(Math.floor(ms),()=>{},()=>{}):(this.v.currentTime=ms/1000)}catch(e){}},
  time(){try{return isTV?webapis.avplay.getCurrentTime():this.v.currentTime*1000}catch(e){return 0}},
  dur(){try{return isTV?webapis.avplay.getDuration():(isFinite(this.v.duration)?this.v.duration*1000:0)}catch(e){return 0}},
- tracks(t){if(!isTV)return[];try{return webapis.avplay.getTotalTrackInfo().filter(x=>x.type===t).map(x=>{let o={};const raw=String(x.extra_info||'');try{o=JSON.parse(raw)}catch(e){}let lang=String(o.language||o.track_lang||o.lang||'').toLowerCase();if(!lang){const m=raw.match(/lang(?:uage)?"?\s*[:=]\s*"?([A-Za-z]{2,3})\b/);if(m)lang=m[1].toLowerCase()}if(lang==='und'||lang==='unk'||lang==='zxx')lang='';return{i:x.index,lang,ch:o.channels||'',codec:o.fourCC||'',raw:raw.slice(0,160)}})}catch(e){return[]}},
- sel(t,i){try{webapis.avplay.setSelectTrack(t,i)}catch(e){}if(this.st==='play'&&((scr==='player'&&paused)||(scr==='live'&&lpaused)))try{if(isTV&&webapis.avplay.getState()==='PLAYING')webapis.avplay.pause()}catch(e){}},
- silent(on){try{webapis.avplay.setSilentSubtitle(on)}catch(e){}},
- mode(fit){try{webapis.avplay.setDisplayMethod(fit?'PLAYER_DISPLAY_MODE_LETTER_BOX':'PLAYER_DISPLAY_MODE_FULL_SCREEN')}catch(e){}},
- close(){if(this.st==='none')return;this.url='';try{if(isTV){webapis.avplay.stop();webapis.avplay.close()}else{this.v.pause();this.v.removeAttribute('src');this.v.load()}}catch(e){}this.st='none';this.cb={}},
- suspend(){try{isTV&&this.st!=='none'&&webapis.avplay.suspend()}catch(e){}},restore(){try{isTV&&this.st!=='none'&&webapis.avplay.restore()}catch(e){}}};
+ tracks(t){if(!isTV)return this.h5tracks(t);try{return webapis.avplay.getTotalTrackInfo().filter(x=>x.type===t).map(x=>{let o={};const raw=String(x.extra_info||'');try{o=JSON.parse(raw)}catch(e){}let lang=String(o.language||o.track_lang||o.lang||'').toLowerCase();if(!lang){const m=raw.match(/lang(?:uage)?"?\s*[:=]\s*"?([A-Za-z]{2,3})\b/);if(m)lang=m[1].toLowerCase()}if(lang==='und'||lang==='unk'||lang==='zxx')lang='';return{i:x.index,lang,ch:o.channels||'',codec:o.fourCC||'',raw:raw.slice(0,160)}})}catch(e){return[]}},
+ h5list(t){const v=this.v;if(!v)return[];if(t==='AUDIO'){const L=v.audioTracks;if(!L||!L.length)return[];const o=[];for(let i=0;i<L.length;i++)o.push(L[i]);return o}
+  const L=v.textTracks;if(!L)return[];const o=[];for(let i=0;i<L.length;i++){const k=L[i];if(k.kind==='subtitles'||k.kind==='captions'||k.kind==='')o.push(k)}return o},
+ h5tracks(t){try{return this.h5list(t).map((k,i)=>{let lang=String(k.language||'').toLowerCase().split('-')[0];if(lang==='und'||lang==='unk'||lang==='zxx')lang='';return{i,lang,ch:'',codec:'',raw:String(k.label||'').slice(0,160)}})}catch(e){return[]}},
+ h5sel(t,i){const L=this.h5list(t);if(t==='AUDIO'){L.forEach((k,j)=>{try{k.enabled=j===i}catch(e){}});return}
+  if(this.tt){this.tt.oncuechange=null;try{this.tt.mode='disabled'}catch(e){}this.tt=null}L.forEach((k,j)=>{if(j!==i)try{k.mode='disabled'}catch(e){}});const k=L[i];if(!k)return;
+  try{k.mode='hidden'}catch(e){}this.tt=k;k.oncuechange=()=>{if(this.tt!==k)return;const A=k.activeCues;if(!A||!A.length){this.e('sub','',0);return}let tx=[],end=0;for(let j=0;j<A.length;j++){tx.push(A[j].text||'');end=Math.max(end,A[j].endTime||0)}const v=this.v;this.e('sub',tx.join('\n'),Math.max(0,(end-(v?v.currentTime:0))*1000))}},
+ sel(t,i){if(!isTV){try{this.h5sel(t,i)}catch(e){}return}try{webapis.avplay.setSelectTrack(t,i)}catch(e){}if(this.st==='play'&&((scr==='player'&&paused)||(scr==='live'&&lpaused)))try{if(isTV&&webapis.avplay.getState()==='PLAYING')webapis.avplay.pause()}catch(e){}},
+ silent(on){if(!isTV){if(on&&this.tt){this.tt.oncuechange=null;try{this.tt.mode='disabled'}catch(e){}this.tt=null;this.e('sub','',0)}return}try{webapis.avplay.setSilentSubtitle(on)}catch(e){}},
+ mode(fit){if(!isTV){if(this.v)this.v.style.objectFit=fit?'contain':'fill';return}try{webapis.avplay.setDisplayMethod(fit?'PLAYER_DISPLAY_MODE_LETTER_BOX':'PLAYER_DISPLAY_MODE_FULL_SCREEN')}catch(e){}},
+ close(){if(this.st==='none')return;this.url='';try{if(isTV){webapis.avplay.stop();webapis.avplay.close()}else{if(this.tt){this.tt.oncuechange=null;this.tt=null}this.sp=0;const v=this.v;v.onerror=v.onloadedmetadata=null;v.pause();v.removeAttribute('src');v.load()}}catch(e){}this.st='none';this.cb={}},
+ suspend(){try{if(isTV){this.st!=='none'&&webapis.avplay.suspend()}else if(this.v&&this.st==='play'&&!this.v.paused){this.sp=1;this.v.pause()}}catch(e){}},restore(){try{if(isTV){this.st!=='none'&&webapis.avplay.restore()}else if(this.sp&&this.v){this.sp=0;this.v.play().catch(()=>{})}}catch(e){}}};
 const LN={tur:'Türkçe',tr:'Türkçe',eng:'English',en:'English',ger:'Deutsch',deu:'Deutsch',de:'Deutsch',fre:'Français',fra:'Français',fr:'Français',spa:'Español',es:'Español',ita:'Italiano',it:'Italiano',rus:'Русский',ru:'Русский',ara:'العربية',ar:'العربية',
  por:'Português',pt:'Português',nld:'Nederlands',dut:'Nederlands',nl:'Nederlands',pol:'Polski',pl:'Polski',ron:'Română',rum:'Română',ro:'Română',swe:'Svenska',sv:'Svenska',nor:'Norsk',nob:'Norsk',no:'Norsk',dan:'Dansk',da:'Dansk',ces:'Čeština',cze:'Čeština',cs:'Čeština',hun:'Magyar',hu:'Magyar',fin:'Suomi',fi:'Suomi',ind:'Bahasa Indonesia',id:'Bahasa Indonesia',hrv:'Hrvatski',hr:'Hrvatski',
  ukr:'Українська',uk:'Українська',bul:'Български',bg:'Български',srp:'Srpski',sr:'Srpski',ell:'Ελληνικά',gre:'Ελληνικά',el:'Ελληνικά',heb:'עברית',he:'עברית',fas:'فارسی',per:'فارسی',fa:'فارسی',jpn:'日本語',ja:'日本語',kor:'한국어',ko:'한국어',zho:'中文',chi:'中文',zh:'中文',tha:'ไทย',th:'ไทย',hin:'हिन्दी',hi:'हिन्दी',isl:'Íslenska',ice:'Íslenska',est:'Eesti',lit:'Lietuvių',lav:'Latviešu',mkd:'Македонски',mac:'Македонски',msa:'Bahasa Melayu',may:'Bahasa Melayu',slk:'Slovenčina',slo:'Slovenčina',slv:'Slovenščina',vie:'Tiếng Việt',fil:'Filipino',cat:'Català',eus:'Euskara',glg:'Galego',kaz:'Қазақ',aze:'Azərbaycan',sqi:'Shqip',alb:'Shqip',bos:'Bosanski',kur:'Kurdî',urd:'اردو',ben:'বাংলা',tam:'தமிழ்',tel:'తెలుగు'};
@@ -1209,7 +1218,7 @@ function openPlayer(it,start){s2Stop();if(scr!=='player')retSel=cur?selOf(cur):n
  if(HUE.ask()){const me=PL;HUE.need().then(n=>{if(PL!==me||scr!=='player')return;if(!n)return go2();$('#hueq').classList.add('on');focus($('[data-act=hqY]'))});return}if(HUE.auto())HUE.dim('film');go2()}
 let HQGO=null;
 async function startPlay(t){$('#rs').classList.remove('on');$('#perr').classList.remove('on');unf();tryN=0;loadingOn('player','Yükleniyor');PL.start=t;const me=PL;
- const pr=pref(PK);MKOK=false;if(!pr.mk&&pr.mkx!==2&&isTV){const t0=Date.now(),mk=await MKV.read(API.url(PL));if(PL!==me||scr!=='player')return;
+ const pr=pref(PK);MKOK=false;if(!pr.mk&&pr.mkx!==2&&(isTV||isLG)){const t0=Date.now(),mk=await MKV.read(API.url(PL));if(PL!==me||scr!=='player')return;
   if(mk&&mk.length){pr.mk=mk;savePF();LOG.add('info','Altyazı dilleri dosyadan okundu',{ms:Date.now()-t0,diller:mk.map(x=>x.lang+(x.forced?'*':'')+(x.sdh?'+':'')).join(' '),kodekler:[...new Set(mk.map(x=>x.codec))].join(' ')})}else{pr.mkx=2;savePF();LOG.add('info','Dosyadan altyazı dili okunamadı',{ms:Date.now()-t0,neden:MKV.why||(mk&&!mk.length?'altyazı parçası yok':'bilinmiyor'),uzanti:PL.ext||''})}}
  AV.open(API.url(PL),null,{start:t,ready:()=>{loadingOff('player');AV.mode(1);applyTracks();wake()},buf:b=>b?loadingOn('player','Arabelleğe alınıyor'):loadingOff('player'),
   time:ms=>{if(SK==null&&$('#player').classList.contains('ui'))drawT(ms/1000)},end:()=>{if(PL&&PL.loop){try{AV.seek(0);AV.play()}catch(e){openPlayer(PL,0)}return}histSet(PL,AV.dur()/1000,AV.dur()/1000);const n=nextEp();n?openPlayer(n,0):exit()},sub:(tx,d)=>showSub(tx,d),
@@ -1516,7 +1525,7 @@ const erTx=er=>(er&&(er.name||er.message||er.code))||(typeof er==='string'?er:'b
 function liveFail(it,er){loadingOff('live');$('#lerrt').textContent=`${clean(it.name)} şu an açılamıyor. Kanal yayında olmayabilir ya da sunucu yoğun olabilir. (Kod: ${erTx(er)})`;$('#lerr2').classList.add('on');focus($('[data-act=lretry]'))}
 let LRC=0;
 function liveOpen(rc){const it=LV,pr=pref('l:'+it.id);LRC=rc||0;if(!it.radio&&RADS.some(r=>r.id===it.id))it.radio=true;if(it.web&&RADS.some(r=>r.id===it.id)){CTX=RADS.slice();CTX.own=true}radView(it);$('#lerr2').classList.remove('on');loadingOn('live','');TRK={au:[],tx:[],ca:-1,cs:-1};
- const arch=lag>0&&it.arch,pf=pr.hls===1||ST[fmtKey()]==='m3u8',alt=LRC?pf:ltry===1?!pf:pf,url=arch?API.tsUrl(it,Date.now()-lag*1000,Math.max(60,Math.ceil(lag/60)+30)):API.url(it,alt),t0=Date.now();let ready=false;
+ const arch=lag>0&&it.arch,pf=pr.hls===1||ST[fmtKey()]==='m3u8'||(isLG&&pr.hls!==0&&ST[fmtKey()]!=='ts'),alt=LRC?pf:ltry===1?!pf:pf,url=arch?API.tsUrl(it,Date.now()-lag*1000,Math.max(60,Math.ceil(lag/60)+30)):API.url(it,alt),t0=Date.now();let ready=false;
  AV.open(url,null,{ready:()=>{ready=true;loadingOff('live');AV.mode(pr.fit!==0);const au=AV.tracks('AUDIO'),tx=AV.tracks('TEXT');TRK={au,tx,ca:au[0]?au[0].i:-1,cs:-1};const w=pr.a&&au.find(x=>lname(x.lang)===lname(pr.a));if(w){AV.sel('AUDIO',w.i);TRK.ca=w.i}AV.silent(true);
    if(!arch&&!it.url&&ltry===1){ST[fmtKey()]=alt?'m3u8':'ts';saveST()}
    LOG.add('info',(LRC?'Kopan yayın geri geldi: ':'Kanal açıldı: ')+clean(it.name),{ms:Date.now()-t0,bicim:arch?'arsiv':alt?'m3u8':'ts',deneme:LRC||ltry});LRC=0},
@@ -1710,7 +1719,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
   osd(i>=0?'Hatırlatıcı kaldırıldı':'Hatırlatıcı kuruldu');const s=`[data-rk="${CSS.escape(d.rk)}"]`;e.innerHTML=(i>=0?'':IC.bell)+e.innerHTML.replace(/^<svg[\s\S]*?<\/svg>/,'');return}
  case'remgo':$('#toast').classList.remove('on');return openLive(d.key,[it]);
  case'toastx':$('#toast').classList.remove('on');return unf();
- case'quit':try{tizen.application.getCurrentApplication().exit()}catch(x){window.close()}return;
+ case'quit':try{if(isTV)tizen.application.getCurrentApplication().exit();else if(isLG&&window.webOSSystem&&webOSSystem.close)webOSSystem.close();else window.close()}catch(x){window.close()}return;
  case'noquit':$('#exitov').classList.remove('on');return focus(scr==='login'?$('#in1'):sideCur());
  }
  if(d.k)pick(d.k,d.v)}
@@ -1780,8 +1789,8 @@ async function ssRender(){const m=$('#ssm');if(!m)return;const my=SSM;
 function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remove();return true}
 setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss')||BABY.on)return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
-addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(BABY.on){e.preventDefault();const k=e.keyCode;if(k===447||k===448||k===449||e.repeat)return;return BABY.exit()}if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009].includes(kc))return;
- const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
+addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(BABY.on){e.preventDefault();const k=e.keyCode;if(k===447||k===448||k===449||e.repeat)return;return BABY.exit()}if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009,461].includes(kc))return;
+ const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===461||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m){if(m==='l'||m==='r'){const B=[...$('#toast').querySelectorAll('[data-f]')],i=B.indexOf(cur),n=B[i+(m==='r'?1:-1)];if(n)focus(n)}return}if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
  if(PAD){if(dg)return padKey(dg);if(b)return closePad();if(m)return move(m);if(kc===13&&!e.repeat)return ok(cur);return}
@@ -1878,6 +1887,8 @@ function fit(){const de=document.documentElement,W=innerWidth||de.clientWidth||1
  if(Math.abs(W/H-16/9)<0.02&&'zoom' in st.style){st.style.transform='';st.style.zoom=s;STX=0;STY=0}
  else{st.style.zoom='1';st.style.transform=`translate(${STX}px,${STY}px) scale(${s})`}}
 addEventListener('resize',fit);fit();setTimeout(fit,300);setTimeout(fit,1500);clock();
+/* LG (webOS): TV performans ayarları geçerli, oynatıcı HTML5 video */
+if(isLG)document.documentElement.classList.add('tv','lg');
 /* TV'de: HTML5 yedek videoyu kaldır (AVPlay görüntüsünü örtmesin), AVPlay yüzeyini ekle */
 if(isTV){try{tizen.systeminfo.addPropertyValueChangeListener('MEMORY',m=>{if(m&&m.status==='WARNING'){API.purge(true);IMG.bad.clear();LOG.add('warn','TV bellek uyarısı verdi, önbellekler boşaltıldı',{})}})}catch(e){}
  document.documentElement.classList.add('tv');const hv=$('#hv');if(hv)hv.remove();
