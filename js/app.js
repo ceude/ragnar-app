@@ -15,6 +15,9 @@ IC.starf=IC.star.replace(/fill="none"/,'fill="currentColor"');
 const isTV=typeof webapis!=='undefined'&&!!webapis.avplay;
 const isLG=!isTV&&(/Web0S|webOS|NetCast/i.test(navigator.userAgent)||typeof window.webOSSystem!=='undefined'||typeof window.PalmSystem!=='undefined');
 const PLAT=isTV?'samsung':isLG?'lg':'tarayici';
+/* LG: model ve webOS sürümü (kayıtlarda hangi TV olduğu görünsün) */
+const LGDEV=(()=>{if(!isLG)return{};try{const d=(window.webOSSystem&&webOSSystem.deviceInfo)||(window.PalmSystem&&PalmSystem.deviceInfo);return(typeof d==='string'?JSON.parse(d):d)||{}}catch(e){return{}}})();
+let LGBG=0;
 const U=s=>String(s||'').toLocaleUpperCase('tr');
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return(s>=3600?(s/3600|0)+':':'')+String((s%3600)/60|0).padStart(s>=3600?2:1,'0')+':'+String(s%60).padStart(2,'0')};
 const hhmm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -571,8 +574,92 @@ function evParse(ev,myId){const c=(ev.competitions||[])[0]||{},cs=c.competitors|
   tv:((c.broadcasts||[]).map(b=>(b.names||[]).join(', ')).filter(Boolean)[0])||''}}
 const tmStr=t=>{const d=new Date(t),n=new Date(),tm=new Date(n.getTime()+864e5);const same=(a,b)=>a.toDateString()===b.toDateString();return(same(d,n)?'Bugün':same(d,tm)?'Yarın':d.toLocaleDateString('tr-TR',{weekday:'short',day:'numeric',month:'short'}))+' '+hhmm(d)};
 V.team=()=>{const T=curTeam();if(!T)return V.teampick();const L=teamsOf(),p=PROF();return`<div class="tmh">${T.logo?`<img src="${esc(T.logo)}" alt="">`:''}<div><h1>${esc(trn(T.name))}</h1><p class="sub2">${esc((LEAGUES.find(l=>l[0]===T.lg)||[])[1]||'')}</p></div>
- <div class="tmsw">${L.length>1?L.map((t,i)=>{const on=i===(p.ti||0);return`<div class="tmt0${on?' sel':''}" data-f data-act="tmsel" data-i="${i}"><i>${t.logo?`<img src="${esc(t.logo)}" alt="">`:esc(trn(t.name).charAt(0))}</i>${on?`<span>${esc(trn(t.name))}</span>`:''}</div>`}).join(''):''}<div class="tmadd" data-f data-act="tmadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div></div></div><div id="tmb"><div class="spin"></div></div>`};
+ <div class="tmsw">${L.length>1?L.map((t,i)=>{const on=i===(p.ti||0);return`<div class="tmt0${on?' sel':''}" data-f data-act="tmsel" data-i="${i}"><i>${t.logo?`<img src="${esc(t.logo)}" alt="">`:esc(trn(t.name).charAt(0))}</i>${on?`<span>${esc(trn(t.name))}</span>`:''}</div>`}).join(''):''}<div class="tmadd" data-f data-act="tmadd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>${CLT.on()?'<div class="btn sm tmcl" data-f data-act="clopen">Tahmin ligi</div>':''}</div></div><div id="tmb"><div class="spin"></div></div>`};
 V.teams=()=>{const L=teamsOf(),p=PROF();return`<h1>Takımlarım</h1><p class="sub2">Birden fazla takım takip edebilirsin; Takımım sayfasının üstünden aralarında geçersin. Maç günü kartı ve başlama bildirimi hepsi için geçerli.</p>${L.map((t,i)=>`<div class="set prow">${t.logo?`<img src="${esc(t.logo)}" alt="" style="width:34px;height:34px;object-fit:contain">`:''}<div style="flex:1"><b>${esc(trn(t.name))}</b><small style="display:block;color:var(--mut)">${esc((LEAGUES.find(l=>l[0]===t.lg)||[])[1]||'')}</small></div>${i===(p.ti||0)?'<span style="color:var(--acc);font-weight:700;margin-right:12px">Gösterilen</span>':`<div class="btn sm" data-f data-act="tmsel" data-i="${i}">Göster</div>`}<div class="btn sm" data-f data-act="tmdel" data-i="${i}">Kaldır</div></div>`).join('')}${L.length<6?'<div class="set" data-f data-act="tmadd">Takım ekle<span>›</span></div>':''}`};
+/* ---- Şampiyonlar Ligi tahmin ligi (ceude.github.io/CL) ----
+   Puanlama sitenin kendi kodundan gelir: site sayfası gizli bir çerçevede arayüzü açılmadan yüklenir,
+   oradaki hesaplamalar (lider tablosu, maç puanları) çağrılır, sonra çerçeve kaldırılır. Final 5 Haziran 2027; buton 15 Haziran'da kalkar. */
+const CLT={url:'https://ceude.github.io/CL/',end:Date.UTC(2027,5,14,22,0),fr:null,d:null,sel:null,
+ on(){return Date.now()<this.end},
+ BR:`
+window.RGCL={
+ ses:async function(){var r=await sb.auth.getSession();session=r.data.session;return session},
+ login:async function(u,p){u=String(u||'').trim().toLowerCase().replace(/\\s+/g,'');var r=await sb.auth.signInWithPassword({email:u+'@'+EMAIL_DOMAIN,password:String(p||'')});if(r.error)throw new Error(r.error.message);session=r.data.session;return true},
+ out:async function(){try{await sb.auth.signOut()}catch(e){}session=null;return true},
+ data:async function(){var s=await this.ses();if(!s)return{login:true};
+  await loadProfile();await loadAll();try{await loadResults()}catch(e){}
+  var rows=buildLeaderboard().map(function(r){return{rank:r.rank,name:r.username,pts:r.pts,exact:r.exact,delta:r.delta||0,live:r.livePts||0,me:r.id===s.user.id}});
+  var P={};predsAll.forEach(function(p){(P[p.match_id]||(P[p.match_id]={}))[p.user_id]=p});Object.keys(predsMine).forEach(function(k){var p=predsMine[k];(P[p.match_id]||(P[p.match_id]={}))[p.user_id]=p});
+  var pl=profiles.filter(function(p){return!isHiddenUser(p.username)}),n=Date.now();
+  var ms=matches.filter(function(m){return m.team_home&&m.team_away&&m.kickoff}).map(function(m){var X=P[m.id]||{},st=Date.parse(m.kickoff)<=n||!!m.finished||isInPlay(m);
+   var pr=pl.map(function(p){var x=X[p.id]||null,g=grade(x,m),ex=g&&x&&isDerby(m)?derbyExtraPtsFor(p.id):0;return{name:p.username,me:p.id===s.user.id,h:x?x.home:null,a:x?x.away:null,pts:g?g.pts+ex:null,type:g?g.type:null}});
+   return{id:m.id,home:trName(m.team_home),away:trName(m.team_away),ko:m.kickoff,stage:m.stage,hs:m.home_score,as:m.away_score,fin:!!m.finished,live:isInPlay(m),started:st,preds:pr}});
+  return{user:(me&&me.username)||'',rows:rows,ms:ms,t:n}}};
+sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+parent.postMessage('rgcl-ready','*');`,
+ frame(){if(this.fr)return this.fr.p;const f=document.createElement('iframe');f.style.cssText='display:none;position:absolute;width:1px;height:1px';f.setAttribute('aria-hidden','true');
+  const fr=this.fr={el:f,p:null};
+  fr.p=(async()=>{const r=await fetch(this.url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Tahmin sitesi açılamadı ('+r.status+')');let h=await r.text();
+   const a='\nboot();\n</script>';if(h.indexOf(a)<0||h.indexOf('<head>')<0)throw new Error('Tahmin sitesinin yapısı değişmiş');
+   h=h.replace('<head>','<head><script>window.alert=function(){};window.confirm=function(){return false};<\/script>').replace(a,'\n'+this.BR+'\n</script>');
+   await new Promise((ok,no)=>{const t=setTimeout(()=>{window.removeEventListener('message',m);no(new Error('Tahmin sitesi zamanında yüklenmedi'))},30000);
+    function m(e){if(e.source===f.contentWindow&&e.data==='rgcl-ready'){clearTimeout(t);window.removeEventListener('message',m);ok()}}
+    window.addEventListener('message',m);f.srcdoc=h;document.body.appendChild(f)});
+   if(!f.contentWindow||!f.contentWindow.RGCL)throw new Error('Tahmin sitesi hazırlanamadı');return f.contentWindow.RGCL})();
+  fr.p.catch(()=>{if(this.fr===fr)this.kill()});return fr.p},
+ kill(){if(this.fr){try{this.fr.el.remove()}catch(e){}this.fr=null}},
+ async run(fn){const t0=Date.now();try{const R=await this.frame();return await fn(R)}finally{this.kill();LOG.add('info','Tahmin ligi yüklendi',{sn:Math.round((Date.now()-t0)/100)/10})}}};
+V.cl=()=>`<div class="ptop clh"><h1>Şampiyonlar Ligi tahmin ligi</h1><div class="clhb" id="clhb"></div></div><div id="clb"><div class="spin"></div></div>`;
+function clDate(iso){const d=new Date(iso);return d.toLocaleDateString('tr-TR',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}
+function clLoginView(err){$('#clhb').innerHTML='';$('#clb').innerHTML=`<div class="cllg"><p class="sub2">Tahmin sitesindeki kullanıcı adın ve şifrenle giriş yap. Bu TV'de bir kez girmen yeterli.</p>
+ <input data-f id="clu" placeholder="Kullanıcı adı" autocomplete="off" autocapitalize="off"><input data-f id="clp" type="password" placeholder="Şifre" autocomplete="off"><div id="clerr">${esc(err||'')}</div><div class="btn pri" data-f data-act="cllogin">Giriş yap</div></div>`;
+ const p=$('#clp');if(p)p.addEventListener('keydown',e=>{if(e.keyCode===13){e.preventDefault();e.stopPropagation();p.blur();clLogin()}});focus($('#clu'))}
+function clDraw(){const D=CLT.d;if(!D||cv!=='cl')return;
+ $('#clhb').innerHTML=`<span class="clme">${esc(D.user)}</span><div class="btn sm" data-f data-act="clref">Yenile</div><div class="btn sm" data-f data-act="clout">Çıkış yap</div>`;
+ const n=Date.now(),M=D.ms.slice();const live=M.filter(m=>m.live),past=M.filter(m=>m.started&&!m.live).sort((a,b)=>Date.parse(b.ko)-Date.parse(a.ko)),next=M.filter(m=>!m.started).sort((a,b)=>Date.parse(a.ko)-Date.parse(b.ko));
+ const L=[...live,...next.slice(0,2),...past.slice(0,8)];if(CLT.sel==null||!L.some(m=>m.id===CLT.sel))CLT.sel=(live[0]||past[0]||next[0]||{}).id;
+ const lb=D.rows.length?`<table class="tmt clt"><tr><th></th><th>Oyuncu</th><th>Tam</th><th>Puan</th></tr>${D.rows.map(r=>`<tr class="${r.me?'me':''}"><td>${r.rank}</td><td>${r.delta>0?'<i class="clu">▲</i>':r.delta<0?'<i class="cld">▼</i>':''}${esc(r.name)}${r.live?` <small class="cll">canlı +${r.live}</small>`:''}</td><td>${r.exact}</td><td><b>${r.pts}</b></td></tr>`).join('')}</table>`:'<p class="empty">Henüz oyuncu yok.</p>';
+ const mc=L.map(m=>`<div class="tmm clm${m.live?' live':''}${m.id===CLT.sel?' sel':''}" data-f data-act="clm" data-id="${esc(String(m.id))}"><small>${m.live?'CANLI':m.started?(m.fin?'Bitti':'Başladı'):clDate(m.ko)}</small><b>${esc(m.home)} – ${esc(m.away)}</b>${m.hs!=null&&m.as!=null?`<span>${m.hs} – ${m.as}</span>`:''}</div>`).join('')||'<p class="empty">Maç bulunamadı.</p>';
+ $('#clb').innerHTML=`<div class="clg"><div><div class="rt">Lider tablosu</div>${lb}</div><div><div class="rt">Maçlar</div><div class="clms">${mc}</div></div><div><div class="rt" id="clpt">Tahminler</div><div id="clpr"></div></div></div>`;
+ clPreds()}
+function clPreds(){const D=CLT.d,m=D&&D.ms.find(x=>x.id===CLT.sel),b=$('#clpr');if(!b)return;if(!m){b.innerHTML='';return}
+ $('#clpt').textContent=m.home+' – '+m.away;const mine=m.preds.find(p=>p.me);
+ if(!m.started){b.innerHTML=`<p class="sub2">${esc(clDate(m.ko))}</p><p class="empty">Diğer oyuncuların tahminleri maç başlayınca görünür.</p><p class="clmy">${mine&&mine.h!=null?`Senin tahminin: <b>${mine.h} – ${mine.a}</b>`:'Bu maça henüz tahmin girmedin. Tahmini telefondan girebilirsin.'}</p>`;return}
+ const T={exact:'Tam skor',outc:'Sonuç',bad:'Tutmadı',none:'Tahmin yok',void:'Derbi geçersiz'};
+ const R=m.preds.slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(a.h==null)-(b.h==null)||a.name.localeCompare(b.name,'tr'));
+ b.innerHTML=`<table class="tmt clt"><tr><th>Oyuncu</th><th>Tahmin</th><th>Durum</th><th>Puan</th></tr>${R.map(p=>`<tr class="${p.me?'me':''} ct-${p.type||'x'}"><td>${esc(p.name)}</td><td>${p.h!=null?p.h+' – '+p.a:'–'}</td><td>${p.type?T[p.type]||'':m.live?'':'–'}</td><td><b>${p.pts!=null?p.pts:''}</b></td></tr>`).join('')}</table>${m.live?'<p class="sub2">Canlı maçta puanlar geçici.</p>':''}`}
+async function clLoad(quiet){const tok=RT;if(!quiet&&!CLT.d)$('#clb').innerHTML='<div class="spin"></div>';
+ try{const D=await CLT.run(R=>R.data());if(tok!==RT||cv!=='cl')return;if(D&&D.login){CLT.d=null;return clLoginView()}CLT.d=D;const f=cur&&cur.dataset&&cur.dataset.act;clDraw();focus($(f==='clm'?`#clb [data-act=clm][data-id="${CLT.sel}"]`:'#clb [data-act=clm]')||$('#view [data-f]'))}
+ catch(e){LOG.add('warn','Tahmin ligi: '+e.message,{});if(tok!==RT||cv!=='cl')return;if(CLT.d){osd('Yenilenemedi: '+e.message);return}$('#clb').innerHTML=`<p class="empty">${esc(e.message)}</p><div class="btn sm" data-f data-act="clref">Tekrar dene</div>`;focus($('#clb [data-f]'))}}
+async function clLogin(){const u=($('#clu')||{}).value||'',p=($('#clp')||{}).value||'',er=$('#clerr');if(u.trim().length<2||p.length<6){if(er)er.textContent='Kullanıcı adı en az 2, şifre en az 6 karakter olmalı.';return}
+ if(er)er.textContent='Giriş yapılıyor…';const tok=RT;
+ try{const D=await CLT.run(async R=>{await R.login(u,p);return R.data()});if(tok!==RT||cv!=='cl')return;if(D.login)return clLoginView('Giriş yapılamadı.');CLT.d=D;CLT.sel=null;clDraw();focus($('#clb [data-act=clm]')||$('#view [data-f]'));LOG.add('info','Tahmin ligine giriş yapıldı',{})}
+ catch(e){if(tok!==RT||cv!=='cl')return;const m=/invalid login/i.test(e.message)?'Kullanıcı adı ya da şifre yanlış.':e.message;clLoginView(m);focus($('#clp'))}}
+AF.cl=async(a,tok)=>{if(CLT.d){clDraw();focus($('#clb [data-act=clm].sel')||$('#clb [data-act=clm]'))}clLoad(!!CLT.d)};
+/* Canlı yayında: izlenen maç tahmin liginde varsa ve başladıysa "Tahminleri gör" butonu; basınca sağ altta herkesin tahmini */
+const CLL={key:'sb-kuuwdpzyeovkfjoradwq-auth-token',ms:null,mt:0,ev:null,m:null,busy:0,
+ ses(){try{const s=JSON.parse(localStorage.getItem(this.key)||'null');return s&&(s.access_token||s.refresh_token)?s:null}catch(e){return null}},
+ async matches(){if(this.ms&&Date.now()-this.mt<20*6e4)return this.ms;const cfg=window.RAGNAR_CONFIG||{},k=cfg.supabaseAnonKey,s=this.ses();if(!cfg.supabaseUrl||!k||!s)return[];
+  const h={apikey:k};if(s.access_token&&(!s.expires_at||s.expires_at*1000>Date.now()+60e3))h.Authorization='Bearer '+s.access_token;else if(/^eyJ/.test(k))h.Authorization='Bearer '+k;
+  const r=await fetch(cfg.supabaseUrl+'/rest/v1/cl_matches?select=id,team_home,team_away,kickoff',{headers:h});if(!r.ok)throw new Error('maç listesi '+r.status);this.ms=await r.json();this.mt=Date.now();return this.ms},
+ words(s){const X={REAL:1,CITY:1,UNITED:1,CLUB:1,SAINT:1};return tnorm(s).split(' ').filter(w=>w.length>=4&&!X[w])},
+ same(name,team){const A=this.words(name),t=team||{};return[t.shortDisplayName,t.displayName,t.name,t.location,trn(t.displayName||'')].filter(Boolean).some(n=>this.words(n).some(w=>A.some(x=>x===w||x.indexOf(w)===0||w.indexOf(x)===0)))},
+ async find(ev){const e=ev&&ev.e;if(!e)return null;const cs=((e.competitions||[])[0]||{}).competitors||[];if(cs.length<2)return null;const t=Date.parse(e.date);
+  const L=await this.matches();return L.find(m=>m.team_home&&m.team_away&&Math.abs(Date.parse(m.kickoff)-t)<3*3600e3&&cs.every(c=>this.same(m.team_home,c.team)||this.same(m.team_away,c.team)))||null},
+ btn(){let b=$('#lclp');if(!b){const s=$('#lstat');if(!s)return null;b=document.createElement('div');b.className='btn sm';b.id='lclp';b.dataset.f='';b.dataset.act='clpop';b.textContent='Tahminleri gör';b.style.display='none';s.insertAdjacentElement('afterend',b)}return b},
+ hide(){const b=$('#lclp');if(b){if(cur===b)focus($('#lpp'));b.style.display='none'}this.close()},
+ async check(){if(scr!=='live'||!CLT.on()||!this.ses()||this.busy)return;const ev=LC.ev;if(!ev||!LV||LV.radio){this.ev=null;this.m=null;const b=$('#lclp');if(b&&b.style.display!=='none')this.hide();return}
+  if(this.ev!==ev.id){this.busy=1;try{this.m=await this.find(ev);this.ev=ev.id;if(this.m)LOG.add('info','Tahmin liginde maç bulundu',{mac:this.m.team_home+' – '+this.m.team_away})}catch(e){this.m=null;this.ev=ev.id;LOG.add('warn','Tahmin ligi maç listesi: '+e.message,{})}finally{this.busy=0}}
+  if(scr!=='live'||!LC.ev||LC.ev.id!==this.ev)return;const b=this.btn();if(!b)return;const on=!!this.m&&Date.now()>=Date.parse(this.m.kickoff);if(on!==(b.style.display!=='none')){if(on)b.style.display='';else this.hide()}},
+ close(){const p=$('#clpop');if(!p)return false;const had=cur&&p.contains(cur);p.remove();if(had)focus($('#lclp')&&$('#lclp').style.display!=='none'?$('#lclp'):$('#lpp'));return true},
+ async open(){if(!this.m)return;this.close();const p=document.createElement('div');p.id='clpop';p.innerHTML=`<div class="cph"><b>Tahminler</b><small>${esc(this.m.team_home)} – ${esc(this.m.team_away)}</small></div><div class="cpb"><div class="spin"></div></div><div class="btn sm" data-f data-act="clpopx">Kapat</div>`;$('#live').appendChild(p);focus(p.querySelector('[data-f]'));showBand();
+  const id=this.m.id;try{const D=await CLT.run(R=>R.data());if(!$('#clpop')||p!==$('#clpop'))return;if(D.login){p.querySelector('.cpb').innerHTML='<p class="empty">Tahmin ligi oturumu kapanmış. Takımım sayfasından tekrar giriş yap.</p>';return}
+   CLT.d=D;const m=D.ms.find(x=>x.id===id);if(!m){p.querySelector('.cpb').innerHTML='<p class="empty">Maç tahmin listesinde bulunamadı.</p>';return}
+   p.querySelector('.cph small').textContent=m.home+' – '+m.away+(m.hs!=null&&m.as!=null?'  '+m.hs+' – '+m.as:'');
+   const T={exact:'Tam skor',outc:'Sonuç',bad:'Tutmadı',none:'Tahmin yok',void:'Geçersiz'};const R=m.preds.slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(a.h==null)-(b.h==null)||a.name.localeCompare(b.name,'tr'));
+   p.querySelector('.cpb').innerHTML=`<table class="tmt clt"><tr><th>Oyuncu</th><th>Tahmin</th><th>Durum</th><th>Puan</th></tr>${R.map(x=>`<tr class="${x.me?'me':''} ct-${x.type||'x'}"><td>${esc(x.name)}</td><td>${x.h!=null?x.h+' – '+x.a:'–'}</td><td>${x.type?T[x.type]||'':''}</td><td><b>${x.pts!=null?x.pts:''}</b></td></tr>`).join('')}</table>${m.live?'<small class="cpn">Canlı maçta puanlar geçici.</small>':''}`}
+  catch(e){if($('#clpop')===p)p.querySelector('.cpb').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}};
+setInterval(()=>{if(scr==='live')CLL.check()},15000);
 let TPL='tur.1';
 V.teampick=()=>`${teamsOf().length?'<div class="btn sm" data-f data-act="nav" data-v="teams" style="float:right;margin-right:130px">Takımlarımı düzenle</div>':''}<h1>Takımını seç</h1><p class="sub2">Önce ligi, sonra takımını seç. Her profilin bir takımı olur; Ayarlar'dan ya da bu sayfadan değiştirebilirsin.</p><div class="chips">${LEAGUES.map(([k,n])=>`<div class="chip${TPL===k?' sel':''}" data-f data-act="tplg" data-l="${k}">${n}</div>`).join('')}</div><div id="tpg" class="grid"><div class="spin"></div></div>`;
 AF.teampick=async(a,tok)=>{let T=[];try{const j=await SP.get(TU.teams(TPL),7*864e5);T=(((j.sports||[])[0]||{}).leagues||[{}])[0].teams.map(x=>x.team)}catch(e){}if(tok!==RT)return;
@@ -978,7 +1065,7 @@ function drawCats(t,cs,sel){const h=ST['h_'+t]||[],nm={};visCats(t,cs).forEach(c
 
 /* ---------- gezinme ---------- */
 function go(s){const was=scr;scr=s;if(was==='live'&&s!=='live')PREM.end();if(was==='live'&&s!=='live'){RMOOD.stop();RMOOD.ans=null}if(s==='live'&&was!=='live'&&ST.hueLive===1)HUE.dim('canlı');else if((s==='app'||s==='login')&&(was==='player'||was==='live')){if(s==='app'&&cv==='detail'&&CINE.xy)CINE.apply(60);else HUE.restore()}if(s==='login'){if(was!=='login'||!PAIR.t)PAIR.start()}else PAIR.stop();$$('.scr').forEach(x=>x.classList.toggle('on',x.id===s));document.documentElement.classList.toggle('vid',s==='player'||s==='live')}
-function sideCur(v,a){const sv={hue:'settings',huepair:'settings',rsearch:'radio',teams:'team',radio:'radio',city:'settings',team:'team',amb:'amb',teampick:'team',pinrec:'settings',who:'who',profs:'settings',pname:'settings',kidcats:'settings',diag:'settings',cat:a&&a.t==='vod'?'films':'series',tv:'live',detail:REG.get(a)&&REG.get(a).k==='vod'?'films':'series',cats:'settings',search:a==='live'?'live':a==='vod'?'films':a==='series'?'series':'search'}[v]||v;$$('.sn').forEach(s=>s.classList.toggle('cur',s.dataset.v===sv))}
+function sideCur(v,a){const sv={cl:'team',hue:'settings',huepair:'settings',rsearch:'radio',teams:'team',radio:'radio',city:'settings',team:'team',amb:'amb',teampick:'team',pinrec:'settings',who:'who',profs:'settings',pname:'settings',kidcats:'settings',diag:'settings',cat:a&&a.t==='vod'?'films':'series',tv:'live',detail:REG.get(a)&&REG.get(a).k==='vod'?'films':'series',cats:'settings',search:a==='live'?'live':a==='vod'?'films':a==='series'?'series':'search'}[v]||v;$$('.sn').forEach(s=>s.classList.toggle('cur',s.dataset.v===sv))}
 async function render(v,a,push=true,sel){if(cv==='home'&&v!=='home')homeSave();if(v!=='who')nav=nav.filter(x=>x[0]!=='who');if(push||!nav.length)nav.push([v,a]);else nav[nav.length-1]=[v,a];$('#app').classList.toggle('noside',v==='who'||v==='detail'||v==='eps');['home','series','films','me'].forEach(x=>$('#app').classList.toggle('vv-'+x,v===x));if(v!==cv){PBGK=null;const pb=$('#pbg');if(pb){pb.classList.remove('on')}}if(v!=='detail'&&CINE.key){CINE.key=null;CINE.xy=null;if(HUE.on&&scr==='app')HUE.restore()}if(cv==='tv'||v!=='tv')miniStop();if(cv==='search'&&v!=='search'&&v!=='detail')API.purge();if(REG.size>6000&&(v==='home'||v==='tv'||v==='series'||v==='films'))REG.clear();cv=v;GRID=null;BR=null;COLDR=null;
  $('#catov').classList.remove('on');const w=$('#view'),tok=++RT;w.className=v==='home'||v==='series'||v==='films'||v==='me'?'home':v==='tv'?'tvv':'';w.innerHTML=V[v](a);w.scrollTop=0;sideCur(v,a);focus((sel&&$('#view '+sel))||$('#view [data-f]'));
  if(AF[v]){try{await AF[v](a,tok,sel)}catch(e){if(tok===RT)toast('Yüklenemedi',e.message);LOG.add('api',e.message,{gorunum:v})}}}
@@ -1066,7 +1153,7 @@ async function doLogin(acc){const pr=$('#lprog'),bar=$('#lprog i'),lab=$('#lprog
   else{ACC=acc;step('Liste indiriliyor',40);await M3U.load(acc.url);step('Liste düzenleniyor',85)}
   save('rg-acc',ACC);step('Hazır',100);setTimeout(()=>{pr.classList.remove('on');bar.style.width='0';startApp()},250)}
  catch(e){pr.classList.remove('on');bar.style.width='0';$('#lerr').textContent=e.message;LOG.add('warn','Giriş başarısız: '+e.message,{tip:acc.type});if(!PAIR.code)PAIR.start();if(!load('rg-acc',null))ACC=null;else ACC=load('rg-acc',null);focus($('[data-act=login]'))}}
-function startApp(){setTimeout(()=>{try{wtPull()}catch(e){}},2500);go('app');nav=[];LOG.add('info','Uygulama açıldı',{kaynak:APPSRC,tip:ACC.type,ekran:innerWidth+'x'+innerHeight});if(ACC.ui&&+ACC.ui.exp_date){const dl=Math.ceil((+ACC.ui.exp_date*1000-Date.now())/864e5);if(dl<=14)setTimeout(()=>toast('Aboneliğin bitmek üzere',`${dl} gün kaldı.`),1500)}
+function startApp(){setTimeout(()=>{try{wtPull()}catch(e){}},2500);go('app');nav=[];LOG.add('info','Uygulama açıldı',{model:LGDEV.modelName||undefined,webos:LGDEV.platformVersion||LGDEV.sdkVersion||undefined,kaynak:APPSRC,tip:ACC.type,ekran:innerWidth+'x'+innerHeight});if(ACC.ui&&+ACC.ui.exp_date){const dl=Math.ceil((+ACC.ui.exp_date*1000-Date.now())/864e5);if(dl<=14)setTimeout(()=>toast('Aboneliğin bitmek üzere',`${dl} gün kaldı.`),1500)}
  if(PROFS.length>1&&!ST.noAsk)return render('who');if(ST.start===1&&ST.lastCh){render('tv');openLive(reg(ST.lastCh),[ST.lastCh])}else render('home')}
 
 
@@ -1551,16 +1638,16 @@ function liveDraw(){const L=CTX.length?CTX:[LV],n=L.length,p=Math.max(0,L.findIn
  $('#strip').innerHTML=(n>1?[2,1,0,-1,-2]:[0]).map(o=>{const c=L[(p+o+n*5)%n];return`<div class="chi${o?'':' cur'}" data-key="${reg(c)}"><span>${chNum(c)}</span>${esc(clean(c.name))}</div>`}).join('');
  $('#bn').innerHTML=img(LV.icon)||String(chNum(LV));favDraw();$('#bt').textContent=(isFav(LV.id)?'★ ':'')+clean(LV.name);$('#lvl').textContent='';
  $('#bnow').textContent='…';$('#bnowt').textContent='';$('#bnext').textContent='';$('#bp').style.width='0';drawLag();showBand();const it=LV;
- LEPG=[];LC.hide();PREM.end();{const pb=$('#lprem');if(pb)pb.style.display='none'}{const b=$('#lstat');if(b)b.style.display='none';const q=$('#lhq');if(q&&!(q.dataset.rmq&&LV&&LV.radio)){q.classList.remove('on');delete q.dataset.pmq}}clearTimeout(liveDraw.t);liveDraw.t=setTimeout(()=>API.epg(it.id,4).then(ep=>{if(LV!==it)return;LEPG=ep;bandEpg();LC.check()}).catch(()=>{}),800)}
+ LEPG=[];LC.hide();PREM.end();CLL.hide();CLL.ev=null;CLL.m=null;{const pb=$('#lprem');if(pb)pb.style.display='none'}{const b=$('#lstat');if(b)b.style.display='none';const q=$('#lhq');if(q&&!(q.dataset.rmq&&LV&&LV.radio)){q.classList.remove('on');delete q.dataset.pmq}}clearTimeout(liveDraw.t);liveDraw.t=setTimeout(()=>API.epg(it.id,4).then(ep=>{if(LV!==it)return;LEPG=ep;bandEpg();LC.check()}).catch(()=>{}),800)}
 function bandEpg(){const t=Date.now()-lag*1000,n=LEPG.find(e=>e.s<=t&&e.e>t),x=LEPG.find(e=>e.s>t);
  $('#bnow').textContent=n?n.title:'Program bilgisi yok';$('#bnowt').textContent=n?`${hhmm(n.s)} – ${hhmm(n.e)}`:'';$('#bp').style.width=n?Math.min(100,(t-n.s)/(n.e-n.s)*100)+'%':'0';$('#bnext').textContent=x?`${x.title}, ${hhmm(x.s)}`:'–'}
-function showBand(){$$('#live .lf').forEach(x=>x.classList.remove('fade'));clearTimeout(hideT);hideT=setTimeout(()=>{if(lpaused||!$('#pan').classList.contains('hide')||$('#epg').classList.contains('on')||LC.open||$('#lhq').classList.contains('on')||$('#lerr2').classList.contains('on')||PAD)return;if(cur&&cur.closest('#live'))unf();$$('#live .lf').forEach(x=>x.classList.add('fade'))},6000)}
+function showBand(){$$('#live .lf').forEach(x=>x.classList.remove('fade'));clearTimeout(hideT);hideT=setTimeout(()=>{if($('#clpop')||lpaused||!$('#pan').classList.contains('hide')||$('#epg').classList.contains('on')||LC.open||$('#lhq').classList.contains('on')||$('#lerr2').classList.contains('on')||PAD)return;if(cur&&cur.closest('#live'))unf();$$('#live .lf').forEach(x=>x.classList.add('fade'))},6000)}
 function drawLag(){const b=$('#blag');b.textContent=lag?'−'+fmt(lag)+' geride':'● Canlı';b.classList.toggle('on',!lag);$('#lpp').innerHTML=lpaused?IC.play:IC.pause}
 function lpause(){if(!lpaused){AV.pause();lpaused=true;pausedAt=Date.now();osd(IC.pause,true)}else{lpaused=false;const gone=(Date.now()-pausedAt)/1000;osd(IC.play);
   if(LV.arch&&gone>20){lag+=Math.round(gone);liveOpen()}else AV.play()}drawLag();showBand()}
 function liveSeek(st){if(!LV.arch)return osd('Bu kanalda geri sarma yok');lag=Math.max(0,Math.min((LV.archD||1)*86400,lag+st));drawLag();showBand();bandEpg();osd(lag?'−'+fmt(lag):'● Canlı',lpaused);
  clearTimeout(LGT);LGT=setTimeout(()=>{lpaused=false;liveOpen()},900)}
-function liveBack(){if(PREM.end())return;if(LC.hide())return;if(!$('#pan').classList.contains('hide')){hidePan();return focus($('[data-act=lset]'))}if($('#epg').classList.contains('on'))return closeEpg();const vis=$$('#live .lf').some(x=>!x.classList.contains('fade'));if(!$('#lerr2').classList.contains('on')&&(cur||vis)){unf();clearTimeout(hideT);if(!lpaused)$$('#live .lf').forEach(x=>x.classList.add('fade'));return}exit()}
+function liveBack(){if(CLL.close())return;if(PREM.end())return;if(LC.hide())return;if(!$('#pan').classList.contains('hide')){hidePan();return focus($('[data-act=lset]'))}if($('#epg').classList.contains('on'))return closeEpg();const vis=$$('#live .lf').some(x=>!x.classList.contains('fade'));if(!$('#lerr2').classList.contains('on')&&(cur||vis)){unf();clearTimeout(hideT);if(!lpaused)$$('#live .lf').forEach(x=>x.classList.add('fade'));return}exit()}
 function lKey(e,m,b,cu,cd,pp,ff,rw){if(PREM.on&&!$('#lhq').classList.contains('on')){if(b){PREM.end();return}if(cu||cd)PREM.end();else if(m||e.keyCode===13)return}
 if($('#lhq').classList.contains('on')){if(b){const n=$('#lhq [data-act=lhn]')||$('#lhq [data-act=pmn]');if(n)ok(n);return}if(m){const B=$$('#lhqb [data-f]'),i=B.indexOf(cur),fw=$('#lhq').classList.contains('pick')?(m==='d'||m==='r'):(m==='r');const bw=$('#lhq').classList.contains('pick')?(m==='u'||m==='l'):(m==='l');const n=fw?B[i+1]:bw?B[i-1]:null;if(n)focus(n);else if(i<0)focus(B[0])}else if(!cur||!cur.closest('#lhq'))focus($('#lhqb [data-f]'));if(e.keyCode===13&&cur&&cur.closest('#lhq'))ok(cur);return}
 if(LC.open){if(b){LC.hide();return}if(m){if(!cur||!cur.closest('#lcomp'))return focus($('#lcomp [data-act=lctab].on')||$('#lcomp [data-f]'));
@@ -1613,6 +1700,13 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  if(a==='pk')return padKey(d.v);
  if(cv==='search'&&Q&&scr==='app'&&['open','live','playv'].includes(a)){RECS=[Q,...RECS.filter(x=>x!==Q)].slice(0,8);save(pkey('rg-rec'),RECS)}
  switch(a){
+ case'clopen':return render('cl');
+ case'clpop':return CLL.open();
+ case'clpopx':return CLL.close();
+ case'clref':return clLoad(!!CLT.d);
+ case'cllogin':return clLogin();
+ case'clout':{const tok=RT;CLT.run(R=>R.out()).catch(()=>{}).then(()=>{CLT.d=null;if(tok===RT&&cv==='cl')clLoginView()});return}
+ case'clm':{CLT.sel=isNaN(+d.id)?d.id:+d.id;document.querySelectorAll('#clb .clm').forEach(x=>x.classList.toggle('sel',x===e));return clPreds()}
  case'login':{let acc;try{acc=parseLogin($('#in1').value,$('#in2').value,$('#in3').value)}catch(x){$('#lerr').textContent=x.message;return focus($('#in1'))}return doLogin(acc)}
  case'logout':AV.close();ACC=null;save('rg-acc',null);API.C={};go('login');return focus($('#in1'));
  case'reload':API.C={};['live','vod','series'].forEach(k=>save('rg-c-'+k+'-'+(ACC.u||''),null));toast('Liste yenileniyor','');return(ACC.type==='m3u'?M3U.load(ACC.url):Promise.resolve()).then(()=>render('home')).catch(x=>toast('Yenilenemedi',x.message));
@@ -1670,7 +1764,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'lcteam':LC.team=+d.i;return LC.draw();
  case'lcall':LC.all=!LC.all;return LC.draw();
  case'lstat':if(!LC.ev&&LC.list&&LC.list.length)return LC.pickShow();return LC.show();
- case'lpick':{const x=LC.list[+d.i];const q=$('#lhq');q.classList.remove('on','pick');delete q.dataset.pick;if(!x)return;LC.ev={id:x.e.id,lg:x.lg,e:x.e};LOG.add('info','Maç elle seçildi',{lig:x.lg});if(PREM.can(LC.ev)){PREM.asked[LC.ev.id]=0;LC.ask(LC.ev);PREM.offer(LC.ev);return}LC.show().then(()=>LC.ask(LC.ev));return}
+ case'lpick':{const x=LC.list[+d.i];const q=$('#lhq');q.classList.remove('on','pick');delete q.dataset.pick;if(!x)return;LC.ev={id:x.e.id,lg:x.lg,e:x.e};LOG.add('info','Maç elle seçildi',{lig:x.lg});setTimeout(()=>CLL.check(),300);if(PREM.can(LC.ev)){PREM.asked[LC.ev.id]=0;LC.ask(LC.ev);PREM.offer(LC.ev);return}LC.show().then(()=>LC.ask(LC.ev));return}
  case'lhy':{const q=$('#lhq');q.classList.remove('on');GOAL.setPick(q.dataset.ev,{yes:1});osd('Gol kutlaması bu maç için açık');PREM.next();return focus(LC.open?($('#lcomp [data-act=lctab].on')||$('#lcomp [data-act=lctab]')):$('#lstat'))}
  case'rmy':{$('#lhq').classList.remove('on');delete $('#lhq').dataset.rmq;RMOOD.ans=true;if(LV&&LV.radio)RMOOD.start(LV);return focus($('#lpp'))}
  case'lhn':{const q=$('#lhq');if(d.rm){q.classList.remove('on');delete q.dataset.rmq;RMOOD.ans=false;return focus($('#lpp'))}if(q.dataset.pick){q.classList.remove('on','pick');delete q.dataset.pick;return focus(LC.open?($('#lcomp [data-act=lctab].on')||$('#lcomp [data-act=lctab]')):$('#lstat'))}q.classList.remove('on');GOAL.setPick(q.dataset.ev,{no:1});PREM.next();return focus(LC.open?$('#lcl [data-f]'):$('#lstat'))}
@@ -1822,7 +1916,10 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),sd=e.
  if(f){focus(f);return ok(f)}
  if(scr==='player'){if(e.target.closest('#pan,.ov,#nx'))return;if($('#player').classList.contains('ui')&&!cur&&!paused)$('#player').classList.remove('ui');else wake()}
  else if(scr==='live'){const ci=e.target.closest('.chi');if(ci)return tuneLive(REG.get(ci.dataset.key));if(!e.target.closest('#epg,#pan,.ov'))showBand()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(scr==='player'&&PL)histSet(PL,AV.time()/1000,AV.dur()/1000);AV.suspend()}else{AV.restore();updCheck()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(scr==='player'&&PL)histSet(PL,AV.time()/1000,AV.dur()/1000);
+  /* LG: arka plana alınınca canlı yayını kapat (sağlayıcı bağlantı hakkı boşa gitmesin), öne gelince güncel yerden yeniden aç */
+  if(isLG&&scr==='live'&&LV&&AV.st!=='none'){LGBG=1;AV.close()}else AV.suspend()}
+ else{if(LGBG){LGBG=0;if(scr==='live'&&LV)tuneLive(LV,true)}else AV.restore();updCheck()}});
 /* güncelleme: TV uygulamayı kapatmadan arka planda tuttuğu için, öne gelince ve saatte bir yeni sürüm var mı diye bak */
 let UPD=null;
 function updCheck(){const cfg=window.RAGNAR_CONFIG||{};if(!cfg.appBase||updCheck.busy||scr==='login')return;updCheck.busy=1;const el=document.createElement('script'),fin=()=>{updCheck.busy=0;el.remove()};
