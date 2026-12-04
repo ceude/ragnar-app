@@ -619,7 +619,7 @@ const CAM={L:null,on:false,ci:0,ki:0,mute:false,bad:new Set(),tries:0,t:null,
  async list(){if(this.L)return this.L;this.L=await new Promise(r=>{const t=setTimeout(()=>r([]),8000);const sc=document.createElement('script');sc.src=APPBASE+'cams.js?t='+Math.floor(Date.now()/36e5);sc.onload=()=>{clearTimeout(t);r(window.RAGNAR_CAMS||[]);sc.remove()};sc.onerror=()=>{clearTimeout(t);r([]);sc.remove()};document.head.appendChild(sc)});return this.L},
  tm(c){try{return new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:c.tz})}catch(e){return hhmm(new Date())}},
  async open(ci,ki,mute,radio){const L=await this.list();if(!L.length)return osd('Şehir kamera listesi alınamadı');this.ci=(ci||0)%L.length;this.ki=ki||0;this.mute=!!mute;this.radio=!!radio;this.tries=0;this.on=true;ssHide();
-  clearInterval(this.auto);if(this.radio)this.auto=setInterval(()=>{if(this.on&&this.radio&&this.L.length>1)this.step(1,0)},180000);
+  clearInterval(this.auto);if(this.radio)this.auto=setInterval(()=>{if(this.on&&this.radio&&this.L.length>1)this.step(1,0)},180000);clearInterval(this.kt);this.ro=0;if(this.radio)this.kt=setInterval(()=>this.keep('kontrol'),10000);
   let el=$('#camv');if(!el){el=document.createElement('div');el.id='camv';el.innerHTML='<iframe id="camf" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" scrolling="no"></iframe><div id="caml"></div><div id="camw"></div>';document.body.appendChild(el)}
   el.classList.add('on');this.load()},
  load(){const c=this.L[this.ci],k=c.cams[this.ki];clearTimeout(this.t);$('#camw').textContent='';$('#camw').classList.add('on');$('#camw').textContent=`${c.c} · ${k.n} yükleniyor…`;
@@ -629,12 +629,18 @@ const CAM={L:null,on:false,ci:0,ki:0,mute:false,bad:new Set(),tries:0,t:null,
  skip(why){const c=this.L[this.ci],k=c.cams[this.ki];this.bad.add(k.v);LOG.add('warn','Şehir kamerası açılamadı',{sehir:c.c,kamera:k.n,v:k.v,neden:why});
   if(++this.tries>=c.cams.length){$('#camw').textContent=`${c.c}: şu an yayında kamera yok. ▲ ▼ ile başka şehre geç.`;$('#camw').classList.add('on');return}
   osd(`${k.n} şu an yayında değil, sıradakine geçiliyor`);const n=c.cams.length;this.ki=(this.ki+1)%n;this.load()},
+ /* radyo modunda kamera açılınca TV radyo yayınını durdurabiliyor: durmuşsa yeniden çal, olmazsa kanalı yeniden aç */
+ keep(why){if(!this.on||!this.radio||!isTV||scr!=='live'||AV.st==='none')return;let st='';try{st=webapis.avplay.getState()}catch(e){st='?'}
+  if(st==='PLAYING')return;LOG.add('warn','Radyo sesi kesildi, yeniden başlatılıyor',{durum:st,neden:why});
+  try{if(st==='PAUSED'||st==='READY'){webapis.avplay.play();AV.st='play';return}}catch(e){}
+  try{webapis.avplay.restore();webapis.avplay.play();AV.st='play';return}catch(e){}
+  if(LV&&typeof liveOpen==='function'&&this.ro++<1){const it=LV;setTimeout(()=>{if(LV===it&&this.on)liveOpen()},300)}},
  msg(m){if(!this.on||!m||m.rg!=='cam')return;const c=this.L[this.ci],k=c.cams[this.ki];if(m.v!==k.v)return;
-  if(m.st==='playing'){$('#camw').classList.remove('on');this.tries=0;LOG.add('info','Şehir kamerası oynuyor',{sehir:c.c,kamera:k.n,v:k.v,ses:this.mute?'kapalı':'açık'})}
+  if(m.st==='playing'){$('#camw').classList.remove('on');this.tries=0;if(this.radio){[300,2000,6000].forEach(ms=>setTimeout(()=>this.keep('kamera açıldı'),ms))}LOG.add('info','Şehir kamerası oynuyor',{sehir:c.c,kamera:k.n,v:k.v,ses:this.mute?'kapalı':'açık'})}
   else if(m.st==='quality')LOG.add('info','Şehir kamerası kalitesi',{sehir:c.c,kamera:k.n,kalite:m.q,secenekler:m.lv||'',saniye:m.sn});
   else if(m.st==='muted')LOG.add('warn','Şehir kamerası sesi açılamadı',{sehir:c.c});
   else if(m.st==='error'||m.st==='notlive'||m.st==='timeout'||m.st==='ended')this.skip(m.st+(m.code!=null?' '+m.code:''))},
- close(quiet){if(!this.on)return;this.on=false;clearTimeout(this.lt);clearInterval(this.auto);if(!quiet)RAMB=null;const el=$('#camv');if(el){$('#camf').src='about:blank';el.classList.remove('on')}LOG.add('info','Şehir kameraları kapatıldı',{})},
+ close(quiet){if(!this.on)return;this.on=false;clearTimeout(this.lt);clearInterval(this.auto);clearInterval(this.kt);if(!quiet)RAMB=null;const el=$('#camv');if(el){$('#camf').src='about:blank';el.classList.remove('on')}LOG.add('info','Şehir kameraları kapatıldı',{})},
  key(kc){if(this.radio&&(kc===37||kc===39))return rambNav(kc===39?1:-1);if(kc===37)return this.step(0,-1);if(kc===39)return this.step(0,1);if(kc===38)return this.step(-1,0);if(kc===40)return this.step(1,0);if(kc===13)return this.label();this.close()}};
 addEventListener('message',e=>{try{CAM.msg(e.data)}catch(x){}});
 V.cities=()=>`<div class="ptop"><h1>Dünya şehirleri</h1></div><p class="sub2">Büyük şehirlerden canlı kamera görüntüleri, tam ekran. Önce şehri, sonra kamerayı seç; izlerken ◀ ▶ ile kameralar, ▲ ▼ ile şehirler arasında geçersin.</p><div id="cityl" class="grid"><div class="spin"></div></div>`;
@@ -970,7 +976,7 @@ function exitTo(eps){const it=PL;if(!it||(it.k!=='ep'&&it.k!=='vod'))return exit
  exit();if((v==='detail'||v==='eps')&&a===key){if(eps&&it.k==='ep'&&v==='detail'&&SEAS&&SEAS.it&&SEAS.it.id===it.sid){WANTEPS=null;SEAS.cur=it.season;render('eps',key)}else if(eps&&v==='eps'){WANTEPS=null}return}
  setTimeout(()=>render('detail',key),30)}
 function exit(){scanStop();extStop();s2Stop();LRN=null;AV.close();clearTimeout(SLEEP);go('app');const[v,a]=nav[nav.length-1]||['home'];render(v,a,false,retSel);if(UPD)setTimeout(updApply,400)}
-function back(){if(scr!=='app')return;if($('#catov').classList.contains('on')){$('#catov').classList.remove('on');return focus($('[data-act=catpick]'))}if(nav.length>1){nav.pop();const[v,a]=nav[nav.length-1];render(v,a,false)}else if(cv!=='home'&&cur&&!cur.closest('#side'))focus($('.sn.cur')||$('.sn'));else{$('#exitov').classList.add('on');focus($('[data-act=noquit]'))}}
+function back(){if(scr!=='app')return;if($('#catov').classList.contains('on')){$('#catov').classList.remove('on');return focus($('[data-act=catpick]'))}if(nav.length>1){nav.pop();const[v,a]=nav[nav.length-1];render(v,a,false)}else if(cv!=='home'&&cur&&!cur.closest('#side'))focus(sideCur());else{$('#exitov').classList.add('on');focus($('[data-act=noquit]'))}}
 const selOf=e=>{const d=e.dataset;return`[data-act="${d.act}"]`+(d.key?`[data-key="${d.key}"]`:'')};
 let IO=null;const VSET=new Set();
 function ioScan(){if(!('IntersectionObserver' in window))return;if(!IO)IO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VSET.add(e.target):VSET.delete(e.target)),{rootMargin:'300px'});
@@ -1011,7 +1017,7 @@ function move(d){if(!cur||!cur.isConnected)return focus(vis()[0]);
   const leftKey=K.some(k=>{if(k===cur)return false;const r=k.getBoundingClientRect();return r.right<=r0.left+4&&Math.abs((r.top+r.bottom)/2-(r0.top+r0.bottom)/2)<r0.height*0.6});
   if(!leftKey){if(Date.now()-(move.kbEdge||0)>900){move.kbEdge=Date.now();cur.classList.add('edge');setTimeout(()=>cur&&cur.classList.remove('edge'),350);return}move.kbEdge=0}}
  if(d==='l'&&scr==='app'&&!PAD&&cur.closest('#view')){const r0=cur.getBoundingClientRect();const left=$$('#view [data-f]').some(e=>{if(e===cur||e.offsetParent===null)return false;const r=e.getBoundingClientRect();return r.right<=r0.left+4&&Math.min(r.bottom,r0.bottom)-Math.max(r.top,r0.top)>-60});
-  if(!left&&!(cur.parentElement&&cur.parentElement.matches(HROW)&&cur.previousElementSibling)){const sn=$('#side .sn.cur')||$('#side .sn');if(sn)return focus(sn)}}
+  if(!left&&!(cur.parentElement&&cur.parentElement.matches(HROW)&&cur.previousElementSibling)){const sn=sideCur();if(sn)return focus(sn)}}
  /* yan menüde sağ ok = seç: başka bir sayfaysa aç ve içeriğe geç */
  if(d==='r'&&scr==='app'&&!PAD&&cur.classList.contains('sn')&&cur.closest('#side')&&!cur.classList.contains('cur')){ok(cur);return}
  if((d==='u'||d==='d')&&cur.hasAttribute('data-scroll')){const b=cur,st=b.scrollTop,mx=b.scrollHeight-b.clientHeight;if(d==='d'&&st<mx-2){b.scrollTop=Math.min(mx,st+180);return}if(d==='u'&&st>2){b.scrollTop=Math.max(0,st-180);return}}
@@ -1029,7 +1035,7 @@ function move(d){if(!cur||!cur.isConnected)return focus(vis()[0]);
   const sc=(h?Math.abs(dx):Math.abs(dy))+(h?Math.abs(dy):Math.abs(dx))*(ov?0.15:2.5);if(sc<bd){bd=sc;best=e}}return best};
  let best=null;if(ver&&scr==='app'&&!inSide&&!PAD){const ovo=cur.closest('.ov'),A=ovo?[...ovo.querySelectorAll('[data-f]')]:$$('#view [data-f]');if(A.length<=400)best=pickFrom(A.filter(e=>e.offsetParent!==null))}
  if(!best)best=pickFrom(vis());
- if(d==='l'&&best&&scr==='app'&&!inSide&&best.closest('#side'))best=$('#side .sn.cur')||best;
+ if(d==='l'&&best&&scr==='app'&&!inSide&&best.closest('#side'))best=sideCur()||best;
  if(d==='u'&&best&&scr==='app'&&cur.closest('#chl')&&best.closest('#catl'))best=$('#catl .chip.sel')||best;
  if(!best&&IO&&!PAD&&!$('#exitov').classList.contains('on')&&!$('#'+scr+' .ov.on'))best=pickFrom($$('#'+scr+' [data-f]').filter(e=>e.offsetParent!==null));
  focus(best)}
@@ -1632,7 +1638,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'ramb':return rambGo('posters');
  case'camo':return CAM.open(+d.c,+d.k,false);
  case'citygo':return render('cities');
- case'babyask':return BABY.ask(el);
+ case'babyask':return BABY.ask(e);
  case'babyrs':return BABY.rs(d.v==='1');
  case'babygo':$('#toast').classList.remove('on');unf();if(d.h==='pair')return render('huepair');return BABY.start(d.h==='1');
  case'cityo':return render('cityc',d.a);
@@ -1705,7 +1711,7 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'remgo':$('#toast').classList.remove('on');return openLive(d.key,[it]);
  case'toastx':$('#toast').classList.remove('on');return unf();
  case'quit':try{tizen.application.getCurrentApplication().exit()}catch(x){window.close()}return;
- case'noquit':$('#exitov').classList.remove('on');return focus(scr==='login'?$('#in1'):($('.sn.cur')||$('.sn')));
+ case'noquit':$('#exitov').classList.remove('on');return focus(scr==='login'?$('#in1'):sideCur());
  }
  if(d.k)pick(d.k,d.v)}
 
@@ -1790,7 +1796,7 @@ addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),sd=e.target.closest('#side'),op=$('#side').classList.contains('open');
  if(PAD){if(f){focus(f);ok(f)}else if(!e.target.closest('.pbox'))closePad();return}
  const co=$('#catov');if(co.classList.contains('on')&&!e.target.closest('.catbox')){co.classList.remove('on');if(!sd){focus($('[data-act=catpick]'));return}}
- if(sd&&!op){focus(f||$('.sn.cur')||$('.sn'));return}
+ if(sd&&!op){focus(f||sideCur());return}
  if(!sd&&op&&!f){$('#side').classList.remove('open');$('#app').classList.remove('sopen');if(cur&&cur.closest('#side'))unf()}
  if(f){focus(f);return ok(f)}
  if(scr==='player'){if(e.target.closest('#pan,.ov,#nx'))return;if($('#player').classList.contains('ui')&&!cur&&!paused)$('#player').classList.remove('ui');else wake()}
@@ -1857,6 +1863,8 @@ function replayIntro(){const s=$('#splash');s.replaceWith(s.cloneNode(true));int
 const ICX_SWP=ic('<path d="M7 7h11l-3-3M17 17H6l3 3"/>');
 function psubOpen(){const p=$('#psub');if(!p)return;p.classList.add('on');$('.snp').classList.add('po');focus($('#psub .psi'))}
 function psubClose(back){const p=$('#psub');if(!p||!p.classList.contains('on'))return;p.classList.remove('on');const s=$('.snp');if(s)s.classList.remove('po');if(back&&s)focus(s)}
+/* yan menüde odaklanacak öğe: içinde bulunulan sayfa; Profilim/Profil değiştir alt menüde gizli olduğu için üstteki profil kutusu */
+function sideCur(){const c=$('#side .sn.cur');if(c&&c.closest('#psub'))return $('#side .snp');return c||$('#side .sn')}
 function drawSide(){try{avFill()}catch(e){}const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],['team','Takımım'],['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
 try{document.documentElement.lang='tr'}catch(e){}
 try{render=timed('sayfa',render);drawSearch=timed('arama',drawSearch);drawSeason=timed('sezon',drawSeason);rinfo=timed('bilgi',rinfo);drawSide=timed('menü',drawSide)}catch(e){}
