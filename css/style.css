@@ -1276,3 +1276,14 @@ html.tv .clcard{background:#10152a}
 html.tv #clpop{box-shadow:none;background:#0c1236}
 html.tv .r1 .clrk{background:#e2bd54}html.tv .r2 .clrk{background:#c3c9d2}html.tv .r3 .clrk{background:#c88a5c}
 html.tv .clav{background:#1d2656}
+
+/* vitrin: eskisi gibi tüm genişlikte bant; görsel arkada, yazılar solda koyu geçişin üstünde */
+.rows.nx{top:0;padding-top:16px}
+.hb2.band{position:relative;isolation:isolate;height:330px;margin:-16px -48px 6px 0;padding:0 48px 0 0}
+.hb2.band .hb2t{max-width:640px;padding-top:30px}
+.hb2.band .hb2i{position:absolute;top:0;right:0;bottom:0;left:0;width:auto;border-radius:0;box-shadow:none;z-index:-1}
+.hb2.band .hb2i img{object-position:center 22%}
+.hb2.band .hb2i::after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(90deg,#0a0d12 0%,rgba(10,13,18,.92) 22%,rgba(10,13,18,.55) 48%,rgba(10,13,18,.08) 75%),linear-gradient(0deg,#0a0d12 0%,rgba(10,13,18,0) 38%)}
+.hb2.band .hb2i.nw img{left:auto;right:0;width:46%}
+.hb2.band .hb2i.nw::after{background:linear-gradient(90deg,#0a0d12 0%,#0a0d12 50%,rgba(10,13,18,.4) 70%,rgba(10,13,18,.05) 90%),linear-gradient(0deg,#0a0d12 0%,rgba(10,13,18,0) 38%)}
+
