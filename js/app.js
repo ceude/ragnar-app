@@ -2059,7 +2059,14 @@ if(isTV){try{tizen.systeminfo.addPropertyValueChangeListener('MEMORY',m=>{if(m&&
  if(!$('#avp')){const o=document.createElement('object');o.id='avp';o.type='application/avplayer';o.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:-2';document.body.insertBefore(o,document.body.firstChild)}}
 (async()=>{scr='login';$$('.scr').forEach(x=>x.classList.toggle('on',x.id==='login'));if(!ACC)PAIR.start();focus($('#in1'));
  if(ACC){$('#in1').value=ACC.type==='xt'?ACC.srv:ACC.url;$('#in2').value=ACC.u||'';$('#in3').value=ACC.p||'';const wait=new Promise(r=>setTimeout(r,2200));
-  if(ACC.type==='m3u'){await wait;return doLogin(ACC)}try{API.C={};const lp=API.login();lp.catch(()=>{});await wait;ACC.ui=await lp;save('rg-acc',ACC);startApp()}catch(e){$('#lerr').textContent=e.message+' Bilgileri kontrol edip tekrar giriş yap.';PAIR.start();focus($('[data-act=login]'))}}})();
+  if(ACC.type==='m3u'){await wait;return doLogin(ACC)}
+  /* sağlayıcının sunucusu geçici olarak yanıt vermiyorsa (5xx, 52x, zaman aşımı) bilgiler silinmez; kendiliğinden yeniden denenir */
+  const boot=async(n)=>{try{API.C={};const lp=API.login();lp.catch(()=>{});if(!n)await wait;ACC.ui=await lp;save('rg-acc',ACC);if(scr==='login')startApp()}
+   catch(e){if(scr!=='login')return;const tmp=e.code>=500||(!e.code&&/zaman aşımı|abort|failed to fetch|networkerror|network|load failed/i.test(e.message||''));LOG.add('warn','Açılışta sağlayıcıya bağlanılamadı',{hata:e.message,kod:e.code||'',deneme:n+1});
+    if(tmp&&n<40){const sec=n<3?15:60;$('#lerr').textContent=`Sağlayıcının sunucusu şu an yanıt vermiyor${e.code?' (HTTP '+e.code+')':''}. Bilgilerin kayıtlı, ${sec} saniye sonra kendiliğinden tekrar denenecek.`;
+     const v=[$('#in1').value,$('#in2').value,$('#in3').value].join('|');setTimeout(()=>{if(scr==='login'&&[$('#in1').value,$('#in2').value,$('#in3').value].join('|')===v){$('#lerr').textContent='Tekrar deneniyor…';boot(n+1)}},sec*1000)}
+    else $('#lerr').textContent=e.message+' Bilgileri kontrol edip tekrar giriş yap.';PAIR.start();if(!n)focus($('[data-act=login]'))}};
+  boot(0)}})();
 
 /* depolama temizliği: önbellek yazılmaya devam eder, açılıştan 20 sn sonra ve sonra 30 dakikada bir temizlenir.
    Kurallar: kalkmış servislerin kayıtları; 14 günden eski önbellek; 300 KB'tan büyük ve 1 günden eski önbellek;
