@@ -1139,8 +1139,6 @@ html.baby #app,html.baby #player,html.baby #toast{visibility:hidden}
 #toast.mid .bt{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
 
 /* Şampiyonlar Ligi tahmin ligi */
-.tmcl{background:linear-gradient(135deg,#1c2a7a,#0e1740);color:#f1d27a;border:1px solid rgba(241,210,122,.35)}
-.tmcl.fx{background:var(--tx);color:#0a0d12}
 .clh{display:flex;align-items:center;gap:16px}.clh h1{margin:0}
 .clhb{margin-left:auto;margin-right:120px;display:flex;align-items:center;gap:10px}.clme{color:var(--mut);font-weight:700;margin-right:6px}
 .clg{display:grid;grid-template-columns:330px 300px 1fr;gap:26px;align-items:start}
@@ -1267,3 +1265,14 @@ html.tv .cllive i,html.tv .clpill.lv i{animation:none}
 
 .clhact{display:flex;gap:8px;margin-top:10px}.clhact .btn{padding:6px 12px;font-size:12px}
 .clh1{margin-bottom:6px}
+
+.tmt0.tmcl i{background:linear-gradient(135deg,#1c2a7a,#0b1240);color:#f1d27a}.tmt0.tmcl i svg{width:22px;height:22px}
+.tmt0.tmcl.fx{background:var(--tx);color:#0a0d12;box-shadow:none}
+.clupd{align-self:center;margin-left:6px;color:#aab3d6;font-size:12px;font-weight:600}.clupd.on{color:#f1d27a}
+/* TV'de tahmin ligi: odak değişince yeniden çizilecek pahalı efektler kapalı (gölge, çoklu degrade, yıldızlar) */
+html.tv .clhero{box-shadow:none;background:linear-gradient(135deg,#16207a,#0a0f33 60%,#24124a)}
+html.tv .clstars{display:none}
+html.tv .clcard{background:#10152a}
+html.tv #clpop{box-shadow:none;background:#0c1236}
+html.tv .r1 .clrk{background:#e2bd54}html.tv .r2 .clrk{background:#c3c9d2}html.tv .r3 .clrk{background:#c88a5c}
+html.tv .clav{background:#1d2656}
