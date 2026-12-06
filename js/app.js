@@ -1208,7 +1208,22 @@ async function doLogin(acc){const pr=$('#lprog'),bar=$('#lprog i'),lab=$('#lprog
   else{ACC=acc;step('Liste indiriliyor',40);await M3U.load(acc.url);step('Liste düzenleniyor',85)}
   save('rg-acc',ACC);step('Hazır',100);setTimeout(()=>{pr.classList.remove('on');bar.style.width='0';startApp()},250)}
  catch(e){pr.classList.remove('on');bar.style.width='0';$('#lerr').textContent=e.message;LOG.add('warn','Giriş başarısız: '+e.message,{tip:acc.type});if(!PAIR.code)PAIR.start();if(!load('rg-acc',null))ACC=null;else ACC=load('rg-acc',null);focus($('[data-act=login]'))}}
-function startApp(){setTimeout(()=>{try{wtPull()}catch(e){}},2500);go('app');nav=[];LOG.add('info','Uygulama açıldı',{model:LGDEV.modelName||undefined,webos:LGDEV.platformVersion||LGDEV.sdkVersion||undefined,kaynak:APPSRC,tip:ACC.type,ekran:innerWidth+'x'+innerHeight});if(ACC.ui&&+ACC.ui.exp_date){const dl=Math.ceil((+ACC.ui.exp_date*1000-Date.now())/864e5);if(dl<=14)setTimeout(()=>toast('Aboneliğin bitmek üzere',`${dl} gün kaldı.`),1500)}
+
+/* LG: geliştirici modu süresini sormadan uzat (en çok 1000 saat; dolarsa TV, Developer Mode ile kurulan Ragnar'ı siler).
+   Dev Manager'daki "Renew session" düğmesinin yaptığı gibi Developer Mode uygulaması extend=true ile açılır, birkaç saniye sonra Ragnar geri getirilir.
+   İki haftada bir, yalnızca açılışta ve bir şey oynatılmıyorken. Samsung'da hiç çalışmaz. */
+const DEVX={every:14*864e5,
+ luna(uri,p){return new Promise((ok,no)=>{let done=0;try{const B=window.PalmServiceBridge;if(!B)return no(new Error('PalmServiceBridge yok'));const b=new B();DEVX.b=b;
+   b.onservicecallback=r=>{if(done)return;done=1;let j={};try{j=JSON.parse(r)}catch(e){}ok(j)};b.call(uri,JSON.stringify(p||{}));setTimeout(()=>{if(!done){done=1;ok({returnValue:null,timeout:true})}},6000)}catch(e){no(e)}})},
+ self(){const w=window.webOSSystem||window.PalmSystem||{};return String(w.identifier||w.appId||'com.cudapps.ragnar').split(' ')[0]||'com.cudapps.ragnar'},
+ async run(force){if(!isLG)return;const last=load('rg-devx',0)||0;if(!force&&Date.now()-last<this.every)return;if(PL||scr==='player'||scr==='live')return;
+  save('rg-devx',Date.now());const me=this.self();
+  try{const r=await this.luna('luna://com.webos.applicationManager/launch',{id:'com.palmdts.devmode',params:{extend:true}});
+   LOG.add('info','LG geliştirici modu uzatma isteği',{sonuc:r.returnValue===true?'ok':r.timeout?'yanıt yok':'hata',hata:r.errorText||undefined});
+   if(r.returnValue===false){save('rg-devx',last);return}
+   setTimeout(()=>{this.luna('luna://com.webos.applicationManager/launch',{id:me}).then(x=>LOG.add('info','LG: Ragnar öne getirildi',{sonuc:x.returnValue===true?'ok':'hata',hata:x.errorText||undefined})).catch(()=>{})},4000)}
+  catch(e){save('rg-devx',last);LOG.add('warn','LG geliştirici modu uzatılamadı: '+e.message,{})}}};
+function startApp(){if(isLG)setTimeout(()=>DEVX.run(),3000);setTimeout(()=>{try{wtPull()}catch(e){}},2500);go('app');nav=[];LOG.add('info','Uygulama açıldı',{model:LGDEV.modelName||undefined,webos:LGDEV.platformVersion||LGDEV.sdkVersion||undefined,kaynak:APPSRC,tip:ACC.type,ekran:innerWidth+'x'+innerHeight});if(ACC.ui&&+ACC.ui.exp_date){const dl=Math.ceil((+ACC.ui.exp_date*1000-Date.now())/864e5);if(dl<=14)setTimeout(()=>toast('Aboneliğin bitmek üzere',`${dl} gün kaldı.`),1500)}
  if(PROFS.length>1&&!ST.noAsk)return render('who');if(ST.start===1&&ST.lastCh){render('tv');openLive(reg(ST.lastCh),[ST.lastCh])}else render('home')}
 
 
