@@ -939,13 +939,13 @@ const LC={man:{},open:false,ev:null,lg:null,t:null,
      toast('Rehber saatleri '+Math.abs(r)+' saat '+(r>0?'ileri':'geri')+' görünüyor','Bu kanalın rehberi maçı '+hhmm(e.s)+' diye gösteriyor, maç '+hhmm(Date.parse(f.e.date))+' başlıyor. Rehber saatleri düzeltilsin mi?',`<div class="bt"><div class="btn sm pri" data-f data-act="epgfix" data-i="${i}">Düzelt</div><div class="btn sm" data-f data-act="toastx">Hayır</div></div>`,20000);LOG.add('info','Rehber saat kayması fark edildi',{saat:r})}break}}}if(LV!==it)return;
   if(!m&&!sport)return;
   if(!m){const ph=t=>{const x=String(t||'').trim();return!x||x.length<3||/^(no\s*data|no\s*(epg|info(rmation)?|program(me)?)|n\/?a|tba|tbd|live|canl[ıi]|canl[ıi]\s*yay[ıi]n|yay[ıi]n|epg\s*yok|bilgi\s*yok|program\s*bilgisi\s*yok|kein(e)?\s*(daten|programm(info)?)|sin\s*informaci[oó]n|-+|\.+)$/i.test(x)||/program bilgisi|no data|no information/i.test(x)||U(clean(x))===U(clean(it.name))};
-  const curP=LEPG.find(e=>e.s<=now&&e.e>now&&!ph(e.title));if(curP)return;const L=await this.live();if(LV!==it||!L.length)return;this.epgHit=false;this.ev=null;b.style.display='';LOG.add('info','Spor kanalı: maç seçtirilecek',{kanal:clean(it.name),canli:L.length});
+  const curP=LEPG.find(e=>e.s<=now&&e.e>now&&!ph(e.title));if(curP)return;const L=await this.live();if(LV!==it||!L.length)return;this.epgHit=false;this.ev=null;b.style.display='';if(this.lk!=='s'+it.id){this.lk='s'+it.id;LOG.add('info','Spor kanalı: maç seçtirilecek',{kanal:clean(it.name),canli:L.length})}
    /* rehber yoksa maçı tahmin etme (takip ettiğin takım bile olsa): bu kanal için elle seçilmiş maç varsa onu kullan, yoksa İstatistikler seçtirir; takımının maçı listede en üstte */
    {const my=new Set(teamsOf().map(T=>String(T.id))),mine=x=>(((x.e.competitions||[])[0]||{}).competitors||[]).some(c=>my.has(String((c.team||{}).id)));
     this.list=L.filter(mine).concat(L.filter(x=>!mine(x)));
     const mp=this.man[it.id],f=mp&&this.list.find(x=>String(x.e.id)===String(mp));
-    if(f){this.ev={id:f.e.id,lg:f.lg,e:f.e};LOG.add('info','Kanal için seçilen maç hatırlandı',{lig:f.lg});PREM.offer(this.ev);if(!PREM.can(this.ev)){clearTimeout(this.pt);const ch=LV;this.pt=setTimeout(()=>{if(LV===ch&&scr==='live'&&!PREM.on&&!LC.open)LC.check()},60000)}}}
-   return}this.epgHit=true;this.ev=m;b.style.display='';LOG.add('info','Canlı maç bulundu',{kanal:clean(it.name),lig:m.lg});this.ask(m);PREM.offer(m);if(!PREM.can(m)){clearTimeout(this.pt);const ch=LV;this.pt=setTimeout(()=>{if(LV===ch&&scr==='live'&&!PREM.on&&!LC.open)LC.check()},60000)}},
+    if(f){this.ev={id:f.e.id,lg:f.lg,e:f.e};if(this.lk!=='r'+it.id+f.e.id){this.lk='r'+it.id+f.e.id;LOG.add('info','Kanal için seçilen maç hatırlandı',{lig:f.lg})}PREM.offer(this.ev);if(!PREM.can(this.ev)){clearTimeout(this.pt);const ch=LV;this.pt=setTimeout(()=>{if(LV===ch&&scr==='live'&&!PREM.on&&!LC.open)LC.check()},60000)}}}
+   return}this.epgHit=true;this.ev=m;b.style.display='';if(this.lk!=='m'+it.id+(m.id||m.h||'')){this.lk='m'+it.id+(m.id||m.h||'');LOG.add('info','Canlı maç bulundu',{kanal:clean(it.name),lig:m.lg})}this.ask(m);PREM.offer(m);if(!PREM.can(m)){clearTimeout(this.pt);const ch=LV;this.pt=setTimeout(()=>{if(LV===ch&&scr==='live'&&!PREM.on&&!LC.open)LC.check()},60000)}},
  ask(m){if(!GOAL.on()||GOAL.pick[m.id]||!m.e)return;const cs=((m.e.competitions||[])[0]||{}).competitors||[];if(cs.length<2)return;const st=(((m.e.competitions||[])[0]||{}).status||{}).type||{};if(st.state==='post')return;
   const mine=teamsOf().find(T=>cs.some(c=>c.team&&String(c.team.id)===String(T.id)));const tn=c=>trn((c.team||{}).shortDisplayName||(c.team||{}).displayName||'');
   const q=$('#lhq');delete q.dataset.rmq;q.dataset.ev=m.id;q.dataset.lg=m.lg;
@@ -1249,7 +1249,7 @@ const PAIR={code:null,secret:null,t:null,exp:0,
   let created=false;try{created=await this.rpc('ragnar_pair_create',{p_code:code,p_secret:secret})}catch(e){$('#pcode').textContent='––– –––';$('#qr').style.visibility='hidden';$('#pinfo').textContent='Eşleştirme şu an kullanılamıyor. Bilgilerini soldan girebilirsin.';this.t=setTimeout(()=>scr==='login'&&this.start(),30000);return}
   if(scr!=='login')return;if(!created){this.t=setTimeout(()=>this.start(),400);return}
   this.code=code;this.secret=secret;this.exp=Date.now()+9.5*60000;const base=CFG.pairPage.replace(/\/?$/,'/'),url=`${base}?c=${code}`;
-  $('#pcode').textContent=code.slice(0,3)+' '+code.slice(3);$('#purl').textContent=base.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  $('#pcode').textContent=code.slice(0,3)+' '+code.slice(3);
   $('#pinfo').innerHTML=`Kamera okumazsa <span id="purl">${esc(base.replace(/^https?:\/\//,'').replace(/\/$/,''))}</span> adresine gir, bu kodu yaz:`;
   $('#qr').style.visibility='hidden';needQR(()=>{try{$('#qr').innerHTML=qrSvg(url);$('#qr').style.visibility=''}catch(e){}});
   this.poll()},
@@ -1661,7 +1661,7 @@ function drawPan(){const k=panLive?'l:'+LV.id:PK,pr=pref(k),au=TRK.au,tx=TRK.tx;
  if(!panLive&&EXT2&&EXT2.cues&&EXT2.cues.length){const o=s2Off();g.push(['İkinci altyazı zamanlaması<small class="pnote">'+s2Note(o)+'</small>','s2d',[['-0.5','− 0,5 sn'],EXT?['sync','Birinciyle eşitle']:['0','Sıfırla'],['0.5','+ 0,5 sn']],null])}
  if(!panLive){const sd=pref(PK).sd||0;g.push(['Altyazı zamanlaması<small class="pnote">Şu an: '+(sd>0?'+':'')+sd.toFixed(1)+' sn'+(sd?(sd>0?' (geç gösteriliyor)':' (erken gösteriliyor)'):'')+'</small>','sd',[['-0.5','− 0,5 sn'],['0','Sıfırla'],['0.5','+ 0,5 sn']],null])}
  if(!panLive){g.push(['Boyut','size',[['s','Küçük'],['m','Orta'],['l','Büyük']],pr.size],['Renk','color',[['#fff'],['#ffd84a'],['#7fdcff'],['#b6f08a']],pr.color],['Arka plan','bg',[['none','Yok'],['semi','Yarı saydam'],['box','Kutu']],pr.bg],['Konum','pos',[['alt','Alt'],['mid','Yukarı'],['top','Üst']],pr.pos])}
- else g.push(['Görüntü','fit',[[1,'Sığdır'],[0,'Doldur']],pr.fit],['Akış türü','hls',[[0,'TS'],[1,'HLS']],pr.hls],['Uyku zamanlayıcısı','sleep',[[0,'Kapalı'],[30,'30 dk'],[60,'60 dk'],[90,'90 dk']],ST.sleepSel||0],['Favori kanal','fav',[[0,'Favori değil'],[1,'Favorilerde']],isFav(LV.id)?1:0]);
+ else g.push(['Görüntü','fit',[[1,'Sığdır'],[0,'Doldur']],pr.fit],['Akış türü','hls',[[0,'TS'],[1,'HLS']],isLG&&!pr.hs&&ST[fmtKey()]!=='ts'?1:pr.hls],['Uyku zamanlayıcısı','sleep',[[0,'Kapalı'],[30,'30 dk'],[60,'60 dk'],[90,'90 dk']],ST.sleepSel||0],['Favori kanal','fav',[[0,'Favori değil'],[1,'Favorilerde']],isFav(LV.id)?1:0]);
  $('#pan').innerHTML=`<div class="btn sm" data-f data-act="panx" style="float:right">Kapat</div><h2>${panLive?'Kanal ayarları':'Ses ve altyazı'}</h2><small>Seçimlerin bu ${panLive?'kanal':PL&&PL.k==='ep'?'dizi':'film'} için hatırlanır</small>`+g.map(([t,k,o,sel])=>`<div class="lbl">${t}</div><div class="${k==='audio'||k==='os'||k==='sub'&&o.length>3?'':'opts'}">${o.map(x=>{const s=String(x[0])===String(sel)?' sel':'';
   return k==='audio'||k==='os'&&x[2]?`<div class="op au${s}" data-f data-k="${k}" data-v="${x[0]}"><span>${esc(x[1])}</span><small>${esc(x[2]||'')}</small></div>`:k==='color'?`<div class="op sw${s}" data-f data-k="${k}" data-v="${x[0]}" style="background:${x[0]}"></div>`:`<div class="op${s}${k==='sub'&&o.length>3?' au':''}" data-f data-k="${k}" data-v="${x[0]}">${esc(x[1])}</div>`}).join('')}</div>`).join('')}
 function pick(k,v){const pk=panLive?'l:'+LV.id:PK,pr=pref(pk);
@@ -1675,7 +1675,7 @@ function pick(k,v){const pk=panLive?'l:'+LV.id:PK,pr=pref(pk);
   {const ob=$(`#pan [data-k="sd"][data-v="${v}"]`),nt=ob&&ob.parentElement.previousElementSibling&&ob.parentElement.previousElementSibling.querySelector('.pnote');if(nt)nt.textContent='Şu an: '+(n>0?'+':'')+n.toFixed(1)+' sn'+(n?(n>0?' (geç gösteriliyor)':' (erken gösteriliyor)'):'');else{drawPan();focus($(`#pan [data-k="sd"][data-v="${v}"]`))}}osd('Altyazı: '+(n>0?'+':'')+n.toFixed(1)+' sn');return}
  else if(k==='sub'){extStop();pr.os=null;scanStop();LRN=null;if(v==='-1'){AV.silent(true);TRK.cs=-1;pr.s='off';$('#sub').style.display='none'}else{const t=TRK.tx.find(x=>String(x.i)===v);if(t){AV.silent(false);AV.sel('TEXT',t.i);ppSync();applySubOff();TRK.cs=t.i;if(panLive)pr.s=t.lang;else{const l=tlang(t);if(l)pr.s=l;else LRN={i:t.i,txt:'',n:0,setPref:1}}}}}
  else if(k==='fit'){pr.fit=+v;AV.mode(+v===1)}
- else if(k==='hls'){pr.hls=+v;savePF();drawPan();tuneLive(LV,true);return focus($(`#pan [data-k="${k}"][data-v="${v}"]`))}
+ else if(k==='hls'){pr.hls=+v;pr.hs=1;savePF();drawPan();tuneLive(LV,true);return focus($(`#pan [data-k="${k}"][data-v="${v}"]`))}
  else if(k==='sleep'){ST.sleepSel=+v;clearTimeout(SLEEP);if(+v)SLEEP=setTimeout(()=>{exit();toast('Uyku zamanlayıcısı','Yayın kapatıldı.')},+v*60000)}
  else if(k==='fav'){favToggle(LV);favDraw()}
  else pr[k]=v;
@@ -1709,7 +1709,7 @@ const erTx=er=>(er&&(er.name||er.message||er.code))||(typeof er==='string'?er:'b
 function liveFail(it,er){loadingOff('live');$('#lerrt').textContent=`${clean(it.name)} şu an açılamıyor. Kanal yayında olmayabilir ya da sunucu yoğun olabilir. (Kod: ${erTx(er)})`;$('#lerr2').classList.add('on');focus($('[data-act=lretry]'))}
 let LRC=0;
 function liveOpen(rc){const it=LV,pr=pref('l:'+it.id);LRC=rc||0;if(!it.radio&&RADS.some(r=>r.id===it.id))it.radio=true;if(it.web&&RADS.some(r=>r.id===it.id)){CTX=RADS.slice();CTX.own=true}radView(it);$('#lerr2').classList.remove('on');loadingOn('live','');TRK={au:[],tx:[],ca:-1,cs:-1};
- const arch=lag>0&&it.arch,pf=pr.hls===1||ST[fmtKey()]==='m3u8'||(isLG&&pr.hls!==0&&ST[fmtKey()]!=='ts'),alt=LRC?pf:ltry===1?!pf:pf,url=arch?API.tsUrl(it,Date.now()-lag*1000,Math.max(60,Math.ceil(lag/60)+30)):API.url(it,alt),t0=Date.now();let ready=false;
+ const arch=lag>0&&it.arch,pf=pr.hls===1||ST[fmtKey()]==='m3u8'||(isLG&&!pr.hs&&ST[fmtKey()]!=='ts'),alt=LRC?pf:ltry===1?!pf:pf,url=arch?API.tsUrl(it,Date.now()-lag*1000,Math.max(60,Math.ceil(lag/60)+30)):API.url(it,alt),t0=Date.now();let ready=false;
  AV.open(url,null,{ready:()=>{ready=true;loadingOff('live');AV.mode(pr.fit!==0);const au=AV.tracks('AUDIO'),tx=AV.tracks('TEXT');TRK={au,tx,ca:au[0]?au[0].i:-1,cs:-1};const w=pr.a&&au.find(x=>lname(x.lang)===lname(pr.a));if(w){AV.sel('AUDIO',w.i);TRK.ca=w.i}AV.silent(true);
    if(!arch&&!it.url&&ltry===1){ST[fmtKey()]=alt?'m3u8':'ts';saveST()}
    LOG.add('info',(LRC?'Kopan yayın geri geldi: ':'Kanal açıldı: ')+clean(it.name),{ms:Date.now()-t0,bicim:arch?'arsiv':alt?'m3u8':'ts',deneme:LRC||ltry});LRC=0},
