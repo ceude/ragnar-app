@@ -1388,6 +1388,16 @@ const ISK={seg:[],k:'',g:null,fs:null,
   if(this.fs!==g&&!cur&&!$('#player .ov.on')&&$('#pan').classList.contains('hide')){this.fs=g;focus(b)}},
  go(){const g=this.g;if(!g)return;this.hide();this.g=null;try{AV.seek(Math.max(0,g.e-1.5)*1000)}catch(e){}SK=null;drawT.pt=null;drawT(Math.max(0,g.e-1.5));unf();skMark()}};
 
+/* açılmayan film/dizi dosyasını incele: sunucu ne döndürüyor (HTTP, içerik türü, ilk baytlar), MKV ise görüntü/ses/altyazı kodekleri. Neden açılmadığı kayıtlarda görünsün */
+const PROBED={};
+async function fileProbe(url){const o={},c=new AbortController(),to=setTimeout(()=>c.abort(),8000);let n=0;const parts=[];
+ try{const r=await fetch(url,{headers:{Range:'bytes=0-1048575'},signal:c.signal});o.http=r.status;o.tip=(r.headers.get('content-type')||'');o.boyut=(r.headers.get('content-range')||r.headers.get('content-length')||'');
+  const rd=r.body&&r.body.getReader?r.body.getReader():null;if(rd){while(n<1048576){const x=await rd.read();if(x.done)break;parts.push(x.value);n+=x.value.length}try{rd.cancel()}catch(e){}}else{const ab=new Uint8Array(await r.arrayBuffer());parts.push(ab.subarray(0,1048576));n=Math.min(1048576,ab.length)}
+  const b=MKV.join(parts,n);o.bayt=n;o.bas=Array.from(b.subarray(0,8)).map(z=>z.toString(16).padStart(2,'0')).join('');
+  if(b[0]===0x1A&&b[1]===0x45){o.kap='mkv';const T=MKV.parse(b,false,true);o.kodek=T?T.map(t=>({1:'görüntü',2:'ses',0x11:'altyazı'}[t.type]||t.type)+' '+t.codec+(t.lang?'('+t.lang+')':'')).join(', '):'parça listesi ilk 1 MB içinde değil'}
+  else if(n>=8&&String.fromCharCode(b[4],b[5],b[6],b[7])==='ftyp')o.kap='mp4';
+  else{o.kap='bilinmiyor';const tx=String.fromCharCode.apply(null,Array.from(b.subarray(0,160))).replace(/[^\x20-\x7e]/g,' ').replace(/\s+/g,' ').trim();if(tx)o.metin=tx.slice(0,120)}}
+ catch(e){o.hata=(e.name==='AbortError'?'zaman aşımı':e.name||'ağ hatası')+' ('+n+' bayt)'}finally{clearTimeout(to)}return o}
 /* ---------- film ve dizi oynatıcı ---------- */
 let PL=null,PK='',paused=false,osdT,hold=0,wT,SK=null,SKT,nxOn=0,nxC=0,TRK={au:[],tx:[]},subT,saveT=0,tryN=0;
 function openPlayer(it,start){s2Stop();if(scr!=='player')retSel=cur?selOf(cur):null;PL=it;PK=it.k==='ep'?'s:'+it.sid:'v:'+it.id;miniStop();
@@ -1405,6 +1415,7 @@ async function startPlay(t){$('#rs').classList.remove('on');$('#perr').classList
  AV.open(API.url(PL),null,{start:t,ready:()=>{loadingOff('player');AV.mode(1);applyTracks();wake()},buf:b=>b?loadingOn('player','Arabelleğe alınıyor'):loadingOff('player'),
   time:ms=>{if(SK==null&&$('#player').classList.contains('ui'))drawT(ms/1000)},end:()=>{if(PL&&PL.loop){try{AV.seek(0);AV.play()}catch(e){openPlayer(PL,0)}return}histSet(PL,AV.dur()/1000,AV.dur()/1000);const n=nextEp();n?openPlayer(n,0):exit()},sub:(tx,d)=>showSub(tx,d),
   error:er=>{loadingOff('player');LOG.add('player','Film/dizi açılamadı: '+((er&&(er.name||er.message||er.code))||(typeof er==='string'?er:'bilinmeyen hata')),{deneme:tryN,tur:PL.k,ad:PL.name,url:API.url(PL),sure:Math.round(AV.time()/1000)});if(tryN++<1){const cb0=AV.cb,at=Math.max(0,AV.time()/1000||PL.start||0);AV.close();loadingOn('player','Yeniden bağlanılıyor');setTimeout(()=>{if(scr==='player')AV.open(API.url(PL),null,Object.assign(cb0,{start:at}))},1500);return}
+   {const it=PL,u=API.url(it);if(!PROBED[u]){PROBED[u]=1;fileProbe(u).then(o=>LOG.add('player','Açılmayan dosya incelendi',Object.assign({ad:it.name,url:u},o)))}}
    $('#perrt').textContent='Sunucu bu içeriği şu an açamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin. (Kod: '+((er&&(er.name||er.message||er.code))||er||'-')+')';$('#perr').classList.add('on');focus($('[data-act=retry]'))}})}
 let TLD={},SC=null,LRN=null,MKN={},MKOK=false,MKCHK=0;
 /* ---- harici altyazı: OpenSubtitles ---- */
@@ -1569,7 +1580,7 @@ const MKV={
   const unk=!keep&&v===Math.pow(2,7*l)-1;return{v,l,unk}},
  str(b,i,n){let s='';for(let k=0;k<n;k++)s+=String.fromCharCode(b[i+k]);try{return decodeURIComponent(escape(s)).replace(/\0+$/,'')}catch(e){return s.replace(/\0+$/,'')}},
  uint(b,i,n){let v=0;for(let k=0;k<n;k++)v=v*256+b[i+k];return v},
- parse(b,partial){if(b.length<8||b[0]!==0x1A||b[1]!==0x45||b[2]!==0xDF||b[3]!==0xA3)return null;let i=0;
+ parse(b,partial,all){if(b.length<8||b[0]!==0x1A||b[1]!==0x45||b[2]!==0xDF||b[3]!==0xA3)return null;let i=0;
   const el=j=>{const id=this.vint(b,j,true);if(!id)return null;const sz=this.vint(b,j+id.l);if(!sz)return null;return{id:id.v,s:j+id.l+sz.l,e:sz.unk?b.length:j+id.l+sz.l+sz.v,unk:sz.unk}};
   let h=el(0);if(!h)return null;i=h.e;const sg=el(i);if(!sg||sg.id!==0x18538067)return null;i=sg.s;
   while(i<b.length){const x=el(i);if(!x)return null;if(x.id===0x1F43B675)return null;
@@ -1578,8 +1589,8 @@ const MKV={
       while(k<te.e){const f=el(k);if(!f)break;const n=f.e-f.s;
        if(f.id===0x83)t.type=this.uint(b,f.s,n);else if(f.id===0x22B59C)t.lang=this.str(b,f.s,n);else if(f.id===0x22B59D)t.bcp=this.str(b,f.s,n);
        else if(f.id===0x536E)t.name=this.str(b,f.s,n);else if(f.id===0x55AA)t.forced=this.uint(b,f.s,n);else if(f.id===0x88)t.def=this.uint(b,f.s,n);else if(f.id===0x86)t.codec=this.str(b,f.s,n);k=f.e}
-      if(t.type===0x11)out.push(t)}j=te.e}
-    return out.map(t=>({lang:normLang(t.bcp||t.lang||'eng'),name:t.name,forced:!!t.forced,sdh:/sdh|hearing|cc\b|i[sş]itme|hoh/i.test(t.name),codec:t.codec}))}
+      if(all||t.type===0x11)out.push(t)}j=te.e}
+    if(all)return out;return out.map(t=>({lang:normLang(t.bcp||t.lang||'eng'),name:t.name,forced:!!t.forced,sdh:/sdh|hearing|cc\b|i[sş]itme|hoh/i.test(t.name),codec:t.codec}))}
    if(x.unk)return null;i=x.e}
   return null}};
 const MP4={
