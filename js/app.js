@@ -284,7 +284,7 @@ function rinfo(e){const row=e&&e.parentElement;if(!row||!row.classList.contains(
 /* genişleyen kartta yatay görsel: arka plan görseli varsa o, yoksa afiş */
 function cardBd(e,it){if(!e.classList.contains('po'))return;const sr=it.k==='ep'?REG.get('series:'+it.sid)||{}:it,bd=sr.bd||it.bd;if(!bd||IMG.bad.has(bd)||e.querySelector('.pbx'))return;const im=new Image();im.className='pbx';im.decoding='async';im.onload=()=>{if(e.isConnected)e.appendChild(im)};im.src=isz(bd,'w780')}
 let HKEY=null,GRID=null;
-V.home=()=>{const cw=cwList();HKEY=null;return`<div class="rows nx" id="hrows">${heroCont(cw)}${teamDay()}${row('İzlemeye devam et',cw.map(cwCard))}${row('Listem',MYL.slice().reverse().map(poster))}<div id="hmore"><div class="spin sm"></div></div></div>`};
+V.home=()=>{const cw=cwList();HKEY=null;return`<div class="rows nx" id="hrows">${SUB.card()}${heroCont(cw)}${teamDay()}${row('İzlemeye devam et',cw.map(cwCard))}${row('Listem',MYL.slice().reverse().map(poster))}<div id="hmore"><div class="spin sm"></div></div></div>`};
 let HL=[];
 /* ===== vitrinler: ana sayfada en son izlenen, Filmler/Diziler'de öne çıkan içerik ===== */
 const AUDN={tur:'Türkçe',eng:'İngilizce',ger:'Almanca',deu:'Almanca',fre:'Fransızca',fra:'Fransızca',spa:'İspanyolca',ita:'İtalyanca',swe:'İsveççe',kor:'Korece',jpn:'Japonca',rus:'Rusça',ara:'Arapça'};
@@ -314,7 +314,7 @@ function homeRestore(tok){if(!HPOS)return;const P=HPOS,t0=Date.now();const tryIt
   if(row){const I=[...row.querySelectorAll('[data-f]')];const el=(P.key&&I.find(x=>x.dataset.key===P.key))||I[Math.min(Math.max(P.ii,0),I.length-1)];if(el){HPOS=null;focus(el);return}}
   if(Date.now()-t0<8000)setTimeout(tryIt,250);else HPOS=null};tryIt()}
 AF.home=async(a,tok)=>{homeRestore(tok);const cw=cwList();let first=null,n=0;
- const put=h=>{if(tok!==RT||!$('#hmore'))return;const sp=$('#hmore > .spin');if(sp)sp.remove();$('#hmore').insertAdjacentHTML('beforeend',h);n++;if(!cur||!cur.isConnected)focus($('#view [data-f]'))};
+ const put=h=>{if(tok!==RT||!$('#hmore'))return;const sp=$('#hmore > .spin');if(sp)sp.remove();$('#hmore').insertAdjacentHTML('beforeend',h);n++;if(!cur||!cur.isConnected)focus($('#view [data-f]:not(.subc)')||$('#view [data-f]'))};
  if(cw.length){const h=REG.get($('#hrows .ls').dataset.key);if(h)setHero(h)}
  try{const fav=FAVL.filter(f=>!isInfoCh(f)),ids={};fav.forEach(f=>ids[f.id]=1);let rest=[];
   if(fav.length<14){const lcs=visCats('live',await API.cats('live')).filter(c=>!catLocked(c));if(lcs[0])rest=(await API.items('live',lcs[0].id)).filter(c=>!isInfoCh(c)&&!ids[c.id])}
@@ -506,7 +506,7 @@ function drawSearch(){FZ++;$('#qbox').innerHTML=Q?esc(Q.toLocaleLowerCase('tr-TR
 
 V.settings=()=>{const u=ACC.ui||{},ex=+u.exp_date?new Date(+u.exp_date*1000):null,dl=ex?Math.ceil((ex-Date.now())/864e5):null;
  const sub=ACC.type==='m3u'?'M3U listesi':`${esc(ACC.srv)} · ${esc(ACC.u)}`;
- return`<h1>Ayarlar</h1><div class="acct"><div><b>${sub}</b><small>${ex?`Abonelik ${ex.toLocaleDateString('tr-TR')} tarihine kadar, ${dl} gün kaldı.`:'Abonelik bitiş tarihi bilinmiyor.'}${u.max_connections?` Bağlantı: ${u.active_cons||0} / ${u.max_connections}.`:''}</small><small>Cihaz kodu: <b style="color:var(--tx)">${DEV}</b> · Sürüm ${APPV} (${APPSRC})</small></div><div class="btn sm" data-f data-act="logout">Listeyi değiştir</div></div>
+ setTimeout(()=>{if(cv==='settings')SUB.refresh()},0);return`<h1>Ayarlar</h1><div class="set subr" data-f data-act="subrenew"><span class="subn">Aboneliğimi yenile<small>RAGNAR · 1 yıllık</small></span><span id="subrs">${SUB.exp?`${SUB.txt()} · ${SUB.date()} ›`:'Bilgi alınamadı ›'}</span></div><div class="acct"><div><b>${sub}</b><small>${ex?`Abonelik ${ex.toLocaleDateString('tr-TR')} tarihine kadar, ${dl} gün kaldı.`:'Abonelik bitiş tarihi bilinmiyor.'}${u.max_connections?` Bağlantı: ${u.active_cons||0} / ${u.max_connections}.`:''}</small><small>Cihaz kodu: <b style="color:var(--tx)">${DEV}</b> · Sürüm ${APPV} (${APPSRC})</small></div><div class="btn sm" data-f data-act="logout">Listeyi değiştir</div></div>
  <div class="set" data-f data-act="nav" data-v="profs">Profiller<span>${esc(PROF().name)}${PROFS.length>1?' · '+PROFS.length+' profil':''} ›</span></div>
  <div class="set" data-f data-act="cats" data-t="live">Kategorileri düzenle<span>Canlı TV, filmler, diziler ›</span></div>
  <div class="set" data-f data-act="reload">Listeyi yenile<span>Yeni eklenenleri getir ›</span></div>
@@ -1126,7 +1126,7 @@ function drawCats(t,cs,sel){const h=ST['h_'+t]||[],nm={};visCats(t,cs).forEach(c
 function go(s){const was=scr;scr=s;if(was==='live'&&s!=='live')PREM.end();if(was==='live'&&s!=='live'){RMOOD.stop();RMOOD.ans=null}if(s==='live'&&was!=='live'&&ST.hueLive===1)HUE.dim('canlı');else if((s==='app'||s==='login')&&(was==='player'||was==='live')){if(s==='app'&&cv==='detail'&&CINE.xy)CINE.apply(60);else HUE.restore()}if(s==='login'){if(was!=='login'||!PAIR.t)PAIR.start()}else PAIR.stop();$$('.scr').forEach(x=>x.classList.toggle('on',x.id===s));document.documentElement.classList.toggle('vid',s==='player'||s==='live')}
 function sideMark(v,a){const sv={cl:'team',hue:'settings',huepair:'settings',rsearch:'radio',teams:'team',radio:'radio',city:'settings',team:'team',amb:'amb',teampick:'team',pinrec:'settings',who:'who',profs:'settings',pname:'settings',kidcats:'settings',diag:'settings',cat:a&&a.t==='vod'?'films':'series',tv:'live',detail:REG.get(a)&&REG.get(a).k==='vod'?'films':'series',cats:'settings',search:a==='live'?'live':a==='vod'?'films':a==='series'?'series':'search'}[v]||v;$$('.sn').forEach(s=>s.classList.toggle('cur',s.dataset.v===sv))}
 async function render(v,a,push=true,sel){if(cv==='home'&&v!=='home')homeSave();if(v!=='who')nav=nav.filter(x=>x[0]!=='who');if(push||!nav.length)nav.push([v,a]);else nav[nav.length-1]=[v,a];$('#app').classList.toggle('noside',v==='who'||v==='detail'||v==='eps');['home','series','films','me'].forEach(x=>$('#app').classList.toggle('vv-'+x,v===x));if(v!==cv){PBGK=null;const pb=$('#pbg');if(pb){pb.classList.remove('on')}}if(v!=='detail'&&CINE.key){CINE.key=null;CINE.xy=null;if(HUE.on&&scr==='app')HUE.restore()}if(cv==='tv'||v!=='tv')miniStop();if(cv==='search'&&v!=='search'&&v!=='detail')API.purge();if(REG.size>6000&&(v==='home'||v==='tv'||v==='series'||v==='films'))REG.clear();cv=v;GRID=null;BR=null;COLDR=null;
- $('#catov').classList.remove('on');const w=$('#view'),tok=++RT;w.className=v==='home'||v==='series'||v==='films'||v==='me'?'home':v==='tv'?'tvv':'';w.innerHTML=V[v](a);w.scrollTop=0;sideMark(v,a);focus((sel&&$('#view '+sel))||$('#view [data-f]'));
+ $('#catov').classList.remove('on');const w=$('#view'),tok=++RT;w.className=v==='home'||v==='series'||v==='films'||v==='me'?'home':v==='tv'?'tvv':'';w.innerHTML=V[v](a);w.scrollTop=0;sideMark(v,a);focus((sel&&$('#view '+sel))||$('#view [data-f]:not(.subc)')||$('#view [data-f]'));
  if(AF[v]){try{await AF[v](a,tok,sel)}catch(e){if(tok===RT)toast('Yüklenemedi',e.message);LOG.add('api',e.message,{gorunum:v})}}}
 let WANTEPS=null,WANTEP=null;
 /* oynatıcıdan çıkınca: bölüm ya da film ayrıntı sayfasından açılmadıysa önce onun ayrıntı sayfasına dön; eps=true ise bölüm listesini aç */
@@ -1142,7 +1142,7 @@ let IO=null;const VSET=new Set();
 function ioScan(){if(!('IntersectionObserver' in window))return;if(!IO)IO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?VSET.add(e.target):VSET.delete(e.target)),{rootMargin:'300px'});
  document.querySelectorAll('[data-f]:not([data-io])').forEach(el=>{el.setAttribute('data-io','');IO.observe(el)})}
 if('MutationObserver' in window){let mt=0;new MutationObserver(ms=>{if(mt)return;let el=false;for(const m of ms){for(const n of m.addedNodes)if(n.nodeType===1){el=true;break}if(el)break}if(!el)return;mt=requestAnimationFrame(()=>{mt=0;ioScan();IMG.scan()})}).observe(document.body,{childList:true,subtree:true})}
-function vis(){if(PAD)return $$('#pad [data-f]');if($('#exitov').classList.contains('on'))return $$('#exitov [data-f]');
+function vis(){if(SUBP.on)return $$('#sov [data-f]');if(PAD)return $$('#pad [data-f]');if($('#exitov').classList.contains('on'))return $$('#exitov [data-f]');
  const ov=$('#'+scr+' .ov.on');if(ov)return [...ov.querySelectorAll('[data-f]'),...(scr==='app'&&ov.id==='catov'?$$('#side [data-f]'):[])];if(IO&&VSET.size){for(const e of VSET)if(!e.isConnected)VSET.delete(e);const L=[...VSET].filter(e=>e.closest('#'+scr)&&e.offsetParent!==null);if(L.length)return L}
  return $$('#'+scr+' [data-f]').filter(e=>e.offsetParent!==null)}
 const HROW='.row,.lvrow,.lvcats,.chips,.bt,.seas';
@@ -1155,7 +1155,7 @@ function rowScroll(e,beh){const rw=e.parentElement,box=rw&&rw.classList.contains
  const rr=rw.getBoundingClientRect(),er=e.getBoundingClientRect(),zx=rr.width/(rw.clientWidth||1)||1;let tx=null;if(er.left<rr.left+4)tx=rw.scrollLeft+(er.left-rr.left)/zx-24;else if(er.right>rr.right-4)tx=rw.scrollLeft+(er.right-rr.right)/zx+24;
  if(tx!=null)try{rw.scrollTo({left:Math.max(0,Math.round(tx)),behavior:beh})}catch(x){rw.scrollLeft=tx}return true}
 const tail=(e,n)=>{let c=0,x=e;while(c<n&&(x=x.nextElementSibling))c++;return c};
-function focus(e){if(!e)return;if(e.closest&&e.closest('#side')&&$('#app').classList.contains('noside'))return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,#exitov,#pad,#kov'))return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae!==e)ae.blur();cur&&cur.classList.remove('fx');cur=e;e.classList.add('fx');const now=Date.now(),beh=REP||ST.anim===1||now-KT<260?'auto':'smooth';KT=now;if(scr==='app'&&!PAD&&e.parentElement&&e.parentElement.classList.contains('row'))rinfo(e);rowScroll(e,beh)||(()=>{try{e.scrollIntoView({block:'nearest',inline:'nearest',behavior:beh})}catch(x){}})();
+function focus(e){if(!e)return;if(e.closest&&e.closest('#side')&&$('#app').classList.contains('noside'))return;if(!PAD&&!e.closest('#'+scr)&&!e.closest('#toast,#exitov,#pad,#kov,#sov'))return;const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&ae!==e)ae.blur();cur&&cur.classList.remove('fx');cur=e;e.classList.add('fx');const now=Date.now(),beh=REP||ST.anim===1||now-KT<260?'auto':'smooth';KT=now;if(scr==='app'&&!PAD&&e.parentElement&&e.parentElement.classList.contains('row'))rinfo(e);rowScroll(e,beh)||(()=>{try{e.scrollIntoView({block:'nearest',inline:'nearest',behavior:beh})}catch(x){}})();
  /* yukarı çıkarken: odak kaydırılan alanın en üst satırına geldiyse alanı tamamen başa al (başlıklar ve üstteki kartlar görünsün) */
  {const vw=e.closest('#view');if(vw){const er=e.getBoundingClientRect();let p=e.parentElement;while(p&&p!==vw.parentElement){if(p.scrollTop>0&&p.scrollHeight>p.clientHeight+2&&!p.classList.contains('row')){let first=null;for(const x of p.querySelectorAll('[data-f]')){if(x.offsetParent){first=x;break}}
   if(first&&first.getBoundingClientRect().top>=er.top-6){try{p.scrollTo({top:0,behavior:beh})}catch(x){p.scrollTop=0}}}p=p.parentElement}}}
@@ -1271,6 +1271,52 @@ const PAIR={code:null,secret:null,t:null,exp:0,
    ========================================================= */
 const APPV=(window.RAGNAR_REMOTE&&window.RAGNAR_REMOTE.version)||'1.0.0',APPSRC=window.RAGNAR_SOURCE||'yerel';
 const DEV=(()=>{let d=load('rg-dev',null);if(!d){d=Math.random().toString(36).slice(2,8).toUpperCase();save('rg-dev',d)}return d})();
+/* =========================================================
+   RAGNAR ABONELİĞİ: bitiş tarihi Supabase'de (ragnar_sub, supabase/abonelik.sql).
+   Ödeme cudlabs.com/ragnar/payment sayfasında, TV'nin 60 dk geçerli 6 haneli koduyla.
+   Sunucuya ulaşılamazsa hiçbir şey engellenmez; yalnız sunucu "süre doldu" derse açılışta ödeme ekranı çıkar.
+   ========================================================= */
+const SUB={exp:(load('rg-sub',null)||{}).exp||null,
+ page(){return String(CFG.payPage||'https://cudlabs.com/ragnar/payment/').replace(/\/?$/,'/')},
+ days(){return this.exp?Math.max(0,Math.ceil((this.exp-Date.now())/864e5)):null},
+ txt(){const d=this.days();return d==null?'':d<=0?'Süre doldu':d===1?'Son gün':d+' gün kaldı'},
+ date(){return this.exp?new Date(this.exp).toLocaleDateString('tr-TR'):''},
+ async refresh(){if(!PAIR.ok())return null;try{const r=await PAIR.rpc('ragnar_sub_get',{p_device:DEV});const t=Date.parse(r);if(r&&!isNaN(t)){this.exp=t;save('rg-sub',{exp:t,at:Date.now()});this.ui();return t}}catch(e){}return null},
+ ui(){this.homeCard();$$('.sdl').forEach(x=>{x.textContent=this.txt();x.classList.toggle('low',this.days()!=null&&this.days()<=30)});const r=$('#subrs');if(r)r.textContent=this.exp?`${this.txt()} · ${this.date()} ›`:'Bilgi alınamadı ›'},
+ /* 15 günden az kalınca ana sayfanın en üstünde kapatılamayan kart */
+ cardOn(){const d=this.days();return d!=null&&d<15},
+ cardIn(){const d=this.days();return`<div class="subc" data-f data-act="subrenew"><svg viewBox="16 4 168 262" aria-hidden="true">${HELM}</svg><div class="sct"><small>RAGNAR ABONELİĞİ</small><b>${d<=0?'Aboneliğinin süresi doldu':d===1?'Aboneliğin yarın bitiyor':`Aboneliğinin bitmesine ${d} gün kaldı`}</b><span>Bitiş ${this.date()} · Uzatırsan kalan sürenin üstüne 1 yıl eklenir</span></div><em class="scb">Uzat</em></div>`},
+ card(){return this.cardOn()?`<div class="row" id="sday">${this.cardIn()}</div>`:''},
+ homeCard(){const h=$('#hrows');if(cv!=='home'||!h)return;const ex=$('#sday'),on=this.cardOn();
+  if(on&&!ex)h.insertAdjacentHTML('afterbegin',this.card());else if(!on&&ex){const f=cur&&ex.contains(cur);ex.remove();if(f)focus($('#view [data-f]'))}else if(on&&ex){const f=cur&&ex.contains(cur);ex.innerHTML=this.cardIn();if(f)focus(ex.querySelector('[data-f]'))}},
+ async boot(){const t=await this.refresh();if(t&&t<=Date.now()){LOG.add('info','Abonelik süresi dolmuş, ödeme ekranı açıldı',{bitis:new Date(t).toISOString().slice(0,10)});const w=()=>performance.now()<4000?setTimeout(w,300):SUBP.start(true);w()}}};
+const SUBP={on:false,force:false,cexp:0,code:null,t:null,tc:null,tk:null,back:null,exp0:0,
+ el(){let o=$('#sov');if(!o){o=document.createElement('div');o.id='sov';$('#stage').appendChild(o)}return o},
+ start(force){if(this.on){if(force&&!this.force){this.force=true;this.draw();this.focus()}return}this.on=true;this.force=!!force;this.back=cur;this.exp0=SUB.exp||0;this.code=null;
+  this.draw();this.el().classList.add('on');this.focus();this.newCode();this.poll();LOG.add('info',force?'Abonelik ekranı (süre doldu)':'Abonelik yenileme ekranı açıldı',{kalan:SUB.days()})},
+ focus(){const f=$('#sov [data-f]');if(f)focus(f)},
+ draw(){const f=this.force,host=SUB.page().replace(/^https?:\/\//,'').replace(/\/$/,'');
+  this.el().innerHTML=`<div class="sob"><div class="sol"><svg viewBox="16 4 168 262" aria-hidden="true">${HELM}</svg><span>RAGNAR</span></div>
+  <h3>${f?'Aboneliğinin süresi doldu':'Aboneliğini uzat'}</h3>
+  <p>${f?'İzlemeye devam etmek için aboneliğini 1 yıl uzat.':SUB.exp?`Aboneliğin ${SUB.date()} tarihine kadar (${SUB.txt().toLocaleLowerCase('tr-TR')}). Uzatırsan kalan sürenin üstüne 1 yıl eklenir.`:'Uzatırsan aboneliğine 1 yıl eklenir.'} Telefonunla QR kodu okut ya da <b>${esc(host)}</b> adresine girip televizyon kodunu yaz.</p>
+  <div class="kq"><div id="sqr"></div><div class="kc"><small>Televizyon kodu</small><b id="scode">––– –––</b><span id="sst">Kod alınıyor…</span></div></div>
+  <p class="son">Sitede gördüğün kodun bu ekrandaki kodla aynı olduğundan emin ol. Ödeme tamamlanınca bu ekran kendiliğinden kapanır.</p>
+  <div class="bt">${f?'<div class="btn pri" data-f data-act="subchk">Ödedim, kontrol et</div><div class="btn" data-f data-act="quit">Uygulamadan çık</div>':'<div class="btn" data-f data-act="subclose">Kapat</div>'}</div></div>`;
+  if(this.code)this.show()},
+ async newCode(){clearTimeout(this.tc);if(!this.on)return;if(!PAIR.ok()){$('#sst').textContent='Ödeme sistemi şu an kullanılamıyor.';return}
+  for(let i=0;i<4;i++){const n=new Uint32Array(PAIR.rnd(4).buffer)[0],code=String(100000+n%900000);let sec=0;
+   try{sec=+(await PAIR.rpc('ragnar_pay_code_new',{p_device:DEV,p_code:code}))||0}catch(e){if(this.on){$('#sst').textContent='Kod alınamadı, tekrar deneniyor…';this.tc=setTimeout(()=>this.newCode(),15000)}return}
+   if(!this.on)return;if(sec>0){this.code=code;this.cexp=Date.now()+sec*1000;this.show();return}}
+  this.tc=setTimeout(()=>this.newCode(),5000)},
+ show(){const b=$('#sqr'),url=`${SUB.page()}?c=${this.code}`;if(!b)return;$('#scode').textContent=this.code.slice(0,3)+' '+this.code.slice(3);b.style.visibility='hidden';needQR(()=>{try{if(this.on&&$('#sqr')){$('#sqr').innerHTML=qrSvg(url);$('#sqr').style.visibility=''}}catch(e){}});this.tick()},
+ tick(){clearTimeout(this.tk);if(!this.on||!this.code)return;const l=Math.round((this.cexp-Date.now())/1000);if(l<=0){this.code=null;$('#sst').textContent='Kodun süresi doldu, yenisi alınıyor…';$('#scode').textContent='––– –––';return this.newCode()}
+  $('#sst').textContent=`Bu kod ${fmt(l)} boyunca geçerli. Kod değişirse sitede yeni kodu gir.`;this.tk=setTimeout(()=>this.tick(),1000)},
+ poll(){clearTimeout(this.t);this.t=setTimeout(async()=>{if(!this.on)return;await this.check(false);this.poll()},8000)},
+ async check(manual){const t=await SUB.refresh();if(!this.on)return;
+  if(t&&t>Date.now()&&t>this.exp0+60000){LOG.add('info','Abonelik uzatıldı',{bitis:new Date(t).toISOString().slice(0,10)});this.stop(true);toast('Aboneliğin uzatıldı',`Yeni bitiş: ${SUB.date()} · ${SUB.txt()}`,'',7000);return}
+  if(manual){const x=$('#sst');if(x)x.textContent=t?'Ödeme henüz görünmüyor. Ödeme bittiyse birkaç saniye sonra tekrar dene.':'Sunucuya ulaşılamadı, biraz sonra tekrar dene.';clearTimeout(this.tk);this.tk=setTimeout(()=>this.tick(),5000)}},
+ stop(done){if(!this.on||(this.force&&!done))return;this.on=false;this.force=false;clearTimeout(this.t);clearTimeout(this.tc);clearTimeout(this.tk);this.code=null;const o=$('#sov');if(o){o.classList.remove('on');o.innerHTML=''}
+  const b=this.back;this.back=null;if(b&&b.isConnected)focus(b);else if(scr==='app')focus($('#view [data-f]')||sideCur())}};
 const LOG={q:[],seen:{},n:0,t0:Date.now(),ft:null,
  clean(x){let s=String(x==null?'':x);if(ACC&&ACC.u&&ACC.u.length>2)s=s.split(ACC.u).join('***');if(ACC&&ACC.p&&ACC.p.length>2)s=s.split(ACC.p).join('***');
   return s.replace(/(username|password|pass|token)=[^&\s"']*/gi,'$1=***').replace(/\/(live|movie|series|timeshift)\/[^/\s"']+\/[^/\s"']+\//gi,'/$1/***/***/')},
@@ -1887,6 +1933,9 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
  case'playv':return openPlayer(it);
  case'deepl':return KEYP.start();
  case'kclose':return KEYP.stop();
+ case'subrenew':return SUBP.start(false);
+ case'subclose':return SUBP.stop();
+ case'subchk':return SUBP.check(true);
  case'heps':{const k=d.key;WANTEPS=k;WANTEP=null;return render('detail',k)}
  case'playv0':return openPlayer(it,0);
  case'deps':if(SEAS)SEAS.cur=SEAS.cur||+SEAS.ss[0];return render('eps',d.key);
@@ -1999,11 +2048,12 @@ async function ssRender(){const m=$('#ssm');if(!m)return;const my=SSM;
  if(my==='art'){m.innerHTML=`<div class="sst art"><small id="sss"></small><b id="ssn"></b></div>${clockB}`;ssTick();try{if(!SSART.length){SSART=await artList();SSAI=Math.floor(Math.random()*SSART.length)}}catch(e){}if(SSM!==my)return;if(SSART.length)ssStep();else artNext();return}
  ssBg('')}
 function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remove();return true}
-setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss')||BABY.on||CAM.on)return;if($('#exitov').classList.contains('on'))return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
+setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss')||BABY.on||CAM.on)return;if($('#exitov').classList.contains('on')||SUBP.on)return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
 addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(BABY.on){e.preventDefault();const k=e.keyCode;if(k===447||k===448||k===449||e.repeat)return;return BABY.exit()}if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009,461].includes(kc))return;
  const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===461||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
+ if(SUBP.on){if(b){if(!SUBP.force)SUBP.stop();return}if(m)return move(m);if(kc===13&&!e.repeat)return ok(cur);return}
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m){if(m==='l'||m==='r'){const B=[...$('#toast').querySelectorAll('[data-f]')],i=B.indexOf(cur),n=B[i+(m==='r'?1:-1)];if(n)focus(n)}return}if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
  if(PAD){if(dg)return padKey(dg);if(b)return closePad();if(m)return move(m);if(kc===13&&!e.repeat)return ok(cur);return}
  if(scr==='app'&&cur&&cur.closest&&cur.closest('#psub')){if(b||m==='l')return psubClose(1);if(m==='u'||m==='d'){const L=[...$$('#psub .psi')],n=L[L.indexOf(cur)+(m==='d'?1:-1)];if(n)focus(n);return}if(m==='r')return}
@@ -2089,7 +2139,7 @@ function psubOpen(){const p=$('#psub');if(!p)return;p.classList.add('on');$('.sn
 function psubClose(back){const p=$('#psub');if(!p||!p.classList.contains('on'))return;p.classList.remove('on');const s=$('.snp');if(s)s.classList.remove('po');if(back&&s)focus(s)}
 /* yan menüde odaklanacak öğe: içinde bulunulan sayfa; Profilim/Profil değiştir alt menüde gizli olduğu için üstteki profil kutusu */
 function sideCur(){const c=$('#side .sn.cur');if(c&&c.closest('#psub'))return $('#side .snp');return c||$('#side .sn')}
-function drawSide(){try{avFill()}catch(e){}const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],['team','Takımım'],['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
+function drawSide(){try{avFill()}catch(e){}setTimeout(()=>SUB.ui(),0);const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],['team','Takımım'],['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}${v==='settings'?`<small class="sdl">${SUB.txt()}</small>`:''}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
 try{document.documentElement.lang='tr'}catch(e){}
 try{render=timed('sayfa',render);drawSearch=timed('arama',drawSearch);drawSeason=timed('sezon',drawSeason);rinfo=timed('bilgi',rinfo);drawSide=timed('menü',drawSide)}catch(e){}
 drawSide();
@@ -2135,3 +2185,5 @@ function storJan(first){try{let kb=0,rm=0;const now=Date.now(),DEAD=/artic|metmu
 setTimeout(()=>storJan(true),20000);setInterval(()=>storJan(false),30*6e4);
 try{localStorage.setItem('rg-boot','ok');if(window.RAGNAR_SOURCE==='güncel'){localStorage.removeItem('rg-bad');localStorage.setItem('rg-fail','0')}const le=localStorage.getItem('rg-lasterr');if(le){localStorage.removeItem('rg-lasterr');LOG.add('error','Önceki açılışta hata',JSON.parse(le))}
  const sl=localStorage.getItem('rg-shelllog');if(sl){localStorage.removeItem('rg-shelllog');JSON.parse(sl).forEach(x=>LOG.add('warn','Kabuk: '+x.m,{zaman:new Date(x.t).toISOString()}))}}catch(e){}
+/* abonelik: açılışta bir kez, sonra 6 saatte bir */
+setTimeout(()=>SUB.boot(),1500);setInterval(()=>{if(!SUBP.on)SUB.refresh()},6*3600000);

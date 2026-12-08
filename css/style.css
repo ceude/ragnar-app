@@ -1292,3 +1292,30 @@ html.tv .clav{background:#1d2656}
 @font-face{font-family:'Fraunces CUD';font-style:normal;font-weight:800;font-display:block;src:url(../fonts/fraunces-cudlabs-800.woff) format('woff')}
 #splash .sby{font-family:'Fraunces CUD',Georgia,serif!important;font-weight:800!important;font-size:34px!important;letter-spacing:-.03em!important;margin-right:0!important;text-transform:none!important;color:#F6F2EA!important;bottom:26px!important}
 #splash .sby i{font-style:normal;color:#E3A1B3}
+
+/* 1.19.0: Ragnar aboneliği — yan menüde kalan gün, Ayarlar'da yenile, ödeme ekranı (QR + 60 dk kod) */
+.sn span .sdl{display:block;font-size:11.5px;font-weight:600;color:#8a909a;margin-top:1px;letter-spacing:0}.sn span .sdl:empty{display:none}.sn span .sdl.low{color:#f0b23a}
+.sn.fx span .sdl{color:#0a0d12aa}
+.set.subr{border:1.5px solid #f0b23a55;background:linear-gradient(90deg,#f0b23a14,transparent);margin-bottom:14px}
+.set.subr .subn small{display:block;font-size:12.5px;color:var(--mut);font-weight:600;margin-top:2px}
+#sov{position:absolute;top:0;right:0;bottom:0;left:0;z-index:100;background:radial-gradient(ellipse at 50% 30%,#1a140acc,#000f 70%);display:none;place-items:center}
+#sov.on{display:grid}
+#sov .sob{width:720px;background:#0d1016;border:1px solid #f0b23a33;border-radius:18px;padding:36px 44px;box-shadow:0 30px 80px #000c}
+#sov .sol{display:flex;align-items:center;gap:14px;margin-bottom:20px}#sov .sol svg{width:30px;height:46px}#sov .sol span{font-family:Oswald,Impact,sans-serif;font-weight:600;font-size:22px;letter-spacing:.34em;color:#f3f1ec}
+#sov h3{margin:0 0 10px;font-size:28px}#sov p{color:var(--mut);margin:0 0 8px;font-size:16px;line-height:1.5}#sov p b{color:var(--tx)}
+#sov .kq{display:flex;gap:30px;align-items:center;margin:20px 0 14px}
+#sov #sqr{width:200px;height:200px;background:#fff;border-radius:12px;padding:12px;flex:none}#sov #sqr svg{width:100%;height:100%;display:block}
+#sov .kc small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+#sov .kc b{display:block;font-family:Oswald,Impact,sans-serif;font-size:52px;letter-spacing:.18em;color:var(--acc);margin:2px 0 10px;white-space:nowrap}
+#sov .kc span{display:block;font-size:14.5px;color:#d6d8de;max-width:360px;line-height:1.45}
+#sov p.son{font-size:14px;margin:4px 0 22px}
+#sov .bt{display:flex;gap:12px}
+.set.subr .subn{color:var(--tx);font-weight:700}.set.subr.fx .subn,.set.subr.fx .subn small{color:inherit}
+.set.subr.fx{background:var(--tx);border-color:var(--tx)}
+/* 1.19.0: 15 günden az kalınca ana sayfanın en üstündeki abonelik kartı (kapatılamaz) */
+#sday{min-height:0}
+.subc{display:flex;align-items:center;gap:18px;width:760px;box-sizing:border-box;background:linear-gradient(90deg,rgba(240,178,58,.22),var(--s1) 70%);border:1.5px solid #f0b23a66;border-radius:12px;padding:14px 22px}
+.subc svg{width:30px;height:46px;flex:none}
+.subc .sct{flex:1;min-width:0}.subc small{display:block;color:var(--acc);font-weight:800;font-size:12px;letter-spacing:.08em}.subc b{display:block;font-size:21px;margin:1px 0 2px}.subc span{display:block;color:var(--mut);font-size:14px;font-weight:600}
+.subc .scb{font-style:normal;flex:none;background:var(--acc);color:#0a0d12;font-weight:800;font-size:16px;padding:10px 26px;border-radius:8px}
+.subc.fx{transform:none!important;background:var(--tx);border-color:var(--tx);color:#0a0d12}.subc.fx small{color:#7a5300}.subc.fx span{color:#3a3f47}.subc.fx .scb{background:#0a0d12;color:var(--tx)}
