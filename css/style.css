@@ -1287,3 +1287,7 @@ html.tv .clav{background:#1d2656}
 .hb2.band .hb2i.nw img{left:auto;right:0;width:46%}
 .hb2.band .hb2i.nw::after{background:linear-gradient(90deg,#0a0d12 0%,#0a0d12 50%,rgba(10,13,18,.4) 70%,rgba(10,13,18,.05) 90%),linear-gradient(0deg,#0a0d12 0%,rgba(10,13,18,0) 38%)}
 
+
+/* 1.18.16: açılış imzası cudlabs, cudlabs.com logosundaki yazı tipi ve renkte (Fraunces 800, SOFT 100; fildişi #F6F2EA). Yazı tipi yalnız Latin harflerle kırpıldı (OFL) */
+@font-face{font-family:'Fraunces CUD';font-style:normal;font-weight:800;font-display:block;src:url(../fonts/fraunces-cudlabs-800.woff) format('woff')}
+#splash .sby{font-family:'Fraunces CUD',Georgia,serif!important;font-weight:800!important;font-size:34px!important;letter-spacing:-.03em!important;margin-right:0!important;text-transform:none!important;color:#F6F2EA!important;bottom:26px!important}
