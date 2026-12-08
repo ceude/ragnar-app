@@ -1415,7 +1415,9 @@ async function startPlay(t){$('#rs').classList.remove('on');$('#perr').classList
  AV.open(API.url(PL),null,{start:t,ready:()=>{loadingOff('player');AV.mode(1);applyTracks();wake()},buf:b=>b?loadingOn('player','Arabelleğe alınıyor'):loadingOff('player'),
   time:ms=>{if(SK==null&&$('#player').classList.contains('ui'))drawT(ms/1000)},end:()=>{if(PL&&PL.loop){try{AV.seek(0);AV.play()}catch(e){openPlayer(PL,0)}return}histSet(PL,AV.dur()/1000,AV.dur()/1000);const n=nextEp();n?openPlayer(n,0):exit()},sub:(tx,d)=>showSub(tx,d),
   error:er=>{loadingOff('player');LOG.add('player','Film/dizi açılamadı: '+((er&&(er.name||er.message||er.code))||(typeof er==='string'?er:'bilinmeyen hata')),{deneme:tryN,tur:PL.k,ad:PL.name,url:API.url(PL),sure:Math.round(AV.time()/1000)});if(tryN++<1){const cb0=AV.cb,at=Math.max(0,AV.time()/1000||PL.start||0);AV.close();loadingOn('player','Yeniden bağlanılıyor');setTimeout(()=>{if(scr==='player')AV.open(API.url(PL),null,Object.assign(cb0,{start:at}))},1500);return}
-   {const it=PL,u=API.url(it);if(!PROBED[u]){PROBED[u]=1;fileProbe(u).then(o=>LOG.add('player','Açılmayan dosya incelendi',Object.assign({ad:it.name,url:u},o)))}}
+   {const it=PL,u=API.url(it),bad=o=>{const m=String(o.boyut||'').match(/\/(\d+)\s*$/),tot=m?+m[1]:(o.http===200&&o.bayt<1048576?o.bayt:0);return o.http>=400||(tot>0&&tot<2097152)};
+    const show=o=>{if(PL!==it||scr!=='player'||!bad(o))return;$('#perrt').textContent=(it.k==='ep'?'Bu bölümün':'Bu filmin')+' dosyası sağlayıcıda boş ya da bozuk'+(o.http>=400?' (HTTP '+o.http+')':'')+'. Uygulama ya da TV kaynaklı değil; sağlayıcına bildir.'};
+    if(PROBED[u]&&PROBED[u].then)PROBED[u].then(show);else{PROBED[u]=fileProbe(u).then(o=>{LOG.add('player','Açılmayan dosya incelendi',Object.assign({ad:it.name,url:u,bozuk:bad(o)},o));return o});PROBED[u].then(show)}}
    $('#perrt').textContent='Sunucu bu içeriği şu an açamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin. (Kod: '+((er&&(er.name||er.message||er.code))||er||'-')+')';$('#perr').classList.add('on');focus($('[data-act=retry]'))}})}
 let TLD={},SC=null,LRN=null,MKN={},MKOK=false,MKCHK=0;
 /* ---- harici altyazı: OpenSubtitles ---- */
