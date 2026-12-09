@@ -1277,7 +1277,7 @@ const DEV=(()=>{let d=load('rg-dev',null);if(!d){d=Math.random().toString(36).sl
    Liste Supabase'de (ragnar_pro tablosu, supabase/ozel.sql); sunucuya ulaşılamazsa son bilinen değer, hiç bilinmiyorsa kapalı. */
 const GATE={seed:['1LDQ1Y','3E8ZIR'],v:load('rg-pro',null),bad:new Set(['team','teams','teampick','cl','cities','cityc']),
  on(){return this.seed.indexOf(DEV)>=0||!!(this.v&&this.v.d===DEV&&this.v.on)},
- async refresh(){if(!PAIR.ok())return;try{const r=await PAIR.rpc('ragnar_pro_get',{p_device:DEV});if(typeof r!=='boolean')return;const was=this.on();this.v={d:DEV,on:r};save('rg-pro',this.v);if(was!==this.on())this.changed()}catch(e){}},
+ async refresh(){if(!PAIR.ok())return;try{const r=await PAIR.rpc('ragnar_pro_get',{p_device:DEV});if(typeof r!=='boolean')return;const was=this.on();this.v={d:DEV,on:r};save('rg-pro',this.v);if(was!==this.on())this.changed();if(this.on()){const k=await PAIR.rpc('ragnar_os_key',{p_device:DEV});if(typeof k==='string'&&k){OS_KEY=k;save('rg-osk',k)}}else if(OS_KEY){OS_KEY='';save('rg-osk','')}}catch(e){}},
  changed(){try{if(scr==='app'){drawSide();if(!this.on()&&this.bad.has(cv))render('home',null,false)}}catch(e){}}};
 const PRO=()=>GATE.on();
 /* =========================================================
@@ -1476,7 +1476,7 @@ async function startPlay(t){$('#rs').classList.remove('on');$('#perr').classList
    $('#perrt').textContent='Sunucu bu içeriği şu an açamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin. (Kod: '+((er&&(er.name||er.message||er.code))||er||'-')+')';$('#perr').classList.add('on');focus($('[data-act=retry]'))}})}
 let TLD={},SC=null,LRN=null,MKN={},MKOK=false,MKCHK=0;
 /* ---- harici altyazı: OpenSubtitles ---- */
-const OS_KEY='sk0Yo9XUSwGQmCFwfIBUVST3UIFzpPLm';
+let OS_KEY=load('rg-osk','');/* anahtar kodda durmaz: izinli cihaza Supabase'den gelir (ragnar_os_key) */
 /* sağlayıcının başka dildeki adı ile altyazı sitesindeki adı tutmayan yapımlar: asıl ad ve İngilizce ad da denenir */
 const TALIAS={'was der schnee verbirgt':['Det som göms i snö','The Truth Will Out']};
 const OS={res:null,busy:false,left:null,
@@ -2060,7 +2060,8 @@ function ssHide(){const d=$('#ss');if(!d)return false;clearInterval(SSI);d.remov
 setInterval(()=>{const m=[5,10,0][ST.ssv||0];if(!m||scr!=='app'||PAD||AV.st!=='none'||$('#ss')||BABY.on||CAM.on)return;if($('#exitov').classList.contains('on')||SUBP.on)return;if(Date.now()-LASTK>m*60000)ssShow()},10000);
 let MQ=null;function qmove(d){if(MQ){MQ=d;return}MQ=d;requestAnimationFrame(()=>{const x=MQ;MQ=null;move(x)})}
 addEventListener('keydown',e=>{REP=e.repeat;PKEY.k=e.key||String(e.keyCode);PKEY.t=performance.now();LASTK=Date.now();if(BABY.on){e.preventDefault();const k=e.keyCode;if(k===447||k===448||k===449||e.repeat)return;return BABY.exit()}if(CAM.on){e.preventDefault();return CAM.key(e.keyCode)}if($('#ss')){e.preventDefault();const k=e.keyCode;if(RAMB&&(k===37||k===39)){rambNav(k===39?1:-1);return}if(k===37||k===39||k===427||k===428){ssNav(k===39||k===427?1:-1);return}RAMB=null;ssHide();return}if(scr==='app')PERF.kick();const kc=e.keyCode,inp=e.target.tagName==='INPUT';if(inp&&(kc===65376||kc===65385)){e.target.blur();return}if(inp&&![38,40,27,13,10009,461].includes(kc))return;
- const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===461||kc===27||(kc===8&&!inp),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
+ const m={37:'l',39:'r',38:'u',40:'d'}[kc],b=kc===10009||kc===461||kc===27||(kc===8&&!inp)||(kc===413&&(scr==='player'||scr==='live')),cu=kc===427||kc===33,cd=kc===428||kc===34,pp=kc===10252||kc===415||kc===19||(kc===32&&!inp),ff=kc===417,rw=kc===412,dg=kc>=48&&kc<=57&&!inp?String(kc-48):null;
+ if((scr==='player'||scr==='live')&&((kc===415&&!(scr==='live'?lpaused:paused)&&AV.st!=='none')||(kc===19&&(scr==='live'?lpaused:paused)))){e.preventDefault();return}
  if(m||b||cu||cd||pp||ff||rw||kc===13)e.preventDefault();
  if(SUBP.on){if(b){if(!SUBP.force)SUBP.stop();return}if(m)return move(m);if(kc===13&&!e.repeat)return ok(cur);return}
  if($('#toast').classList.contains('on')&&$('#toast').contains(cur)){if(m){if(m==='l'||m==='r'){const B=[...$('#toast').querySelectorAll('[data-f]')],i=B.indexOf(cur),n=B[i+(m==='r'?1:-1)];if(n)focus(n)}return}if(kc===13)return ok(cur);if(b){$('#toast').classList.remove('on');return unf()}}
