@@ -1,0 +1,670 @@
+Ana sayfa ⇒ Home
+Diziler ⇒ Series
+Filmler ⇒ Movies
+Canlı TV ⇒ Live TV
+Radyo ⇒ Radio
+Ambiyans ⇒ Ambience
+Ayarlar ⇒ Settings
+Ara ⇒ Search
+Takımım ⇒ My team
+Profilim ⇒ My profile
+Profili değiştir ⇒ Switch profile
+Profilim · Profili değiştir ⇒ My profile · Switch profile
+Profiller ⇒ Profiles
+Profilleri yönet ⇒ Manage profiles
+Profil adı ⇒ Profile name
+Profil: ⇒ Profile:
+Yeni profil ⇒ New profile
+Çocuk profili ⇒ Kids profile
+Çocuk ⇒ Kids
+çocuk ⇒ kids
+Bir profil seçin ⇒ Choose a profile
+Kim izliyor? ⇒ Who's watching?
+Açılışta "Kim izliyor?" sorulsun ⇒ Ask "Who's watching?" at startup
+Seçtiğin avatar profil seçiminde ve menüde görünür. ⇒ Your avatar appears on the profile screen and in the menu.
+Her profilin kendi izleme geçmişi, favorileri, listesi ve varsayılan ses ve altyazı dili var. Liste ve kategori düzeni ortak. ⇒ Each profile has its own watch history, favorites, list and default audio and subtitle language. The list and category layout are shared.
+Önce bir ad yaz ⇒ Enter a name first
+için avatar ⇒ avatar for
+Merhaba, ⇒ Hello,
+Ben ⇒ Me
+Evet ⇒ Yes
+Hayır ⇒ No
+Tamam ⇒ OK
+Onayla ⇒ Confirm
+Vazgeç ⇒ Cancel
+Kapat ⇒ Close
+Kaydet ⇒ Save
+Sil ⇒ Delete
+Temizle ⇒ Clear
+Sıfırla ⇒ Reset
+Yenile ⇒ Refresh
+Düzelt ⇒ Fix
+Doldur ⇒ Fill
+Durdur ⇒ Stop
+Oynat ⇒ Play
+Seç ⇒ Select
+İzle ⇒ Watch
+Devam ⇒ Continue
+Devam et ⇒ Continue
+Devam et · ⇒ Continue ·
+Baştan izle ⇒ Watch from start
+İzlemeye devam et ⇒ Continue watching
+İzlemeye devam et · ⇒ Continue watching ·
+Devam ettiklerim ⇒ Continue watching
+Kaldığın yerden devam ⇒ Resume where you left off
+noktasında kalmıştın. ⇒ You stopped here.
+Yarım kaldı, ⇒ Unfinished,
+Başladı ⇒ Started
+Bitti ⇒ Ended
+Bitiş ⇒ End
+Bitirilen diziler ⇒ Finished series
+İzlendi ⇒ Watched
+İzledim ⇒ Watched
+İzledim · kaldır ⇒ Watched · remove
+İzlendi olarak işaretlendi ⇒ Marked as watched
+İzlendi işareti kaldırıldı ⇒ Watched mark removed
+İzlendi işaretini kaldır ⇒ Remove watched mark
+Önceki bölümler de işaretlendi. ⇒ Earlier episodes were marked too.
+Sonraki bölümlerin işareti de kalktı. ⇒ Marks on later episodes were removed too.
+İzlenen filmler ⇒ Watched movies
+Yeni eklenenler ⇒ Recently added
+Yeni eklenenleri getir › ⇒ Load recently added ›
+Yeni eklenenler hesaplandı ⇒ Recently added calculated
+Öne çıkan dizi ⇒ Featured series
+Öne çıkan film ⇒ Featured movie
+Senin için öneriler ⇒ Recommended for you
+Tümü ⇒ All
+Tümü ( ⇒ All (
+Tümünü gör ⇒ See all
+Daha fazla bölüm ⇒ More episodes
+Diğer ⇒ Other
+Dizi ⇒ Series
+Film ⇒ Movie
+Dizi kategorileri ⇒ Series categories
+Film kategorileri ⇒ Movie categories
+Kanal kategorileri ⇒ Channel categories
+Kategoriler ⇒ Categories
+Kategori ⇒ Category
+Kategoriler yükleniyor ⇒ Loading categories
+Kategorileri düzenle ⇒ Edit categories
+Kanallar ⇒ Channels
+Kanal ⇒ Channel
+Kanallarda ara ⇒ Search channels
+Kanalından ⇒ from channel
+Kanal ayarları ⇒ Channel settings
+Tüm kanallar ⇒ All channels
+Favoriler ⇒ Favorites
+Favoriler ve tüm kanallar ⇒ Favorites and all channels
+Favori kanal ⇒ Favorite channel
+Favori değil ⇒ Not a favorite
+Favorilerde ⇒ In favorites
+Favorilere ekle ⇒ Add to favorites
+Favorilere eklendi ⇒ Added to favorites
+Favorilerden çıkar ⇒ Remove from favorites
+Favorilerden çıkarıldı ⇒ Removed from favorites
+Listem ⇒ My list
+Listemde ⇒ In my list
+Listeme ekle ⇒ Add to my list
+Listede · ⇒ In list ·
+Listeyi değiştir ⇒ Change playlist
+Listeyi yenile ⇒ Refresh playlist
+Liste düzenleniyor ⇒ Organizing playlist
+Liste indiriliyor ⇒ Downloading playlist
+Liste aramaya hazırlanıyor. Büyük listelerde bu ilk seferde biraz sürebilir. ⇒ Preparing the playlist for search. This can take a while the first time for large playlists.
+Liste çok uzun sürede indi, tekrar dene ⇒ The playlist took too long to download, try again
+Liste indirilemedi (HTTP ⇒ Playlist could not be downloaded (HTTP
+Listeye ulaşılamadı. Linki kontrol et. ⇒ Could not reach the playlist. Check the link.
+Bilgiler telefondan geldi, liste yükleniyor. ⇒ Details received from your phone, loading playlist.
+Giriş yap ⇒ Sign in
+Giriş yapılıyor… ⇒ Signing in…
+Giriş yapılamadı. ⇒ Could not sign in.
+Giriş başarısız: ⇒ Sign-in failed:
+Çıkış yap ⇒ Sign out
+Kullanıcı adı ⇒ Username
+Şifre ⇒ Password
+Kullanıcı adı veya şifre hatalı ⇒ Wrong username or password
+Kullanıcı adı ya da şifre yanlış. ⇒ Wrong username or password.
+Kullanıcı adı en az 2, şifre en az 6 karakter olmalı. ⇒ Username must be at least 2 and password at least 6 characters.
+Bilgileri kontrol edip tekrar giriş yap. ⇒ Check your details and sign in again.
+Telefonla giriş ⇒ Sign in with phone
+Telefondan giriş geldi, bağlanıyor… ⇒ Sign-in received from your phone, connecting…
+Telefondan gelen bilgi okunamadı, tekrar dene. ⇒ Could not read the details from your phone, try again.
+Eşleştirme şu an kullanılamıyor. Bilgilerini soldan girebilirsin. ⇒ Pairing is unavailable right now. You can enter your details on the left.
+Telefonla giriş şu an kullanılamıyor. Soldan girebilirsin. ⇒ Phone sign-in is unavailable right now. You can sign in on the left.
+Kod alınıyor… ⇒ Getting code…
+Kod alınamadı, tekrar deneniyor… ⇒ Could not get a code, retrying…
+Kodun süresi doldu, yenisi alınıyor… ⇒ The code expired, getting a new one…
+Televizyon kodu ⇒ TV code
+Cihaz kodu: ⇒ Device code:
+Kamera okumazsa ⇒ If the camera can't read it
+Bu adresi dene ⇒ Try this address
+adresine gir, bu kodu yaz. ⇒ go to this address and enter this code.
+adresine gir, bu kodu yaz: ⇒ go to this address and enter this code:
+adresine girip televizyon kodunu yaz. ⇒ go to this address and enter the TV code.
+Bağlanamadı, tekrar dene. ⇒ Could not connect, try again.
+IPTV hesabının şifresini gir (listeyi eklerken kullandığın şifre). Doğruysa PIN sıfırlanır ve yenisini belirlersin. ⇒ Enter your IPTV account password (the one you used when adding the playlist). If correct, the PIN is reset and you can set a new one.
+PIN değiştirildi ⇒ PIN changed
+PIN hatalı, tekrar dene ⇒ Wrong PIN, try again
+PIN kodunu değiştir ⇒ Change PIN
+PIN'i sıfırla ⇒ Reset PIN
+Ebeveyn kilidi ⇒ Parental lock
+Açık: yetişkin kategoriler ⇒ On: adult categories
+Gizlediğin kategoriler listede, aramada ve kanal geçişinde görünmez. Yetişkin kategoriler otomatik algılanır ve PIN ile korunur. ⇒ Categories you hide won't appear in lists, search or channel switching. Adult categories are detected automatically and protected with a PIN.
+Gizle ⇒ Hide
+Gizli ⇒ Hidden
+Göster ⇒ Show
+Görünür ⇒ Visible
+Yetişkin ⇒ Adult
+yetişkin ⇒ adult
+Varsayılan ses ⇒ Default audio
+Varsayılan altyazı ⇒ Default subtitle
+Türkçe dublaj ⇒ Turkish dub
+Orijinal dil ⇒ Original language
+Oynatıcı tamponu ⇒ Player buffer
+Dengeli ⇒ Balanced
+Güçlü, takılmaya karşı ⇒ Strong, anti-stutter
+Hızlı kanal geçişi ⇒ Fast channel switching
+Açılışta ⇒ At startup
+Son izlenen kanal ⇒ Last watched channel
+Kanal önizleme (2 bağlantı hakkı gerekir) ⇒ Channel preview (needs 2 connections)
+Kanal ve kategori adlarını temizle ⇒ Clean up channel and category names
+Saat ⇒ Clock
+Rehber saat düzeltmesi ⇒ Guide time correction
+Yok ⇒ None
+saat ⇒ h
+Ambient: boşta kalınca aç ⇒ Ambient: start when idle
+5 dakika sonra ⇒ After 5 minutes
+10 dakika sonra ⇒ After 10 minutes
+Yumuşak kaydırma ⇒ Smooth scrolling
+Açılış sesi ⇒ Startup sound
+Hata raporlarını gönder ⇒ Send error reports
+Açık ⇒ On
+Kapalı ⇒ Off
+Takımımın maçı başlarken haber ver ⇒ Notify me when my team's match starts
+Altyazı çevirisi (DeepL) ⇒ Subtitle translation (DeepL)
+Dil ⇒ Language
+Otomatik ⇒ Automatic
+Sorun bildirmek için › ⇒ Report a problem ›
+Bir sorun olduğunda bu ekranın fotoğrafını göndermen yeterli. Sürüm ⇒ If something goes wrong, just send a photo of this screen. Version
+Son hatalar ⇒ Recent errors
+Son güncelleme ⇒ Last update
+Güncelleme ⇒ Update
+Güncelleniyor… ⇒ Updating…
+Yeni sürüm yükleniyor. ⇒ Loading the new version.
+Yeni sürüme geçiliyor: ⇒ Switching to the new version:
+Depolama temizlendi ⇒ Storage cleared
+Aboneliğimi yenile ⇒ Renew my subscription
+Aboneliğini uzat ⇒ Extend your subscription
+Aboneliğin yarın bitiyor ⇒ Your subscription ends tomorrow
+Aboneliğinin süresi doldu ⇒ Your subscription has expired
+Aboneliğin uzatıldı ⇒ Your subscription was extended
+Abonelik uzatıldı ⇒ Subscription extended
+Abonelik bitiş tarihi bilinmiyor. ⇒ Subscription end date unknown.
+Uzat ⇒ Extend
+RAGNAR · 1 yıllık ⇒ RAGNAR · 1 year
+Uzatırsan aboneliğine 1 yıl eklenir. ⇒ Extending adds 1 year to your subscription.
+· Uzatırsan kalan sürenin üstüne 1 yıl eklenir ⇒ · Extending adds 1 year on top of the remaining time
+İzlemeye devam etmek için aboneliğini 1 yıl uzat. ⇒ Extend your subscription by 1 year to keep watching.
+Sitede gördüğün kodun bu ekrandaki kodla aynı olduğundan emin ol. Ödeme tamamlanınca bu ekran kendiliğinden kapanır. ⇒ Make sure the code you see on the website matches the code on this screen. This screen closes by itself once payment is complete.
+boyunca geçerli. Kod değişirse sitede yeni kodu gir. ⇒ is valid for. If the code changes, enter the new code on the website.
+Ödeme henüz görünmüyor. Ödeme bittiyse birkaç saniye sonra tekrar dene. ⇒ Payment not visible yet. If you have paid, try again in a few seconds.
+Ödeme sistemi şu an kullanılamıyor. ⇒ The payment system is unavailable right now.
+bas. 30 saniye bekleniyor… ⇒ press. Waiting 30 seconds…
+Yeni bitiş: ⇒ New end date:
+Ara: dizi, film, kanal ⇒ Search: series, movie, channel
+Aranıyor… ⇒ Searching…
+Sonuç ⇒ Result
+Sonuç bulunamadı ⇒ No results found
+Bunu mu aradın? ⇒ Did you mean this?
+Bu listede bu numara yok ⇒ This number isn't in your playlist
+Radyo ara ⇒ Search radio
+Canlı radyo ⇒ Live radio
+İnternet radyoları ⇒ Internet radio
+Canlı · tam ekran ⇒ Live · full screen
+Işıkla radyo ⇒ Radio with lights
+Işıkla radyo bitti ⇒ Radio with lights ended
+Radyo sesi kesildi, yeniden başlatılıyor ⇒ Radio audio dropped, restarting
+Ülkelere göre canlı radyolar. Sağlayıcında radyo varsa onlar, yoksa ücretsiz internet radyoları (Radio Browser) listelenir. ⇒ Live radio by country. If your provider has radio channels they are listed, otherwise free internet radio stations (Radio Browser).
+Spor ⇒ Sports
+Haber ve sohbet ⇒ News and talk
+Caz ⇒ Jazz
+Dans ⇒ Dance
+Klasik ⇒ Classical
+Türkü ve halk ⇒ Turkish folk
+Arabesk ⇒ Arabesk
+Dini ⇒ Religious
+Nostalji ⇒ Nostalgia
+Balkanlar ⇒ Balkans
+Rock ⇒ Rock
+Pop ⇒ Pop
+Rap ⇒ Rap
+Şimdi canlı ⇒ Live now
+Şu an: ⇒ Now:
+Sıradaki ⇒ Next
+Sıradaki bölüm ⇒ Next episode
+· Sıradaki bölüm ⇒ · Next episode
+Sıradaki bölüm: S ⇒ Next episode: S
+Son bölüm ⇒ Last episode
+İlk bölüm ⇒ First episode
+Bölüm ⇒ Episode
+· Bölüm ⇒ · Episode
+. Bölüm ⇒ . Episode
+Bölümler ⇒ Episodes
+Bölümler yüklenmedi ⇒ Episodes did not load
+Sezon ⇒ Season
+. Sezon ⇒ . Season
+Ayrıntılar ⇒ Details
+Yönetmen: ⇒ Director:
+Oyuncu kadrosu: ⇒ Cast:
+TV rehberi ⇒ TV guide
+Rehber saatleri ⇒ Guide times
+Program bilgisi yok ⇒ No programme info
+Program bilgisi yükleniyor… ⇒ Loading programme info…
+Rehber saat kayması fark edildi ⇒ Guide time offset detected
+Bugün ⇒ Today
+Yarın ⇒ Tomorrow
+Yukarı ⇒ Up
+Alt ⇒ Bottom
+Üst ⇒ Top
+üstte ⇒ at top
+Ses ⇒ Audio
+Altyazı ⇒ Subtitles
+altyazı ⇒ subtitles
+Ses ve altyazı ⇒ Audio and subtitles
+Altyazı dilleri: ⇒ Subtitle languages:
+Altyazı dilleri dosyadan okundu ⇒ Subtitle languages read from the file
+altyazı dilleri tanınıyor ⇒ subtitle languages detected
+Altyazı DeepL ile çevrildi ⇒ Subtitles translated with DeepL
+Altyazı aranamadı: ⇒ Could not search subtitles:
+Altyazı dosyası indirilemedi ⇒ Subtitle file could not be downloaded
+Altyazı dosyası okunamadı ⇒ Subtitle file could not be read
+Altyazı indirilemedi: ⇒ Subtitle could not be downloaded:
+altyazı (internet) ⇒ subtitles (online)
+altyazı (makine çevirisi) ⇒ subtitles (machine translation)
+altyazı ara ⇒ search subtitles
+altyazı internetten eklendi ⇒ subtitles added from the internet
+altyazı kapalı ⇒ subtitles off
+altyazı parçası yok ⇒ no subtitle track
+MP4 altyazı parçası yok ⇒ No MP4 subtitle track
+İnternetten altyazı ⇒ Subtitles from the internet
+İnternette altyazı arandı ⇒ Searched the internet for subtitles
+İnternette altyazı yok ⇒ No subtitles online
+İnternetten · 1080p ve üstü ⇒ Online · 1080p and above
+İngilizce yedek altyazı bulundu ⇒ English fallback subtitles found
+İkinci altyazı ⇒ Second subtitle
+İkinci altyazı: ⇒ Second subtitle:
+İkinci altyazı açıldı ⇒ Second subtitle on
+İkinci altyazı kapalı ⇒ Second subtitle off
+İkinci altyazı açılamadı ⇒ Could not open the second subtitle
+İkinci altyazı birinciyle eşitlendi ⇒ Second subtitle synced to the first
+İkinci altyazı birinciyle eşitlendi ( ⇒ Second subtitle synced to the first (
+İkinci altyazı eşitlenemedi ⇒ Could not sync the second subtitle
+İkinci altyazı otomatik eşitlenemedi, elle ayarla ⇒ Could not sync the second subtitle automatically, adjust it manually
+İkinci altyazı dosyası seçildi ⇒ Second subtitle file selected
+İkinci altyazı ekranda görünürken tekrar dene. ⇒ Try again while the second subtitle is on screen.
+ikinci altyazı bulunamadı ⇒ second subtitle not found
+Birinciyle eşitle ⇒ Sync to the first
+İki altyazı birlikte: ikinci altyazı internetten gelir, sarı renkte birincinin hemen üstünde durur. Seçim bu dizi ya da film için hatırlanır. ⇒ Two subtitles together: the second comes from the internet, appears in yellow just above the first. Your choice is remembered for this series or movie.
+Bilinmeyen dil ⇒ Unknown language
+Orijinal dil ⇒ Original language
+Yayında tek ses var ⇒ Only one audio track in this stream
+Yayının kendi dilinde konuşmanın birebir dökümü olan dosyalar öne alınır. ⇒ Files that are an exact transcript of the speech in the video's own language are listed first.
+Altyazı sayısı tutmadı ⇒ Subtitle count didn't match
+Türkçe ⇒ Turkish
+İngilizce ⇒ English
+Almanca ⇒ German
+Fransızca ⇒ French
+İspanyolca ⇒ Spanish
+İtalyanca ⇒ Italian
+Rusça ⇒ Russian
+Arapça ⇒ Arabic
+Korece ⇒ Korean
+Japonca ⇒ Japanese
+Kürtçe ⇒ Kurdish
+İsveççe ⇒ Swedish
+Kapalı ⇒ Off
+Çevriliyor… ⇒ Translating…
+Çevriliyor… % ⇒ Translating… %
+Çeviri yapılamadı: ⇒ Could not translate:
+Türkçeye çevir ⇒ Translate to Turkish
+İngilizceyi Türkçeye çevir ⇒ Translate English to Turkish
+İngilizce altyazı Türkçeye çevriliyor… ⇒ Translating English subtitles to Turkish…
+İngilizce altyazıyı makine çevirisiyle Türkçeye çevirmek için önce DeepL anahtarını bağla. ⇒ Connect your DeepL key first to machine-translate English subtitles to Turkish.
+Şu an DeepL makine çevirisi gösteriliyor. Bu dizinin sonraki bölümlerinde kendiliğinden çevrilir. ⇒ DeepL machine translation is showing. It will be translated automatically for the next episodes of this series.
+İngilizce altyazı DeepL ile Türkçeye çevrilir; bölüm başına birkaç saniye sürer. ⇒ English subtitles are translated to Turkish with DeepL; it takes a few seconds per episode.
+DeepL anahtarını bağla ⇒ Connect DeepL key
+DeepL makine çevirisi ⇒ DeepL machine translation
+Türkçe çeviri hazır (makine çevirisi) ⇒ Turkish translation ready (machine translation)
+Türkçe çeviri yüklendi ⇒ Turkish translation loaded
+Bağlı ⇒ Connected
+Bağlı değil ⇒ Not connected
+Bağlı değil · bağla › ⇒ Not connected · connect ›
+Bağlı · anahtarı değiştir › ⇒ Connected · change key ›
+Bu ay kalan çeviri hakkı: ⇒ Translation quota left this month:
+Bu ayki DeepL çeviri hakkı doldu ⇒ This month's DeepL translation quota is used up
+karakter. Altyazı panelinde "İngilizceyi Türkçeye çevir" seçeneği çıkacak. ⇒ characters. A "Translate English to Turkish" option will appear in the subtitle panel.
+Anahtar deneniyor… ⇒ Trying key…
+Kabuk: ⇒ Shell:
+Jeneriği atla ⇒ Skip intro
+Özeti atla ⇒ Skip recap
+Atla ⇒ Skip
+Sonraki bölüm ⇒ Next episode
+Önizleme açılamadı ⇒ Preview could not be opened
+Önizleme başlatıldı ⇒ Preview started
+OK ile tam ekran izle ⇒ Press OK to watch full screen
+Tam ekranda tekrar denenecek. ⇒ Will retry in full screen.
+Tam · ⇒ Full ·
+Yükleniyor ⇒ Loading
+Yükleniyor… ⇒ Loading…
+yükleniyor… ⇒ loading…
+Yüklenemedi ⇒ Failed to load
+Arabelleğe alınıyor ⇒ Buffering
+Sunucuya bağlanılıyor ⇒ Connecting to server
+Yeniden bağlanılıyor ⇒ Reconnecting
+Bağlantı koptu, yeniden bağlanılıyor ( ⇒ Connection lost, reconnecting (
+Kopan yayın geri geldi: ⇒ Stream restored:
+Yayın takıldı ( ⇒ Stream stalled (
+Yayın takıldı ve yeniden bağlanılamadı. Biraz sonra tekrar dene. ⇒ The stream stalled and could not reconnect. Try again in a moment.
+Yayın kapatıldı. ⇒ Stream closed.
+Diğer yayın biçimi deneniyor ⇒ Trying another stream format
+Tekrar dene ⇒ Try again
+Biraz sonra tekrar dene. ⇒ Try again in a moment.
+Canlı yayın hatası ( ⇒ Live stream error (
+Canlı yayın hatası ⇒ Live stream error
+Bu kanalda arşiv yok ⇒ No archive on this channel
+Bu kanalda geri sarma yok ⇒ No rewind on this channel
+Bu içerikte sarma yok ⇒ Seeking isn't available for this content
+Arşivden oynatılıyor ⇒ Playing from archive
+geçmiş: arşivden izle ⇒ past: watch from archive
+gelecek: hatırlat ⇒ upcoming: remind me
+Hatırlatıcı kuruldu ⇒ Reminder set
+Hatırlatıcı kaldırıldı ⇒ Reminder removed
+Sağlayıcının sunucusu şu an yanıt vermiyor ⇒ The provider's server isn't responding right now
+Sunucu bu içeriği şu an açamadı. İnternet bağlantını kontrol edip tekrar deneyebilirsin. (Kod: ⇒ The server could not open this content right now. Check your internet connection and try again. (Code:
+şu an açılamıyor. Kanal yayında olmayabilir ya da sunucu yoğun olabilir. (Kod: ⇒ can't be opened right now. The channel may be off air or the server may be busy. (Code:
+Sunucu hata verdi (HTTP ⇒ Server error (HTTP
+Sunucu isteği reddetti: HTTP ⇒ The server rejected the request: HTTP
+Sunucu zamanında yanıt vermedi ⇒ The server did not respond in time
+Sunucu şu an istekleri reddediyor. Yarım dakika bekleyip tekrar dene. ⇒ The server is rejecting requests right now. Wait half a minute and try again.
+Sunucudan geçersiz yanıt geldi ⇒ Invalid response from the server
+Sunucuya ulaşılamadı, biraz sonra tekrar dene. ⇒ Could not reach the server, try again shortly.
+Sunucuya ulaşılamadı. Adresi ve internet bağlantını kontrol et. ⇒ Could not reach the server. Check the address and your internet connection.
+Açılışta sağlayıcıya bağlanılamadı ⇒ Could not connect to the provider at startup
+İnternet bağlantısı yok ⇒ No internet connection
+Wi-Fi ya da kablo bağlantını kontrol et. Bağlantı gelince uygulama kaldığı yerden devam eder. ⇒ Check your Wi-Fi or cable connection. The app continues where it left off once you're back online.
+Bağlantı geri geldi ⇒ Connection restored
+Bu bölümün ⇒ This episode's
+Bu filmin ⇒ This movie's
+dosyası sağlayıcıda boş ya da bozuk ⇒ file is empty or corrupted at your provider
+Bu bölümün dosyası sağlayıcıda boş ya da bozuk. Sağlayıcına bildir. ⇒ This episode's file is empty or corrupted at your provider. Tell your provider.
+Bu filmin dosyası sağlayıcıda boş ya da bozuk. Sağlayıcına bildir. ⇒ This movie's file is empty or corrupted at your provider. Tell your provider.
+Film/dizi açılamadı: ⇒ Could not open movie/series:
+Başka dosya dene ( ⇒ Try another file (
+dosya okunamadı ⇒ file could not be read
+dosya ⇒ file
+. dosya ⇒ . file
+bilinmeyen hata ⇒ unknown error
+zaman aşımı ⇒ timed out
+ağ hatası ⇒ network error
+yanıt yok ⇒ no response
+Bu bölüm için jenerik bilgisi yok ⇒ No intro info for this episode
+Jenerik bilgisi bulundu ⇒ Intro info found
+Önizleme ⇒ Preview
+Geri ⇒ Back
+Sahneye git ⇒ Go to scene
+Takılma ⇒ Stutter
+Kutu ⇒ Box
+Sığdır ⇒ Fit
+Kırp ⇒ Crop
+Uzaklaştırma ⇒ Zoom out
+Renk ⇒ Colour
+Görüntü ⇒ Picture
+görüntü ⇒ picture
+Konum ⇒ Position
+Boyut ⇒ Size
+Küçük ⇒ Small
+Orta ⇒ Medium
+Büyük ⇒ Large
+Yarı saydam ⇒ Translucent
+Arka plan ⇒ Background
+Sarı ⇒ Yellow
+Beyaz ⇒ White
+Ambient açıldı ⇒ Ambient started
+Ambient görseli yüklenemedi ⇒ Could not load ambient image
+Tablolar ⇒ Paintings
+Afişler ⇒ Posters
+Bebek uyutma ⇒ Baby sleep
+Bebek uyutma: Hue %20 kırmızı ⇒ Baby sleep: Hue 20% red
+Bebek uyutmadan önceki ışıklara döner. ⇒ Lights return to how they were before baby sleep.
+Hue ışıkları ⇒ Hue lights
+Hue köprüsünü bağla ⇒ Connect Hue bridge
+Hue köprüsü bağlandı ⇒ Hue bridge connected
+Hue köprüsü bağlandı. Şimdi odanı seç. ⇒ Hue bridge connected. Now choose your room.
+Köprü aranıyor… ⇒ Searching for bridge…
+Köprü bulundu: ⇒ Bridge found:
+Şimdi köprünün üstündeki ⇒ Now press the
+yuvarlak düğmeye ⇒ round button
+Köprü otomatik bulunamadı. Köprünün IP adresini yaz (Hue uygulamasında Ayarlar → Köprüler → köprünün adı altında görünür). ⇒ Bridge not found automatically. Enter the bridge's IP address (shown in the Hue app under Settings → Bridges → your bridge).
+Düğmeye basılmadı ya da köprüye ulaşılamadı. Geri dönüp tekrar deneyebilirsin. ⇒ The button wasn't pressed or the bridge couldn't be reached. Go back and try again.
+Geçerli bir IP adresi yaz ⇒ Enter a valid IP address
+Köprüye ulaşılamıyor ( ⇒ Can't reach the bridge (
+Oda ⇒ Room
+Önce oda seç ⇒ Choose a room first
+Odadaki lambalar kapalı ya da köprüye ulaşılamadı ⇒ The room's lights are off or the bridge couldn't be reached
+Önce Hue bağlantısını kur ⇒ Set up the Hue connection first
+Hue ışıkları bağlı değil. Önce bağlamak ister misin? ⇒ Hue lights aren't connected. Connect them now?
+Hue ışıkları %20 parlaklıkta kırmızıya ayarlansın mı? ⇒ Set the Hue lights to red at 20% brightness?
+Evet, kırmızı yap ⇒ Yes, make it red
+Işıklar eski hâline dönsün mü? ⇒ Restore the lights to how they were?
+Otomatik ışık ⇒ Automatic lighting
+Film ve dizide ışık seviyesi ⇒ Light level for movies and series
+Duraklatınca ⇒ When paused
+Değişmesin ⇒ Don't change
+Canlı TV'de de kıs ⇒ Dim for live TV too
+Ne zaman ⇒ When
+Her zaman ⇒ Always
+Sadece akşamları ⇒ Evenings only
+Akşam başlangıcı ⇒ Evening starts
+Her film ve bölümden önce sor ⇒ Ask before every movie and episode
+Şimdi dene ⇒ Try now
+5 saniye kıs, sonra geri getir › ⇒ Dim for 5 seconds, then restore ›
+Sinema ışığı (ayrıntı sayfasında afişin rengi) ⇒ Cinema light (poster colour on the details page)
+Bağlantıyı kaldır ⇒ Remove connection
+Emin misin? Tekrar bas ⇒ Are you sure? Press again
+Film ve dizi başlayınca seçtiğin odanın ışıkları yavaşça kısılır. ⇒ When a movie or series starts, the lights in your chosen room dim slowly.
+Hue: ışıklar kısıldı ⇒ Hue: lights dimmed
+Hue: ışıklar eski hâline döndü ⇒ Hue: lights restored
+Hue: ışıklar kendi renginde kısıldı ⇒ Hue: lights dimmed in their own colour
+Beyaz gürültü ⇒ White noise
+Uyku zamanlayıcısı ⇒ Sleep timer
+Dünya şehirleri ⇒ World cities
+Şehir kameraları ⇒ City cameras
+Yenilenemedi: ⇒ Could not refresh:
+Hata raporları ⇒ Error reports
+Son hatalar ⇒ Recent errors
+Önceki açılışta hata ⇒ Error at the previous startup
+Uygulama açıldı ⇒ App started
+TV bellek uyarısı verdi, önbellekler boşaltıldı ⇒ TV low-memory warning, caches cleared
+Sanat görselleri açılamadı, düzen atlandı ⇒ Art images could not be opened, layout skipped
+Chicago Sanat Enstitüsü · kamu malı ⇒ Art Institute of Chicago · public domain
+Ermitaj Müzesi · kamu malı ⇒ Hermitage Museum · public domain
+▲ ▼ şehir, ◀ ▶ afiş ve tablolar ⇒ ▲ ▼ city, ◀ ▶ posters and paintings
+◀ ▶ kamera, ▲ ▼ şehir ⇒ ◀ ▶ camera, ▲ ▼ city
+Şömine, doğa, akvaryum gibi arka plan yayınları, ya da TV'yi saat, hava durumu, takvim ve sanat eserleriyle dekoratif bir ekrana çeviren RAGNAR Ambient. ⇒ Background streams like fireplace, nature and aquarium, or RAGNAR Ambient, which turns the TV into a decorative display with clock, weather, calendar and artwork.
+Tahmin ligi ⇒ Prediction league
+Stadyuma giriş ⇒ Stadium entrance
+Takım ⇒ Team
+Takımlarım ⇒ My teams
+Takımını seç ⇒ Choose your team
+Maç ⇒ Match
+Maçlar ⇒ Matches
+Gelecek maçlar ⇒ Upcoming matches
+Canlı maç bulundu ⇒ Live match found
+Hata ⇒ Error
+Yetişkin kategoriler ⇒ Adult categories
+Yeniden dene ⇒ Retry
+Değişiklikler kaydedildi ⇒ Changes saved
+Yok ⇒ None
+Seçimlerin bu ⇒ Your choices on this
+dk kaldı ⇒ min left
+dk önce ⇒ min ago
+sa önce ⇒ h ago
+gün önce ⇒ days ago
+gün kaldı. ⇒ days left.
+gün kaldı ⇒ days left
+saniye › ⇒ seconds ›
+saniye sonra otomatik başlayacak ⇒ seconds until it starts automatically
+saniye sonra kendiliğinden tekrar denenecek. ⇒ seconds until it retries automatically.
+sn içinde başlıyor ⇒ s until it starts
+son 7 gün ⇒ last 7 days
+son 7 gün · ⇒ last 7 days ·
+son 7 gün · yükleniyor… ⇒ last 7 days · loading…
+· son 5 ⇒ · last 5
+tam · ⇒ full ·
+henüz ölçüm yok ⇒ no measurements yet
+arabellek 10 sn sürdü ⇒ buffering took 10 s
+canlı ⇒ live
+● Canlı ⇒ ● Live
+CANLI · ⇒ LIVE ·
+güncel ⇒ current
+hazır ⇒ ready
+Hazır ⇒ Ready
+açık ⇒ on
+kapalı ⇒ off
+süre doldu ⇒ expired
+kayıt ⇒ recording
+menü ⇒ menu
+cümle ⇒ sentence
+bölüm ⇒ episode
+ya da ⇒ or
+ve İngilizce ⇒ and English
+Defterim · ⇒ My notebook ·
+Deftere eklendi ⇒ Added to notebook
+Deftere cümle eklendi ⇒ Sentence added to notebook
+Bu cümle zaten defterde ⇒ This sentence is already in the notebook
+Kaydedilecek cümle yok ⇒ No sentence to save
+Aboneliğin uzatıldı ⇒ Your subscription was extended
+Abonelik süresi dolmuş, ödeme ekranı açıldı ⇒ Subscription expired, payment screen opened
+Abonelik yenileme ekranı açıldı ⇒ Subscription renewal screen opened
+Abonelik ekranı (süre doldu) ⇒ Subscription screen (expired)
+Abonelik aktif değil ( ⇒ Subscription isn't active (
+Bu adla bir sonuç yok. Farklı bir kelime dene. ⇒ No results for that name. Try a different word.
+Bu içerik için bulunamadı. ⇒ Not found for this content.
+Bu kategoride içerik yok. ⇒ No content in this category.
+Bu listede içerik yok. ⇒ No content in this playlist.
+Bu sezonda bölüm yok. ⇒ No episodes in this season.
+Bu ülke için radyo bulunamadı ya da internet radyo servisine ulaşılamadı. ⇒ No radio found for this country, or the internet radio service couldn't be reached.
+Listende ambiyans kanalı bulunamadı. ⇒ No ambience channel found in your playlist.
+Listende radyo yayını bulunamadı. ⇒ No radio stream found in your playlist.
+Son aramaları temizle ⇒ Clear recent searches
+PIN ile aç ⇒ Unlock with PIN
+İstemiyorum ⇒ No thanks
+Evet, eski hâline dönsün ⇒ Yes, restore
+Hayır, kırmızı kalsın ⇒ No, keep it red
+Akış türü ⇒ Stream type
+Bağlantı: ⇒ Connection:
+Şehir ⇒ City
+Geçersiz ⇒ Invalid
+Kayıtlı hata yok. ⇒ No errors logged.
+Boşluk ⇒ Space
+BÜYÜK HARF ⇒ CAPS
+Örnek: 192.168.1.20 ⇒ Example: 192.168.1.20
+Bilgi alınamadı › ⇒ Couldn't get info ›
+İndirme bağlantısı alınamadı ⇒ Couldn't get the download link
+RAGNAR ABONELİĞİ ⇒ RAGNAR SUBSCRIPTION
+Ödedim, kontrol et ⇒ I've paid, check
+Sadece ekranı karart ⇒ Dim screen only
+Hayır, sadece ekranı karart ⇒ No, just dim the screen
+Uygulamadan çık ⇒ Exit app
+Kaldır ⇒ Remove
+Gösterilen ⇒ Shown
+Son sonuçlar ⇒ Recent results
+(erken gösteriliyor) ⇒ (showing early)
+(işitme engelli) ⇒ (hard of hearing)
+(yalnız yabancı konuşmalar) ⇒ (foreign speech only)
+M3U listesi ⇒ M3U playlist
+Xtream hesabı ⇒ Xtream account
+Sürüm ⇒ Version
+(güncel) ⇒ (up to date)
+filmler ⇒ movies
+diziler ⇒ series
+kanallar ⇒ channels
+Bu listede film veya dizi bulunamadı. Sol menüden Canlı TV'ye geçebilirsin. ⇒ No movies or series in this playlist. You can switch to Live TV from the left menu.
+Filmlerde ara ⇒ Search movies
+Dizilerde ara ⇒ Search series
+Soldaki klavyeyle yazmaya başla; sonuçlar yazdıkça gelir. ⇒ Start typing with the keyboard on the left; results appear as you type.
+Film ya da dizi başlayınca seçtiğin odanın ışıkları yavaşça kısılır; duraklatınca biraz açılır, çıkınca izlemeden önceki hâline döner. Kapalı lambalar açılmaz. ⇒ When a movie or series starts, the lights in your chosen room dim slowly; they brighten a little when paused and return to how they were when you leave. Lamps that are off are not turned on.
+Kategori yok. ⇒ No categories.
+Almanya ⇒ Germany
+İngiltere ⇒ United Kingdom
+ABD ⇒ USA
+Fransa ⇒ France
+Hollanda ⇒ Netherlands
+Avusturya ⇒ Austria
+Azerbaycan ⇒ Azerbaijan
+Kıbrıs ⇒ Cyprus
+Türkiye ⇒ Turkey
+Yunanistan ⇒ Greece
+Rusya ⇒ Russia
+Polonya ⇒ Poland
+Romanya ⇒ Romania
+Bulgaristan ⇒ Bulgaria
+Arnavutluk ⇒ Albania
+Bosna ⇒ Bosnia
+Sırbistan ⇒ Serbia
+Hırvatistan ⇒ Croatia
+İsveç ⇒ Sweden
+Danimarka ⇒ Denmark
+Norveç ⇒ Norway
+Portekiz ⇒ Portugal
+İran ⇒ Iran
+İspanya ⇒ Spain
+İtalya ⇒ Italy
+Belçika ⇒ Belgium
+İsviçre ⇒ Switzerland
+Kanal numarası ⇒ Channel number
+PIN kodunu gir ⇒ Enter PIN
+Yeni PIN kodu ⇒ New PIN
+Bu bölüm için jenerik bilgisi yok ⇒ No intro info for this episode
+Kaldığın yerden devam ⇒ Resume where you left off
+Hatırlatıcı kuruldu ⇒ Reminder set
+Odadaki lambalar kapalı ya da köprüye ulaşılamadı ⇒ The room's lights are off or the bridge couldn't be reached
+Sürüm ⇒ Version
+Listeni ekle ve izlemeye başla ⇒ Add your playlist and start watching
+Bilgilerini gir ⇒ Enter your details
+Bilgilerin yalnızca bu televizyonda saklanır. ⇒ Your details are stored only on this TV.
+Telefonla bağlan ⇒ Connect with your phone
+Sonraki bölüm › ⇒ Next episode ›
+Jeneriği atla › ⇒ Skip intro ›
+Diğer… ⇒ Other…
+Deftere ekle ⇒ Add to notebook
+Duraklatıldı ⇒ Paused
+Işıklar kısılsın mı? ⇒ Dim the lights?
+Hue ışıkları bu film ya da bölüm boyunca kısılır, çıkınca eski hâline döner. ⇒ Hue lights dim for this movie or episode and return to normal when you leave.
+Evet, kıs ⇒ Yes, dim
+Hayır ⇒ No
+Kaldığın yerden devam edilsin mi? ⇒ Resume where you left off?
+Baştan başla ⇒ Start over
+Şimdi izle ⇒ Watch now
+İptal ⇒ Cancel
+Oynatılamadı ⇒ Couldn't play
+Geri dön ⇒ Go back
+CH ↑↓ kanal · ↑↓ OK menü · ← → sar · Oynat/Duraklat durdurur · 0–9 numara ⇒ CH ↑↓ channel · ↑↓ OK menu · ← → seek · Play/Pause stops · 0–9 number
+Şimdi: ⇒ Now:
+Sonra: ⇒ Next:
+RAGNAR Ambient'i başlat ⇒ Start RAGNAR Ambient
+Önceki ⇒ Previous
+Rehber ⇒ Guide
+Yayın açılamadı ⇒ Couldn't open the stream
+Kanal listesi ⇒ Channel list
+PIN'i unuttum ⇒ I forgot my PIN
+Ragnar kapatılsın mı? ⇒ Close Ragnar?
+Uygulamadan çıkıp TV ana ekranına dönersin. ⇒ You will exit the app and return to the TV home screen.
+Kod ⇒ Code
+Çık ⇒ Exit
+İstatistikler ⇒ Statistics
+Kadrolar ⇒ Line-ups
+Telefonunla QR kodu okut ve açılan sayfaya DeepL hesabındaki API anahtarını yapıştır. Anahtar yalnızca bu televizyonda saklanır. ⇒ Scan the QR code with your phone and paste the API key from your DeepL account into the page that opens. The key is stored only on this TV.
+Sunucu adresi veya M3U linki ⇒ Server address or M3U link
+Kullanıcı adı (M3U için boş bırak) ⇒ Username (leave empty for M3U)
+Şifre (M3U için boş bırak) ⇒ Password (leave empty for M3U)
