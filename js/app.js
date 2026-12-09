@@ -2,7 +2,7 @@
 window.addEventListener('error',e=>{try{if(localStorage.getItem('rg-boot')!=='ok')localStorage.setItem('rg-lasterr',JSON.stringify({m:String(e.message||''),l:e.lineno,c:e.colno,f:String(e.filename||'').split('/').pop(),t:Date.now()}))}catch(x){}});
 'use strict';
 /* =========================================================
-   Ragnar IPTV - Samsung Tizen TV
+   Ragnar - Samsung Tizen TV
    ========================================================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
@@ -1524,7 +1524,7 @@ const OS={res:null,busy:false,left:null,
   else{if(id.tmdb)tries.push(Object.assign({tmdb_id:id.tmdb},base));const y=(String(it.name).match(/\((\d{4})\)/)||[])[1]||id.year;this.names(it.name).forEach(nm=>tries.push(Object.assign({query:nm,type:'movie'},base,y?{year:y}:{})))}
   for(const q of tries){const qs=this.qs(q);const j=await this.get('/subtitles?'+qs);const r0=((j&&j.data)||[]).map(d=>{const a=d.attributes||{},f=(a.files||[])[0]||{};return{fid:f.file_id,rel:a.release||f.file_name||'',dl:a.download_count||0,hi:!!a.hearing_impaired,ai:!!(a.ai_translated||a.machine_translated),tr:a.from_trusted?1:0,lang:normLang(a.language)||lang}}).filter(x=>x.fid);const r=this.rank(r0,orig);
    this.lastQ=qs;this.lastN=((j&&j.total_count)||0);if(r.length)return r}
-  /* IPTV'deki ad başka dilde olabilir (ör. İsveç dizisinin Almanca adı): başlık veritabanında arayıp bulunan yapımın kimliğiyle tekrar dene */
+  /* Kaynaktaki ad başka dilde olabilir (ör. İsveç dizisinin Almanca adı): başlık veritabanında arayıp bulunan yapımın kimliğiyle tekrar dene */
   for(const nm of this.names(it.k==='ep'?it.sname:it.name))try{const fj=await this.get('/features?'+this.qs({query:nm,type:it.k==='ep'?'tvshow':'movie'}));const F=((fj&&fj.data)||[]).slice(0,2);
    for(const f of F){const a=f.attributes||{},fid=a.feature_id||f.id;if(!fid)continue;const q=it.k==='ep'?Object.assign({parent_feature_id:fid,season_number:it.season,episode_number:it.num},base):Object.assign({id:fid},base);
     const qs=this.qs(q),j=await this.get('/subtitles?'+qs);const r=this.rank(((j&&j.data)||[]).map(d=>{const a2=d.attributes||{},fl=(a2.files||[])[0]||{};return{fid:fl.file_id,rel:a2.release||fl.file_name||'',dl:a2.download_count||0,hi:!!a2.hearing_impaired,ai:!!(a2.ai_translated||a2.machine_translated),tr:a2.from_trusted?1:0,lang:normLang(a2.language)||lang}}).filter(x=>x.fid),orig);
