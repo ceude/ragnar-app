@@ -2196,4 +2196,9 @@ setTimeout(()=>storJan(true),20000);setInterval(()=>storJan(false),30*6e4);
 try{localStorage.setItem('rg-boot','ok');if(window.RAGNAR_SOURCE==='güncel'){localStorage.removeItem('rg-bad');localStorage.setItem('rg-fail','0')}const le=localStorage.getItem('rg-lasterr');if(le){localStorage.removeItem('rg-lasterr');LOG.add('error','Önceki açılışta hata',JSON.parse(le))}
  const sl=localStorage.getItem('rg-shelllog');if(sl){localStorage.removeItem('rg-shelllog');JSON.parse(sl).forEach(x=>LOG.add('warn','Kabuk: '+x.m,{zaman:new Date(x.t).toISOString()}))}}catch(e){}
 /* abonelik: açılışta bir kez, sonra 6 saatte bir */
-setTimeout(()=>SUB.boot(),1500);setTimeout(()=>GATE.refresh(),2500);setInterval(()=>{if(!SUBP.on)SUB.refresh()},6*3600000);setInterval(()=>GATE.refresh(),6*3600000);
+setTimeout(()=>SUB.boot(),1500);setTimeout(()=>GATE.refresh(),2500);
+/* AĞ KESİLİNCE UYARI (Samsung: bağlantı koparsa açıklayıcı bir mesaj çıkmalı, gelince uygulama devam etmeli) */
+(()=>{let off=false;const net=()=>{try{if(window.webapis&&webapis.network&&webapis.network.isConnectedToGateway)return!!webapis.network.isConnectedToGateway()}catch(e){}return navigator.onLine!==false};
+ const chk=()=>{const ok=net();if(!ok&&!off){off=true;try{LOG.add('warn','Ağ bağlantısı koptu',{})}catch(e){}toast('İnternet bağlantısı yok','Wi-Fi ya da kablo bağlantını kontrol et. Bağlantı gelince uygulama kaldığı yerden devam eder.','',9000)}else if(ok&&off){off=false;$('#toast').classList.remove('on');try{osd('Bağlantı geri geldi')}catch(e){}}};
+ addEventListener('offline',chk);addEventListener('online',chk);setInterval(chk,5000)})();
+setInterval(()=>{if(!SUBP.on)SUB.refresh()},6*3600000);setInterval(()=>GATE.refresh(),6*3600000);
