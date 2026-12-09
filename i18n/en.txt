@@ -668,3 +668,4 @@ Telefonunla QR kodu okut ve açılan sayfaya DeepL hesabındaki API anahtarını
 Sunucu adresi veya M3U linki ⇒ Server address or M3U link
 Kullanıcı adı (M3U için boş bırak) ⇒ Username (leave empty for M3U)
 Şifre (M3U için boş bırak) ⇒ Password (leave empty for M3U)
+Canlı yayında ileri sarma yok ⇒ Can't skip forward in a live stream
