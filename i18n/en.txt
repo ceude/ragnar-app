@@ -142,7 +142,7 @@ adresine gir, bu kodu yaz. ⇒ go to this address and enter this code.
 adresine gir, bu kodu yaz: ⇒ go to this address and enter this code:
 adresine girip televizyon kodunu yaz. ⇒ go to this address and enter the TV code.
 Bağlanamadı, tekrar dene. ⇒ Could not connect, try again.
-IPTV hesabının şifresini gir (listeyi eklerken kullandığın şifre). Doğruysa PIN sıfırlanır ve yenisini belirlersin. ⇒ Enter your IPTV account password (the one you used when adding the playlist). If correct, the PIN is reset and you can set a new one.
+Hesabının şifresini gir (listeyi eklerken kullandığın şifre). Doğruysa PIN sıfırlanır ve yenisini belirlersin. ⇒ Enter your account password (the one you used when adding the list). If correct, the PIN is reset and you can set a new one.
 PIN değiştirildi ⇒ PIN changed
 PIN hatalı, tekrar dene ⇒ Wrong PIN, try again
 PIN kodunu değiştir ⇒ Change PIN
