@@ -680,3 +680,4 @@ Seçimlerin bu film için hatırlanır ⇒ Your choices are remembered for this 
 Varsayılan ⇒ Default
 Yayında tek ses var ⇒ Single audio track
 Uygulama ya da TV kaynaklı değil; sağlayıcına bildir. ⇒ This is not an app or TV problem; tell your provider.
+Hue: lamba eski hâline dönmedi, tekrar deneniyor ⇒ Hue: light did not return, retrying
