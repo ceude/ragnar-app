@@ -2,7 +2,7 @@
 const I18N=(()=>{
 const DICT=/*DICT*/{};
 const LW=/[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]+/g,LC=/[A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]/;
-const PAT={en:[[/(\d) sn\b/g,'$1 s'],[/\bSürüm /g,'Version '],[/(\d+) film\b/g,'$1 movies'],[/(\d+) dizi\b/g,'$1 series'],[/(\d+) kanal\b/g,'$1 channels'],[/(\d+)\. Sezon/g,'Season $1'],[/(\d+)\. Bölüm/g,'Episode $1'],[/\bSezon (\d+)/g,'Season $1'],[/\bBölüm (\d+)/g,'Episode $1'],[/(\d+) Sezon\b/g,'$1 seasons'],[/(\d+) Bölüm\b/g,'$1 episodes'],[/(\d+) dakika/g,'$1 min'],[/(\d+) gün kaldı/g,'$1 days left'],[/(\d+) dk kaldı/g,'$1 min left'],[/(\d+) gün önce/g,'$1 days ago'],[/(\d+) dk önce/g,'$1 min ago'],[/(\d+) sa önce/g,'$1 h ago'],[/(\d+) saniye/g,'$1 s'],[/Abonelik (.+) tarihine kadar, (\d+) days left\./,'Subscription valid until $1, $2 days left.']]};
+const PAT={en:[[/Şu an: /g,'Now: '],[/(\d) sn\b/g,'$1 s'],[/\bSürüm /g,'Version '],[/(\d+) film\b/g,'$1 movies'],[/(\d+) dizi\b/g,'$1 series'],[/(\d+) kanal\b/g,'$1 channels'],[/(\d+)\. Sezon/g,'Season $1'],[/(\d+)\. Bölüm/g,'Episode $1'],[/\bSezon (\d+)/g,'Season $1'],[/\bBölüm (\d+)/g,'Episode $1'],[/(\d+) Sezon\b/g,'$1 seasons'],[/(\d+) Bölüm\b/g,'$1 episodes'],[/(\d+) dakika/g,'$1 min'],[/(\d+) gün kaldı/g,'$1 days left'],[/(\d+) dk kaldı/g,'$1 min left'],[/(\d+) gün önce/g,'$1 days ago'],[/(\d+) dk önce/g,'$1 min ago'],[/(\d+) sa önce/g,'$1 h ago'],[/(\d+) saniye/g,'$1 s'],[/Abonelik (.+) tarihine kadar, (\d+) days left\./,'Subscription valid until $1, $2 days left.']]};
 const LOCS={en:'en-GB',tr:'tr-TR'};
 const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CANVAS:1,VIDEO:1,AUDIO:1};
 const ATTR=['placeholder','title','aria-label'];

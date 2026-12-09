@@ -263,7 +263,7 @@ Program bilgisi yükleniyor… ⇒ Loading programme info…
 Rehber saat kayması fark edildi ⇒ Guide time offset detected
 Bugün ⇒ Today
 Yarın ⇒ Tomorrow
-Yukarı ⇒ Up
+Yukarı ⇒ Higher
 Alt ⇒ Bottom
 Üst ⇒ Top
 üstte ⇒ at top
@@ -505,7 +505,6 @@ Yetişkin kategoriler ⇒ Adult categories
 Yeniden dene ⇒ Retry
 Değişiklikler kaydedildi ⇒ Changes saved
 Yok ⇒ None
-Seçimlerin bu ⇒ Your choices on this
 dk kaldı ⇒ min left
 dk önce ⇒ min ago
 sa önce ⇒ h ago
@@ -675,3 +674,8 @@ Altyazı zamanlaması ⇒ Subtitle timing
 + 5 sn ⇒ + 5 s
 − 0,5 sn ⇒ − 0.5 s
 + 0,5 sn ⇒ + 0.5 s
+Seçimlerin bu kanal için hatırlanır ⇒ Your choices are remembered for this channel
+Seçimlerin bu dizi için hatırlanır ⇒ Your choices are remembered for this series
+Seçimlerin bu film için hatırlanır ⇒ Your choices are remembered for this movie
+Varsayılan ⇒ Default
+Yayında tek ses var ⇒ Single audio track
