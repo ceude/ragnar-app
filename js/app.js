@@ -510,9 +510,9 @@ V.settings=()=>{const u=ACC.ui||{},ex=+u.exp_date?new Date(+u.exp_date*1000):nul
  <div class="set" data-f data-act="nav" data-v="profs">Profiller<span>${esc(PROF().name)}${PROFS.length>1?' · '+PROFS.length+' profil':''} ›</span></div>
  <div class="set" data-f data-act="cats" data-t="live">Kategorileri düzenle<span>Canlı TV, filmler, diziler ›</span></div>
  <div class="set" data-f data-act="reload">Listeyi yenile<span>Yeni eklenenleri getir ›</span></div>
- ${SET.map(([k,n,o])=>`<div class="set" data-f data-act="set" data-k="${k}">${n}<span>‹ ${o[ST[k]||0]} ›</span></div>`).join('')}
+ ${SET.filter(x=>x[0]!=='teamNote'||PRO()).map(([k,n,o])=>`<div class="set" data-f data-act="set" data-k="${k}">${n}<span>‹ ${o[ST[k]||0]} ›</span></div>`).join('')}
  <div class="set" data-f data-act="deepl">Altyazı çevirisi (DeepL)<span>${ST.deepl?'Bağlı · anahtarı değiştir ›':'Bağlı değil · bağla ›'}</span></div>
- <div class="set" data-f data-act="nav" data-v="hue">Philips Hue ışıkları<span>${ST.hue&&ST.hue.u?esc('Bağlı'+(ST.hue.gname?' · '+ST.hue.gname:'')):'Bağlı değil'} ›</span></div>
+ <div class="set" data-f data-act="nav" data-v="hue">Hue ışıkları<span>${ST.hue&&ST.hue.u?esc('Bağlı'+(ST.hue.gname?' · '+ST.hue.gname:'')):'Bağlı değil'} ›</span></div>
  <div class="set" data-f data-act="pinchg">PIN kodunu değiştir<span>›</span></div>
  <div class="set" data-f data-act="diag">Son hatalar<span>Sorun bildirmek için ›</span></div>`};
 V.who=()=>{const f=whoFeat();return`<div class="whoN"><div class="wbg" style="background:${f?artN(f.name):'#0a0d12'}">${f&&f.pic?`<img src="${esc(f.pic)}" alt="">`:''}<div class="wft">${f?`<b>${esc(f.t)}</b><small>${esc(f.s)}</small>`:''}</div></div><div class="wl"><div class="wlh"><span class="wlg">RAGNAR</span><small>Bir profil seçin</small></div><div class="wps">${PROFS.map(p=>`<div class="wp${p.id===PID?' on':''}" data-f data-act="prof" data-id="${p.id}">${av(p,'l')}<b>${esc(p.name)}${p.kid?' <small>Çocuk</small>':''}</b></div>`).join('')}</div><div class="btn sm wpm" data-f data-act="nav" data-v="profs">${IC.settings||''}Profilleri yönet</div></div></div>`};
@@ -539,7 +539,7 @@ V.pinrec=()=>{const ks=RECUP?'ABCDEFGHIJKLMNOPQRSTUVWXYZ':'abcdefghijklmnopqrstu
 const AMBRX=/fire\s*place|kamin|[şs][öo]mine|aquarium|akvaryum|ambien|ambiance|relax|chill\s*out|lounge|\bzen\b|myzen|meditat|slow\s*tv|yule|cozy|calm\b|scenic|landscape|manzara|nature\s*(relax|sound|ambien|4k)|rain\s*sound|ya[ğg]mur\s*ses|merry\s*christmas|christmas\s*(fire|ambien|relax|tv)|xmas\s*(fire|tv)/i;
 const AMBNO=/beach|reality|hbo|cinema|movie|film|history|news|haber|sport|spor|kids|[çc]ocuk|citizen|train|xxx|adult|\+18|18\+|erotic|erotik|playboy|hustler|private|brazzers|redlight|dorcel|babes?\b|sexy|hot\s*tv/i;
 let AMBL=[];
-V.amb=()=>`<div class="ptop"><h1>Ambiyans</h1></div><p class="sub2">Şömine, doğa, akvaryum gibi arka plan yayınları, ya da TV'yi saat, hava durumu, takvim ve sanat eserleriyle dekoratif bir ekrana çeviren RAGNAR Ambient.</p><div class="ambgo"><div class="btn" data-f data-act="ambgo" data-m="art">Tablolar</div><div class="btn" data-f data-act="ambgo" data-m="posters">Afişler</div><div class="btn" data-f data-act="citygo">Dünya şehirleri</div><div class="btn" data-f data-act="babyask">Bebek uyutma</div></div><div id="ambl"><div class="spin"></div></div>`;
+V.amb=()=>`<div class="ptop"><h1>Ambiyans</h1></div><p class="sub2">Şömine, doğa, akvaryum gibi arka plan yayınları, ya da TV'yi saat, hava durumu, takvim ve sanat eserleriyle dekoratif bir ekrana çeviren RAGNAR Ambient.</p><div class="ambgo"><div class="btn" data-f data-act="ambgo" data-m="art">Tablolar</div><div class="btn" data-f data-act="ambgo" data-m="posters">Afişler</div>${PRO()?'<div class="btn" data-f data-act="citygo">Dünya şehirleri</div>':''}<div class="btn" data-f data-act="babyask">Bebek uyutma</div></div><div id="ambl"><div class="spin"></div></div>`;
 AF.amb=async(a,tok)=>{let L=[],W=[];try{const all=await API.all('live'),ok=new Set(visCats('live',await API.cats('live')).filter(c=>!catLocked(c)).map(c=>c.id)),cn={};(await API.cats('live')).forEach(c=>cn[c.id]=c.name);
   const seen=new Set();L=all.filter(c=>{const n=clean(c.name);if(!ok.has(c.cat)||!AMBRX.test(n)||AMBNO.test(n)||AMBNO.test(cn[c.cat]||'')||isAdult(c.name)||isAdult(cn[c.cat]||''))return false;const k=U(n).replace(/\s+/g,'');if(seen.has(k))return false;seen.add(k);return true}).slice(0,60)}catch(e){}
  try{W=await new Promise(r=>{setTimeout(()=>r([]),4000);const sc=document.createElement('script');sc.src=APPBASE+'amb.js?t='+Math.floor(Date.now()/36e5);sc.onload=()=>{r(window.RAGNAR_AMB||[]);sc.remove()};sc.onerror=()=>{r([]);sc.remove()};document.head.appendChild(sc)})}catch(e){}
@@ -711,7 +711,7 @@ const CLL={key:'sb-kuuwdpzyeovkfjoradwq-auth-token',ms:null,mt:0,ev:null,m:null,
    const T={exact:'Tam skor',outc:'Sonuç',bad:'Tutmadı',none:'Tahmin yok',void:'Geçersiz'};const R=m.preds.slice().sort((a,b)=>(b.pts||0)-(a.pts||0)||(a.h==null)-(b.h==null)||a.name.localeCompare(b.name,'tr'));
    p.querySelector('.cpb').innerHTML=`<div class="clpl">${R.map(p=>`<div class="clp${p.me?' me':''} ct-${p.type||'x'}">${clAv(p)}<b class="clpn">${esc(p.name)}</b><span class="clpg">${p.h!=null?p.h+' – '+p.a:'–'}</span><span class="clpt2">${p.type?CLTYPE[p.type]||'':''}</span><b class="clpp">${p.pts!=null&&p.h!=null?'+'+p.pts:''}</b></div>`).join('')}</div>${m.live?'<small class="cpn">Canlı maçta puanlar geçici.</small>':''}`}
   catch(e){if($('#clpop')===p)p.querySelector('.cpb').innerHTML=`<p class="empty">${esc(e.message)}</p>`}}};
-setInterval(()=>{if(scr==='live')CLL.check()},15000);
+setInterval(()=>{if(scr==='live'&&PRO())CLL.check()},15000);
 document.addEventListener('keydown',()=>{CLT.lk=Date.now()},true);
 let TPL='tur.1';
 V.teampick=()=>`${teamsOf().length?'<div class="btn sm" data-f data-act="nav" data-v="teams" style="float:right;margin-right:130px">Takımlarımı düzenle</div>':''}<h1>Takımını seç</h1><p class="sub2">Önce ligi, sonra takımını seç. Her profilin bir takımı olur; Ayarlar'dan ya da bu sayfadan değiştirebilirsin.</p><div class="chips">${LEAGUES.map(([k,n])=>`<div class="chip${TPL===k?' sel':''}" data-f data-act="tplg" data-l="${k}">${n}</div>`).join('')}</div><div id="tpg" class="grid"><div class="spin"></div></div>`;
@@ -739,9 +739,9 @@ const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+' dk önce':m
 let TEAMF=[];
 /* maç başlarken bildirim; ana sayfada bugünün maçı */
 let TMNOTE={};
-setInterval(async()=>{if(ST.teamNote===1)return;for(const T of teamsOf()){const j=SP.fresh(TU.fix(T.id),12*36e5);if(!j)continue;const F=(j.events||[]).map(e=>evParse(e,T.id)).filter(m=>!m.done);
+setInterval(async()=>{if(ST.teamNote===1||!PRO())return;for(const T of teamsOf()){const j=SP.fresh(TU.fix(T.id),12*36e5);if(!j)continue;const F=(j.events||[]).map(e=>evParse(e,T.id)).filter(m=>!m.done);
  for(const m of F){const dt=m.t-Date.now();if(dt<=60000&&dt>-5*60000&&!TMNOTE[m.id]){TMNOTE[m.id]=1;const nm=m.home?trn(T.name)+' – '+m.op:m.op+' – '+trn(T.name);toast('Maç başlıyor',nm+' · '+m.lg,'',15000)}}}},30000);
-function teamDay(){let T=null,m=null;for(const t of teamsOf()){const j=SP.fresh(TU.fix(t.id),12*36e5);if(!j){SP.get(TU.fix(t.id),30*6e4).catch(()=>{});continue}
+function teamDay(){if(!PRO())return'';let T=null,m=null;for(const t of teamsOf()){const j=SP.fresh(TU.fix(t.id),12*36e5);if(!j){SP.get(TU.fix(t.id),30*6e4).catch(()=>{});continue}
  const x=(j.events||[]).map(e=>evParse(e,t.id)).filter(q=>!q.done&&q.t>Date.now()-3*3600e3).sort((a,b)=>a.t-b.t)[0];if(x&&new Date(x.t).toDateString()===new Date().toDateString()&&(!m||x.t<m.t)){m=x;T=t}}if(!m)return'';
  return`<div class="row" id="tday"><div class="tdc" data-f data-act="tday" data-id="${T.id}">${T.logo?`<img src="${esc(T.logo)}" alt="">`:''}<div><small>${m.state==='in'?'CANLI':'BUGÜN '+hhmm(new Date(m.t))} · ${esc(m.lg)}</small><b>${m.home?esc(trn(T.name))+' – '+esc(m.op):esc(m.op)+' – '+esc(trn(T.name))}</b></div>${m.opl?`<img src="${esc(m.opl)}" alt="">`:''}</div></div>`}
 /* ---- Canlı radyo: sağlayıcının radyo yayınları, ülkeye göre ---- */
@@ -933,7 +933,7 @@ const LC={man:{},open:false,ev:null,lg:null,t:null,
   for(const{e,lg}of L){const cs=((e.competitions||[])[0]||{}).competitors||[];if(cs.length<2)continue;
    const hit=cs.every(c=>{const t=c.team||{};const names=[t.shortDisplayName,t.displayName,t.name,t.location,trn(t.displayName),trn(t.shortDisplayName)].filter(Boolean).map(tnorm);const raw=[t.shortDisplayName,t.displayName,t.name,t.location].filter(Boolean);return names.some(n=>n.split(' ').filter(w=>w.length>=4).some(w=>T.includes(w)))||raw.some(n=>acr(n).some(w=>T.includes(' '+w+' ')))});
    if(hit)return{id:e.id,lg,e}}return null},
- async check(){const b=$('#lstat');if(!b)return;b.style.display='none';this.ev=null;const it=LV;if(!it||it.radio)return;const cat=(await API.cats('live').catch(()=>[])).find(c=>c.id===it.cat);
+ async check(){const b=$('#lstat');if(!b)return;b.style.display='none';this.ev=null;if(!PRO())return;const it=LV;if(!it||it.radio)return;const cat=(await API.cats('live').catch(()=>[])).find(c=>c.id===it.cat);
   const sport=SPORTRX.test(clean(it.name))||SPORTRX.test((cat&&cat.name)||'');const now=Date.now()-lag*1000;
   if(!sport&&!LEPG.some(e=>e.title&&/\S\s*[-–—]\s*\S|\bvs\.?\b|\bv\b/i.test(e.title)&&Math.abs(e.s-now)<4.5*3600e3))return;
   const near=LEPG.filter(e=>e.title&&((e.s<=now&&e.e>now)||(e.s>now&&e.s-now<25*6e4)||(e.e<=now&&now-e.e<15*6e4)));
@@ -1054,7 +1054,7 @@ const clubColors=n=>{const t=tnorm(n);const x=CLUBC.find(c=>t.includes(c[0]));re
 const GOAL={last:{},pend:{},busy:false,pick:load('rg-goalpick',{}),
  setPick(ev,v){this.pick[ev]=Object.assign({t:Date.now()},v);for(const k in this.pick)if(Date.now()-this.pick[k].t>2*864e5)delete this.pick[k];save('rg-goalpick',this.pick)},
  delay(){return[0,15,30,45,60,90][ST.goalDl==null?3:ST.goalDl]},
- on(){return HUE.ok()&&ST.goalOn!==1},
+ on(){return PRO()&&HUE.ok()&&ST.goalOn!==1},
  watching(ev,P){return scr==='live'&&!!LV&&((P&&P.ch&&LV.id===P.ch)||(LC.ev&&String(LC.ev.id)===String(ev)))},
  async watch(evId,lg,T,active){let sb=null;try{const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);const r=await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard`,{signal:c.signal});clearTimeout(to);sb=await r.json()}catch(e){return}
   const ev=(sb.events||[]).find(e=>String(e.id)===String(evId));if(!ev)return;const c=(ev.competitions||[])[0]||{},me=(c.competitors||[]).find(x=>x.team&&String(x.team.id)===String(T.id));if(!me)return;
@@ -1067,7 +1067,7 @@ const GOAL={last:{},pend:{},busy:false,pick:load('rg-goalpick',{}),
   if(!ids.length){this.busy=false;return}LOG.add('info','Gol kutlaması',{neden:why,renk:c1+'/'+c2});
   for(let k=0;k<10;k++){const dark=h=>{const v=String(h||'').replace('#','');return v.length>=6&&[0,2,4].every(i=>parseInt(v.substr(i,2),16)<40)};for(let i=0;i<ids.length;i++){const odd=(i+k)%2,hx=odd?c2:c1,xy=odd?x2:x1;HUE.req('/lights/'+ids[i]+'/state','PUT',dark(hx)?{on:true,xy:hexXY('ffffff'),bri:1,transitiontime:2}:{on:true,xy,bri:254,transitiontime:2}).catch(()=>{})}await new Promise(r=>setTimeout(r,900))}
   await hueRestoreStates(S)}catch(e){LOG.add('warn','Gol kutlaması hatası: '+e.message,{})}finally{this.busy=false}},
- async poll(){if(!this.on())return;
+ async poll(){if(!PRO()||!this.on())return;
   for(const[ev,P]of Object.entries(this.pick)){if(!P.team||Date.now()-P.t>4*3600e3)continue;await this.watch(ev,P.lg,P.team,this.watching(ev,P))}
   for(const T of teamsOf()){const j=SP.fresh(TU.fix(T.id),12*36e5);if(!j){SP.get(TU.fix(T.id),30*6e4).catch(()=>{});continue}
    const m=(j.events||[]).map(e=>evParse(e,T.id)).find(m=>!m.done&&m.t<Date.now()+5*6e4&&m.t>Date.now()-170*6e4);if(!m)continue;
@@ -1087,7 +1087,7 @@ const GOAL={last:{},pend:{},busy:false,pick:load('rg-goalpick',{}),
   const xy=hexXY('ff0000');for(const id of ids)HUE.req('/lights/'+id+'/state','PUT',{on:true,xy,bri:254,transitiontime:2}).catch(()=>{});await new Promise(r=>setTimeout(r,7500));await hueRestoreStates(S)}catch(e){}finally{this.busy=false}}};
 setInterval(()=>GOAL.poll(),20000);
 let HPAIR=null,HIP='';
-V.hue=()=>{const c=HUE.ok(),h=ST.hue||{};return`<h1>Philips Hue ışıkları</h1><p class="sub2">Film ya da dizi başlayınca seçtiğin odanın ışıkları yavaşça kısılır; duraklatınca biraz açılır, çıkınca izlemeden önceki hâline döner. Kapalı lambalar açılmaz.</p>
+V.hue=()=>{const c=HUE.ok(),h=ST.hue||{};return`<h1>Hue ışıkları</h1><p class="sub2">Film ya da dizi başlayınca seçtiğin odanın ışıkları yavaşça kısılır; duraklatınca biraz açılır, çıkınca izlemeden önceki hâline döner. Kapalı lambalar açılmaz.</p>
  ${!h.u?`<div class="set" data-f data-act="nav" data-v="huepair">Hue köprüsünü bağla<span>›</span></div>`:`<div class="set" data-f data-act="huegrp">Oda<span>‹ ${esc(h.gname||'Seç')} ›</span></div>
  <div class="set" data-f data-act="hset" data-k="hueOn">Otomatik ışık<span>‹ ${['Açık','Kapalı'][ST.hueOn||0]} ›</span></div>
  <div class="set" data-f data-act="hset" data-k="hueLv">Film ve dizide ışık seviyesi<span>‹ ${HUEO.lvN[ST.hueLv==null?1:ST.hueLv]} ›</span></div>
@@ -1098,9 +1098,9 @@ V.hue=()=>{const c=HUE.ok(),h=ST.hue||{};return`<h1>Philips Hue ışıkları</h1
  <div class="set" data-f data-act="hset" data-k="hueAsk">Her film ve bölümden önce sor<span>‹ ${['Evet','Hayır'][ST.hueAsk||0]} ›</span></div>`:''}
  <div class="set" data-f data-act="huetest">Şimdi dene<span>5 saniye kıs, sonra geri getir ›</span></div>
  <div class="set" data-f data-act="hset" data-k="hueCine">Sinema ışığı (ayrıntı sayfasında afişin rengi)<span>‹ ${['Açık','Kapalı'][ST.hueCine||0]} ›</span></div>
- <div class="set" data-f data-act="hset" data-k="goalOn">Gol kutlaması (takımın gol atınca takım renkleri)<span>‹ ${['Açık','Kapalı'][ST.goalOn||0]} ›</span></div>
+ ${PRO()?`<div class="set" data-f data-act="hset" data-k="goalOn">Gol kutlaması (takımın gol atınca takım renkleri)<span>‹ ${['Açık','Kapalı'][ST.goalOn||0]} ›</span></div>
  <div class="set" data-f data-act="hset" data-k="goalDl">Kutlama gecikmesi<span>‹ ${GOAL.delay()} saniye ›</span></div>
- <div class="set" data-f data-act="goaltest">Gol kutlamasını dene<span>${esc(trn((curTeam()||{}).name||'Takım seçilmedi'))} ›</span></div>
+ <div class="set" data-f data-act="goaltest">Gol kutlamasını dene<span>${esc(trn((curTeam()||{}).name||'Takım seçilmedi'))} ›</span></div>`:''}
  <div class="set" data-f data-act="hueoff">Bağlantıyı kaldır<span>${esc(h.ip||'')} ›</span></div>`}`};
 let HGROUPS=[];
 AF.hue=async(a,tok)=>{if(!(ST.hue&&ST.hue.u))return;try{const g=await HUE.req('/groups');HGROUPS=Object.entries(g||{}).filter(([,x])=>x&&(x.type==='Room'||x.type==='Zone')).map(([id,x])=>({id,name:x.name}))}catch(e){HGROUPS=[]}};
@@ -1125,7 +1125,7 @@ function drawCats(t,cs,sel){const h=ST['h_'+t]||[],nm={};visCats(t,cs).forEach(c
 /* ---------- gezinme ---------- */
 function go(s){const was=scr;scr=s;if(was==='live'&&s!=='live')PREM.end();if(was==='live'&&s!=='live'){RMOOD.stop();RMOOD.ans=null}if(s==='live'&&was!=='live'&&ST.hueLive===1)HUE.dim('canlı');else if((s==='app'||s==='login')&&(was==='player'||was==='live')){if(s==='app'&&cv==='detail'&&CINE.xy)CINE.apply(60);else HUE.restore()}if(s==='login'){if(was!=='login'||!PAIR.t)PAIR.start()}else PAIR.stop();$$('.scr').forEach(x=>x.classList.toggle('on',x.id===s));document.documentElement.classList.toggle('vid',s==='player'||s==='live')}
 function sideMark(v,a){const sv={cl:'team',hue:'settings',huepair:'settings',rsearch:'radio',teams:'team',radio:'radio',city:'settings',team:'team',amb:'amb',teampick:'team',pinrec:'settings',who:'who',profs:'settings',pname:'settings',kidcats:'settings',diag:'settings',cat:a&&a.t==='vod'?'films':'series',tv:'live',detail:REG.get(a)&&REG.get(a).k==='vod'?'films':'series',cats:'settings',search:a==='live'?'live':a==='vod'?'films':a==='series'?'series':'search'}[v]||v;$$('.sn').forEach(s=>s.classList.toggle('cur',s.dataset.v===sv))}
-async function render(v,a,push=true,sel){if(cv==='home'&&v!=='home')homeSave();if(v!=='who')nav=nav.filter(x=>x[0]!=='who');if(push||!nav.length)nav.push([v,a]);else nav[nav.length-1]=[v,a];$('#app').classList.toggle('noside',v==='who'||v==='detail'||v==='eps');['home','series','films','me'].forEach(x=>$('#app').classList.toggle('vv-'+x,v===x));if(v!==cv){PBGK=null;const pb=$('#pbg');if(pb){pb.classList.remove('on')}}if(v!=='detail'&&CINE.key){CINE.key=null;CINE.xy=null;if(HUE.on&&scr==='app')HUE.restore()}if(cv==='tv'||v!=='tv')miniStop();if(cv==='search'&&v!=='search'&&v!=='detail')API.purge();if(REG.size>6000&&(v==='home'||v==='tv'||v==='series'||v==='films'))REG.clear();cv=v;GRID=null;BR=null;COLDR=null;
+async function render(v,a,push=true,sel){if(!PRO()&&GATE.bad.has(v)){v='home';a=undefined}if(cv==='home'&&v!=='home')homeSave();if(v!=='who')nav=nav.filter(x=>x[0]!=='who');if(push||!nav.length)nav.push([v,a]);else nav[nav.length-1]=[v,a];$('#app').classList.toggle('noside',v==='who'||v==='detail'||v==='eps');['home','series','films','me'].forEach(x=>$('#app').classList.toggle('vv-'+x,v===x));if(v!==cv){PBGK=null;const pb=$('#pbg');if(pb){pb.classList.remove('on')}}if(v!=='detail'&&CINE.key){CINE.key=null;CINE.xy=null;if(HUE.on&&scr==='app')HUE.restore()}if(cv==='tv'||v!=='tv')miniStop();if(cv==='search'&&v!=='search'&&v!=='detail')API.purge();if(REG.size>6000&&(v==='home'||v==='tv'||v==='series'||v==='films'))REG.clear();cv=v;GRID=null;BR=null;COLDR=null;
  $('#catov').classList.remove('on');const w=$('#view'),tok=++RT;w.className=v==='home'||v==='series'||v==='films'||v==='me'?'home':v==='tv'?'tvv':'';w.innerHTML=V[v](a);w.scrollTop=0;sideMark(v,a);focus((sel&&$('#view '+sel))||$('#view [data-f]:not(.subc)')||$('#view [data-f]'));
  if(AF[v]){try{await AF[v](a,tok,sel)}catch(e){if(tok===RT)toast('Yüklenemedi',e.message);LOG.add('api',e.message,{gorunum:v})}}}
 let WANTEPS=null,WANTEP=null;
@@ -1273,6 +1273,13 @@ const PAIR={code:null,secret:null,t:null,exp:0,
    ========================================================= */
 const APPV=(window.RAGNAR_REMOTE&&window.RAGNAR_REMOTE.version)||'1.0.0',APPSRC=window.RAGNAR_SOURCE||'yerel';
 const DEV=(()=>{let d=load('rg-dev',null);if(!d){d=Math.random().toString(36).slice(2,8).toUpperCase();save('rg-dev',d)}return d})();
+/* ÖZEL ÖZELLİKLER (ESPN verisi, Takımım, İstatistikler, Stadyuma giriş, Tahmin ligi, şehir kameraları): yalnız izinli cihaz kodlarında açılır.
+   Liste Supabase'de (ragnar_pro tablosu, supabase/ozel.sql); sunucuya ulaşılamazsa son bilinen değer, hiç bilinmiyorsa kapalı. */
+const GATE={seed:['1LDQ1Y','3E8ZIR'],v:load('rg-pro',null),bad:new Set(['team','teams','teampick','cl','cities','cityc']),
+ on(){return this.seed.indexOf(DEV)>=0||!!(this.v&&this.v.d===DEV&&this.v.on)},
+ async refresh(){if(!PAIR.ok())return;try{const r=await PAIR.rpc('ragnar_pro_get',{p_device:DEV});if(typeof r!=='boolean')return;const was=this.on();this.v={d:DEV,on:r};save('rg-pro',this.v);if(was!==this.on())this.changed()}catch(e){}},
+ changed(){try{if(scr==='app'){drawSide();if(!this.on()&&this.bad.has(cv))render('home',null,false)}}catch(e){}}};
+const PRO=()=>GATE.on();
 /* =========================================================
    RAGNAR ABONELİĞİ: bitiş tarihi Supabase'de (ragnar_sub, supabase/abonelik.sql).
    Ödeme cudlabs.com/ragnar/payment sayfasında, TV'nin 60 dk geçerli 6 haneli koduyla.
@@ -2141,7 +2148,7 @@ function psubOpen(){const p=$('#psub');if(!p)return;p.classList.add('on');$('.sn
 function psubClose(back){const p=$('#psub');if(!p||!p.classList.contains('on'))return;p.classList.remove('on');const s=$('.snp');if(s)s.classList.remove('po');if(back&&s)focus(s)}
 /* yan menüde odaklanacak öğe: içinde bulunulan sayfa; Profilim/Profil değiştir alt menüde gizli olduğu için üstteki profil kutusu */
 function sideCur(){const c=$('#side .sn.cur');if(c&&c.closest('#psub'))return $('#side .snp');return c||$('#side .sn')}
-function drawSide(){try{avFill()}catch(e){}setTimeout(()=>SUB.ui(),0);const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],['team','Takımım'],['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}${v==='settings'?`<small class="sdl">${SUB.txt()}</small>`:''}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
+function drawSide(){try{avFill()}catch(e){}setTimeout(()=>SUB.ui(),0);const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],...(PRO()?[['team','Takımım']]:[]),['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}${v==='settings'?`<small class="sdl">${SUB.txt()}</small>`:''}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
 try{document.documentElement.lang='tr'}catch(e){}
 try{render=timed('sayfa',render);drawSearch=timed('arama',drawSearch);drawSeason=timed('sezon',drawSeason);rinfo=timed('bilgi',rinfo);drawSide=timed('menü',drawSide)}catch(e){}
 drawSide();
@@ -2188,4 +2195,4 @@ setTimeout(()=>storJan(true),20000);setInterval(()=>storJan(false),30*6e4);
 try{localStorage.setItem('rg-boot','ok');if(window.RAGNAR_SOURCE==='güncel'){localStorage.removeItem('rg-bad');localStorage.setItem('rg-fail','0')}const le=localStorage.getItem('rg-lasterr');if(le){localStorage.removeItem('rg-lasterr');LOG.add('error','Önceki açılışta hata',JSON.parse(le))}
  const sl=localStorage.getItem('rg-shelllog');if(sl){localStorage.removeItem('rg-shelllog');JSON.parse(sl).forEach(x=>LOG.add('warn','Kabuk: '+x.m,{zaman:new Date(x.t).toISOString()}))}}catch(e){}
 /* abonelik: açılışta bir kez, sonra 6 saatte bir */
-setTimeout(()=>SUB.boot(),1500);setInterval(()=>{if(!SUBP.on)SUB.refresh()},6*3600000);
+setTimeout(()=>SUB.boot(),1500);setTimeout(()=>GATE.refresh(),2500);setInterval(()=>{if(!SUBP.on)SUB.refresh()},6*3600000);setInterval(()=>GATE.refresh(),6*3600000);
