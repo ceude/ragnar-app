@@ -511,7 +511,7 @@ V.settings=()=>{const u=ACC.ui||{},ex=+u.exp_date?new Date(+u.exp_date*1000):nul
  <div class="set" data-f data-act="cats" data-t="live">Kategorileri düzenle<span>Canlı TV, filmler, diziler ›</span></div>
  <div class="set" data-f data-act="reload">Listeyi yenile<span>Yeni eklenenleri getir ›</span></div>
  ${SET.filter(x=>x[0]!=='teamNote'||PRO()).map(([k,n,o])=>`<div class="set" data-f data-act="set" data-k="${k}">${n}<span>‹ ${o[ST[k]||0]} ›</span></div>`).join('')}
- <div class="set" data-f data-act="deepl">Altyazı çevirisi (DeepL)<span>${ST.deepl?'Bağlı · anahtarı değiştir ›':'Bağlı değil · bağla ›'}</span></div>
+ ${PRO()?`<div class="set" data-f data-act="deepl">Altyazı çevirisi (DeepL)<span>${ST.deepl?'Bağlı · anahtarı değiştir ›':'Bağlı değil · bağla ›'}</span></div>`:''}
  <div class="set" data-f data-act="nav" data-v="hue">Hue ışıkları<span>${ST.hue&&ST.hue.u?esc('Bağlı'+(ST.hue.gname?' · '+ST.hue.gname:'')):'Bağlı değil'} ›</span></div>
  <div class="set" data-f data-act="pinchg">PIN kodunu değiştir<span>›</span></div>
  <div class="set" data-f data-act="diag">Son hatalar<span>Sorun bildirmek için ›</span></div>`};
@@ -1481,7 +1481,7 @@ const OS_KEY='sk0Yo9XUSwGQmCFwfIBUVST3UIFzpPLm';
 const TALIAS={'was der schnee verbirgt':['Det som göms i snö','The Truth Will Out']};
 const OS={res:null,busy:false,left:null,
  names(n){const q=this.qname(n),k=q.toLocaleLowerCase('tr-TR').replace(/\s+/g,' ').trim(),hit=Object.entries(TALIAS).find(([a])=>k.indexOf(a)>=0),al=TALIAS[k]||(hit&&hit[1])||[];return[q,...al]},
- on(){return!!OS_KEY},
+ on(){return PRO()&&!!OS_KEY},
  h(){return{'Api-Key':OS_KEY,'X-User-Agent':'Ragnar v'+APPV,'Content-Type':'application/json',Accept:'application/json'}},
  async get(path){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch('https://api.opensubtitles.com/api/v1'+path,{headers:this.h(),signal:c.signal});if(!r.ok)throw new Error('OpenSubtitles '+r.status);return await r.json()}finally{clearTimeout(t)}},
  async post(path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch('https://api.opensubtitles.com/api/v1'+path,{method:'POST',headers:this.h(),body:JSON.stringify(body),signal:c.signal});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||('OpenSubtitles '+r.status));return j}finally{clearTimeout(t)}},
@@ -1591,7 +1591,7 @@ function mtLoad(fid){try{const v=JSON.parse(localStorage.getItem('rg-tr-'+fid)||
 function mtSave(fid,c){try{const ix=JSON.parse(localStorage.getItem('rg-tr-idx')||'[]').filter(x=>x!==fid);ix.push(fid);while(ix.length>8)localStorage.removeItem('rg-tr-'+ix.shift());
  localStorage.setItem('rg-tr-'+fid,JSON.stringify(c.map(x=>[x.s,x.e,x.t])));localStorage.setItem('rg-tr-idx',JSON.stringify(ix))}catch(e){}}
 function mtShow(c,fid){extStart(c,{fid:'tr:'+fid,lang:'tur',rel:'DeepL makine çevirisi',mt:1});const pr=pref(PK);pr.mt=1;pr.os='tr:'+fid;pr.osid=PL&&PL.id;savePF();panRefresh()}
-async function mtRun(x,auto){if(MTX.busy||!ST.deepl||!x)return;const me=PL,fid=x.fid;const c0=mtLoad(fid);if(c0&&c0.length){mtShow(c0,fid);return osd('Türkçe çeviri yüklendi')}
+async function mtRun(x,auto){if(!PRO()||MTX.busy||!ST.deepl||!x)return;const me=PL,fid=x.fid;const c0=mtLoad(fid);if(c0&&c0.length){mtShow(c0,fid);return osd('Türkçe çeviri yüklendi')}
  MTX.busy=true;MTX.p=0;panRefresh();osd('İngilizce altyazı Türkçeye çevriliyor…',true);const t0=Date.now();
  try{const tx=await OS.fetchSub(fid);if(PL!==me)return;const c=parseSrt(tx);if(!c.length)throw new Error('Altyazı dosyası okunamadı');
   const out=await DL.tr(c.map(q=>subClean(q.t).replace(/\n+/g,' ')),p=>{MTX.p=p;if(scr==='player')osd('Türkçeye çevriliyor… %'+p,true)});if(PL!==me)return;
