@@ -669,3 +669,9 @@ Sunucu adresi veya M3U linki ⇒ Server address or M3U link
 Kullanıcı adı (M3U için boş bırak) ⇒ Username (leave empty for M3U)
 Şifre (M3U için boş bırak) ⇒ Password (leave empty for M3U)
 Canlı yayında ileri sarma yok ⇒ Can't skip forward in a live stream
+Altyazı zamanlaması ⇒ Subtitle timing
+(geç gösteriliyor) ⇒ (showing late)
+− 5 sn ⇒ − 5 s
++ 5 sn ⇒ + 5 s
+− 0,5 sn ⇒ − 0.5 s
++ 0,5 sn ⇒ + 0.5 s
