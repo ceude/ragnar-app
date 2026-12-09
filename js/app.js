@@ -1244,6 +1244,8 @@ function qrSvg(text){const q=qrcode(0,'H');q.addData(text);q.make();const n=q.ge
  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;
  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#0a0d12"/><rect x="${o-.6}" y="${o-.6}" width="${L+1.2}" height="${L+1.2}" rx="${L*.22}" fill="#fff"/><rect x="${o}" y="${o}" width="${L}" height="${L}" rx="${L*.18}" fill="#0a0d12"/><svg x="${o+L*.14}" y="${o+L*.08}" width="${L*.72}" height="${L*.84}" viewBox="0 0 200 270" shape-rendering="geometricPrecision">${HELM}</svg></svg>`}
 const CFG=window.RAGNAR_CONFIG||{};
+/* eşleştirme sayfası cudlabs.com'a taşındı; TV'deki kurulu config eski GitHub adresini taşısa da yenisi kullanılır */
+if(!CFG.pairPage||/ceude\.github\.io\/ragnar-pair/i.test(CFG.pairPage))CFG.pairPage='https://cudlabs.com/ragnar/pair/';
 const PAIR={code:null,secret:null,t:null,exp:0,
  ok(){return!!(CFG.supabaseUrl&&CFG.supabaseAnonKey&&CFG.pairPage)},
  async rpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(`${CFG.supabaseUrl.replace(/\/+$/,'')}/rest/v1/rpc/${fn}`,{method:'POST',signal:c.signal,headers:Object.assign({apikey:CFG.supabaseAnonKey,'Content-Type':'application/json'},/^eyJ/.test(CFG.supabaseAnonKey)?{Authorization:'Bearer '+CFG.supabaseAnonKey}:{}),body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}},
