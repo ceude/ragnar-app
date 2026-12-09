@@ -679,3 +679,4 @@ Seçimlerin bu dizi için hatırlanır ⇒ Your choices are remembered for this 
 Seçimlerin bu film için hatırlanır ⇒ Your choices are remembered for this movie
 Varsayılan ⇒ Default
 Yayında tek ses var ⇒ Single audio track
+Uygulama ya da TV kaynaklı değil; sağlayıcına bildir. ⇒ This is not an app or TV problem; tell your provider.
