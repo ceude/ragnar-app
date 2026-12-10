@@ -681,3 +681,193 @@ Varsayılan ⇒ Default
 Yayında tek ses var ⇒ Single audio track
 Uygulama ya da TV kaynaklı değil; sağlayıcına bildir. ⇒ This is not an app or TV problem; tell your provider.
 Hue: lamba eski hâline dönmedi, tekrar deneniyor ⇒ Hue: light did not return, retrying
+Sunucu isteği reddetti (HTTP ⇒ The server rejected the request (HTTP
+). Yarım dakika bekleyip tekrar dene. ⇒ ). Wait half a minute and try again.
+Bu adres bir Xtream sunucusu gibi yanıt vermedi ⇒ This address didn't respond like an Xtream server
+Bu link geçerli bir M3U listesi değil ⇒ This link is not a valid M3U playlist
+İzledim olarak işaretle ⇒ Mark as watched
+Henüz bir şey yok. Listene içerik ekle ya da "İzledim" diye işaretle. ⇒ Nothing here yet. Add content to your list or mark something as "Watched".
+Arşiv var ⇒ Archive available
+Türkçe altyazı (çeviri) ⇒ Turkish subtitles (translation)
+Altyazılı ⇒ Subtitled
+Kanal kategorisi yok. ⇒ No channel categories.
+Bu kategoride kanal yok. ⇒ No channels in this category.
+Yetişkin içerik ⇒ Adult content
+yarım kaldı ⇒ unfinished
+için sonuçlar ⇒ results for
+tarihine kadar, ⇒ until,
+Çocuk profili: yalnızca izin verdiğin kategoriler, yetişkin içerik asla ⇒ Kids profile: only the categories you allow, never adult content
+Adını değiştir ⇒ Rename
+İşaretli kategoriler bu profilde görünür. Hiçbirini işaretlemezsen yalnızca adında açıkça çocuk geçen kategoriler gösterilir (çocuk, kids, çizgi film, Disney Junior, Minika gibi). Disney, aile ya da animasyon gibi karışık kategorileri açarsan içlerindeki her şey görünür; Marvel veya Star Wars içerenler gibi. Yetişkin, korku ve gerilim kategorileri hiçbir durumda görünmez. ⇒ Ticked categories are visible in this profile. If you tick none, only categories that clearly say kids in their name are shown (kids, cartoons, Disney Junior, Minika and similar). If you enable mixed categories such as Disney, family or animation, everything inside them becomes visible, including Marvel or Star Wars titles. Adult, horror and thriller categories are never shown.
+küçük harf ⇒ lowercase
+Kanallarından ⇒ From channels
+Süper Lig ⇒ Super Lig
+Türkiye Kupası ⇒ Turkish Cup
+Lig Kupası ⇒ League Cup
+Kral Kupası ⇒ Copa del Rey
+Almanya Kupası ⇒ German Cup
+İtalya Kupası ⇒ Coppa Italia
+Fransa Kupası ⇒ French Cup
+İskoçya Ligi ⇒ Scottish Premiership
+Şampiyonlar Ligi ⇒ Champions League
+Avrupa Şampiyonası Elemeleri ⇒ European Championship qualifiers
+Avrupa Şampiyonası ⇒ European Championship
+Dünya Kupası Elemeleri ⇒ World Cup qualifiers
+Dünya Kupası ⇒ World Cup
+Hazırlık maçı ⇒ Friendly match
+Takım ekle ⇒ Add team
+Birden fazla takım takip edebilirsin; Takımım sayfasının üstünden aralarında geçersin. Maç günü kartı ve başlama bildirimi hepsi için geçerli. ⇒ You can follow more than one team; switch between them at the top of the My team page. The match-day card and kick-off notification apply to all of them.
+Tahmin sitesi açılamadı ( ⇒ The prediction site could not be opened (
+Tahmin sitesinin yapısı değişmiş ⇒ The prediction site's structure has changed
+Tahmin sitesi zamanında yüklenmedi ⇒ The prediction site did not load in time
+Tahmin sitesi hazırlanamadı ⇒ The prediction site could not be prepared
+Büyük harf ⇒ Uppercase
+kullanıcı adın ⇒ your username
+şifren ⇒ your password
+Tahmin ligine telefonla giriş yapıldı ⇒ Signed in to the prediction league with phone
+Tahmin sitesindeki kullanıcı adın ve şifren. Bu TV'de bir kez girmen yeterli. ⇒ Your username and password on the prediction site. You only need to enter them once on this TV.
+Telefonunun kamerasıyla QR kodu okut ve tahmin sitesindeki bilgilerinle giriş yap. TV kendiliğinden bağlanır. ⇒ Scan the QR code with your phone's camera and sign in with your prediction site details. The TV connects by itself.
+Tutmadı ⇒ Missed
+Tahmin yok ⇒ No prediction
+maç canlı ⇒ matches live
+kazandı ⇒ won
+Şampiyon tahmini ⇒ Champion prediction
+Sıra ⇒ Rank
+ŞAMPİYONLAR LİGİ · TAHMİN LİGİ ⇒ CHAMPIONS LEAGUE · PREDICTION LEAGUE
+son maç + ⇒ last match +
+sonuç ⇒ result
+Henüz oyuncu yok. ⇒ No players yet.
+Maç bulunamadı. ⇒ No match found.
+Henüz tahmin girmedin ⇒ You haven't entered a prediction yet
+Diğer oyuncuların tahminleri maç başlayınca açılır. ⇒ Other players' predictions are revealed when the match starts.
+Canlı maçta puanlar geçici. ⇒ Points are provisional during a live match.
+Tahmin ligine giriş yapıldı ⇒ Signed in to the prediction league
+Tahminleri gör ⇒ See predictions
+Tahmin liginde maç bulundu ⇒ Match found in the prediction league
+Tahmin ligi oturumu kapanmış. Takımım sayfasından tekrar giriş yap. ⇒ The prediction league session has ended. Sign in again from the My team page.
+Maç tahmin listesinde bulunamadı. ⇒ Match not found in the prediction list.
+Takımlarımı düzenle ⇒ Edit my teams
+Önce ligi, sonra takımını seç. Her profilin bir takımı olur; Ayarlar'dan ya da bu sayfadan değiştirebilirsin. ⇒ Choose a league first, then your team. Each profile has one team; you can change it in Settings or on this page.
+Takım listesi alınamadı. İnternet bağlantısını kontrol edip tekrar dene. ⇒ Could not get the team list. Check your internet connection and try again.
+Yaklaşan maç bulunamadı. ⇒ No upcoming match found.
+Puan durumu alınamadı. ⇒ Could not get the standings.
+Maç başlıyor ⇒ Match starting
+BUGÜN ⇒ TODAY
+Şehir kamera listesi alınamadı ⇒ Could not get the city camera list
+Şehir kamerası açılamadı ⇒ Could not open the city camera
+şu an yayında kamera yok. ▲ ▼ ile başka şehre geç. ⇒ no camera is live right now. Use ▲ ▼ to switch city.
+şu an yayında değil, sıradakine geçiliyor ⇒ is not live right now, switching to the next
+kamera açıldı ⇒ camera opened
+Şehir kamerası oynuyor ⇒ City camera playing
+Şehir kamerası kalitesi ⇒ City camera quality
+Şehir kamerası sesi açılamadı ⇒ Could not open the city camera audio
+Şehir kameraları kapatıldı ⇒ City cameras closed
+Büyük şehirlerden canlı kamera görüntüleri, tam ekran. Önce şehri, sonra kamerayı seç; izlerken ◀ ▶ ile kameralar, ▲ ▼ ile şehirler arasında geçersin. ⇒ Live camera feeds from big cities, full screen. Choose a city first, then a camera; while watching, use ◀ ▶ to switch cameras and ▲ ▼ to switch cities.
+Kamera listesi alınamadı. ⇒ Could not get the camera list.
+Müziğe göre ışıklar ayarlansın mı? ⇒ Adjust the lights to the music?
+Salondaki ışıklar bu istasyonun müzik türüne göre çok yavaş renk değiştirir; radyodan çıkınca eski hâline döner. ⇒ The lights in the room change colour very slowly to match this station's music genre; they return to normal when you leave the radio.
+İstasyon adı ⇒ Station name
+İstasyonun adını yaz; tüm ülkelerde aranır. ⇒ Type the station name; all countries are searched.
+Sonuç yok. ⇒ No results.
+Bebek uyutma: beyaz gürültü başladı ⇒ Baby sleep: white noise started
+Hue'yu bağla ⇒ Connect Hue
+Bebek uyutma: Hue ayarlanamadı ⇒ Baby sleep: could not set Hue
+Bebek uyutma: ışıklar eski hâline döndü ⇒ Baby sleep: lights restored
+Hue bağlantı hatası: ⇒ Hue connection error:
+Hue geri alma hatası: ⇒ Hue restore error:
+Sinema ışığı: afiş rengi okunamadı ⇒ Cinema light: could not read poster colour
+Şut ⇒ Shots
+İsabetli şut ⇒ Shots on target
+Sarı kart ⇒ Yellow card
+Kırmızı kart ⇒ Red card
+Kurtarış ⇒ Saves
+İsabetli pas ⇒ Accurate passes
+Hangi maçı izliyorsun? ⇒ Which match are you watching?
+Kanalın rehberinde maç bilgisi yok. Listeden seç; istatistikler ve Hue gol kutlaması o maça göre çalışır. ⇒ The channel guide has no match info. Pick from the list; statistics and the Hue goal celebration will follow that match.
+görünüyor ⇒ appears
+Bu kanalın rehberi maçı ⇒ This channel's guide shows the match
+diye gösteriyor, maç ⇒ as, but the match
+başlıyor. Rehber saatleri düzeltilsin mi? ⇒ starts. Fix the guide times?
+Spor kanalı: maç seçtirilecek ⇒ Sports channel: match will be selected
+Kanal için seçilen maç hatırlandı ⇒ Selected match remembered for this channel
+Bu maçta Hue gol kutlaması açılsın mı? ⇒ Turn on the Hue goal celebration for this match?
+gol atınca salon takım renklerine bürünür. ⇒ the room takes on the team's colours when they score.
+Bu maçta Hue gol kutlaması var ⇒ Hue goal celebration is on for this match
+Hangi takımı tutuyorsun? O takım gol atınca salon takım renklerine bürünür. ⇒ Which team do you support? When they score, the room takes on the team's colours.
+Maçı değiştir ⇒ Change match
+Maç verisi alınamadı. ⇒ Could not get match data.
+İstatistik henüz yok. ⇒ No statistics yet.
+Kadrolar maç başlamadan kısa süre önce açıklanır. ⇒ Line-ups are announced shortly before kick-off.
+Goller, kartlar ve oyuncu değişiklikleri burada görünecek ⇒ Goals, cards and substitutions will appear here
+Maç akışı ⇒ Match feed
+Stadyuma giriş başlatılsın mı? ⇒ Start the stadium entrance?
+dakika var. Yayın küçülür, iki yanda takımlar ve ilk 11'ler, ortada geri sayım ⇒ minutes to go. The stream shrinks, with the teams and starting XIs on both sides and a countdown in the middle
+ışıklar takım renklerine bürünür ⇒ the lights take on the team colours
+İlk 11 bekleniyor ⇒ Waiting for starting XI
+STADYUMA GİRİŞ ⇒ STADIUM ENTRANCE
+BAŞLAMA DÜDÜĞÜNE ⇒ TO KICK-OFF
+İlk 11 ⇒ Starting XI
+Kadro henüz açıklanmadı ⇒ Line-up not announced yet
+seçilen maç ⇒ selected match
+Gol kutlaması ⇒ Goal celebration
+Kırmızı kart ışığı ⇒ Red card light
+sonrası (sabah 06:00'ya kadar) › ⇒ onwards (until 06:00 in the morning) ›
+Takım seçilmedi ⇒ No team selected
+Gol kutlaması (takımın gol atınca takım renkleri) ⇒ Goal celebration (team colours when your team scores)
+Gol kutlamasını dene ⇒ Try the goal celebration
+TV ile köprü aynı ağda mı? Tekrar deneniyor… ⇒ Are the TV and bridge on the same network? Retrying…
+Sunucu adresini veya M3U linkini gir. Örnek: http://sunucu.com:8080 ⇒ Enter the server address or M3U link. Example: http://server.com:8080
+Aboneliğin bitmek üzere ⇒ Your subscription is about to end
+Telefondan gelen bilgi eksikti, tekrar dene. ⇒ The details from your phone were incomplete, try again.
+Süre doldu ⇒ Expired
+Son gün ⇒ Last day
+Aboneliğinin bitmesine ⇒ Until your subscription ends
+Aboneliğin ⇒ Your subscription
+). Uzatırsan kalan sürenin üstüne 1 yıl eklenir. ⇒ ). Extending adds 1 year on top of the remaining time.
+Jenerik bilgisi alınamadı: ⇒ Could not get intro info:
+Kaldığın yerden devam et ⇒ Resume where you left off
+Dosyadan altyazı dili okunamadı ⇒ Could not read subtitle language from the file
+İkinci altyazı hatası: ⇒ Second subtitle error:
+birinciyle otomatik eşitlendi ⇒ automatically synced to the first
+İnternette ⇒ Online
+altyazı bulunamadı ⇒ subtitles not found
+İnternet altyazısı hatası: ⇒ Online subtitle error:
+DeepL anahtarı geçersiz ⇒ DeepL key is invalid
+DeepL şu an yoğun, biraz sonra tekrar dene ⇒ DeepL is busy right now, try again shortly
+Türkçeye çevriliyor… % ⇒ Translating to Turkish… %
+DeepL çeviri hatası: ⇒ DeepL translation error:
+Anahtar boş geldi, tekrar gönder. ⇒ The key came through empty, send it again.
+DeepL bağlandı ⇒ DeepL connected
+DeepL anahtarı denenemedi: ⇒ Could not test the DeepL key:
+indirme hakkı kaldı ⇒ downloads left
+İnternet altyazısı indirilemedi: ⇒ Online subtitle could not be downloaded:
+canlı/uygun değil ⇒ live/not suitable
+10 sn içinde başlıyor ⇒ starts in 10 s
+Altyazıların dilini tanımak için ekranda konuşma geçmesi gerekiyor; adlar izledikçe dolar. ⇒ Speech has to appear on screen to detect subtitle languages; names fill in as you watch.
+(tanınıyor) ⇒ (detecting)
+bulunamadı, İngilizce seçenekler gösteriliyor. ⇒ not found, showing English options.
+(makine çevirisi) ⇒ (machine translation)
+İkinci altyazı zamanlaması ⇒ Second subtitle timing
+Dosyadaki altyazı bu TV'de yalnızca geciktirilebilir ⇒ Subtitles in the file can only be delayed on this TV
+Kanal açıldı: ⇒ Channel opened:
+yeniden bağlanma ⇒ reconnect
+PIN sıfırlama denemesi ⇒ PIN reset attempt
+Şifre tutmadı, tekrar dene ⇒ Password didn't match, try again
+Takım seçildi ⇒ Team selected
+Odalar alınamadı; köprü bağlantısını kontrol et ⇒ Could not get rooms; check the bridge connection
+Önce Takımım'dan bir takım seç ⇒ Choose a team from My team first
+Kutlama başlıyor ⇒ Celebration starting
+Işıklar kısıldı; 5 saniye sonra geri gelecek ⇒ Lights dimmed; they'll return in 5 seconds
+Maç elle seçildi ⇒ Match selected manually
+Gol kutlaması bu maç için açık ⇒ Goal celebration is on for this match
+Maç için takım seçildi ⇒ Team selected for the match
+gol atınca salon kutlayacak ⇒ the room will celebrate when they score
+Chicago Sanat Enstitüsü ⇒ Art Institute of Chicago
+yeniden bağlanılıyor ⇒ reconnecting
+yeniden deneme hakkı doldu ⇒ retry limit reached
+takıldı ⇒ stalled
+Ağ bağlantısı koptu ⇒ Network connection lost
+Bu listede film veya dizi bulunamadı. Sol menüden Canlı TV’ye geçebilirsin. ⇒ No movies or series in this playlist. You can switch to Live TV from the left menu.
+Sağlayıcıdaki adı: ⇒ Name at provider:
+Maça ⇒ To the match
+Uygulama dili ⇒ App language
