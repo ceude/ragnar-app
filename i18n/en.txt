@@ -873,3 +873,15 @@ Maça ⇒ To the match
 Uygulama dili ⇒ App language
 Baştan başlat ⇒ Start over
 (yerel) ⇒ (bundled)
+Topla oynama ⇒ Possession
+Korner ⇒ Corners
+Ofsayt ⇒ Offsides
+Pas ⇒ Passes
+Top kapma ⇒ Tackles
+Top uzaklaştırma ⇒ Clearances
+Faul ⇒ Fouls
+HÜCUM ⇒ ATTACK
+PAS ⇒ PASSING
+SAVUNMA ⇒ DEFENCE
+DİSİPLİN ⇒ DISCIPLINE
+İY ⇒ HT

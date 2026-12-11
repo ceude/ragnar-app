@@ -873,3 +873,15 @@ Maça ⇒ Zum Spiel
 Uygulama dili ⇒ App-Sprache
 Baştan başlat ⇒ Von vorn beginnen
 (yerel) ⇒ (gebündelt)
+Topla oynama ⇒ Ballbesitz
+Korner ⇒ Ecken
+Ofsayt ⇒ Abseits
+Pas ⇒ Pässe
+Top kapma ⇒ Zweikämpfe
+Top uzaklaştırma ⇒ Klärungsaktionen
+Faul ⇒ Fouls
+HÜCUM ⇒ ANGRIFF
+PAS ⇒ PASSSPIEL
+SAVUNMA ⇒ ABWEHR
+DİSİPLİN ⇒ DISZIPLIN
+İY ⇒ HZ
