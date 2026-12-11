@@ -871,3 +871,5 @@ Bu listede film veya dizi bulunamadı. Sol menüden Canlı TV’ye geçebilirsin
 Sağlayıcıdaki adı: ⇒ Name beim Anbieter:
 Maça ⇒ Zum Spiel
 Uygulama dili ⇒ App-Sprache
+Baştan başlat ⇒ Von vorn beginnen
+(yerel) ⇒ (gebündelt)

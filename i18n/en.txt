@@ -871,3 +871,5 @@ Bu listede film veya dizi bulunamadı. Sol menüden Canlı TV’ye geçebilirsin
 Sağlayıcıdaki adı: ⇒ Name at provider:
 Maça ⇒ To the match
 Uygulama dili ⇒ App language
+Baştan başlat ⇒ Start over
+(yerel) ⇒ (bundled)
