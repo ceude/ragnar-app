@@ -17,7 +17,7 @@ const isLG=!isTV&&(/Web0S|webOS|NetCast/i.test(navigator.userAgent)||typeof wind
 const PLAT=isTV?'samsung':isLG?'lg':'tarayici';
 /* LG: model ve webOS sürümü (kayıtlarda hangi TV olduğu görünsün) */
 const LGDEV=(()=>{if(!isLG)return{};try{const d=(window.webOSSystem&&webOSSystem.deviceInfo)||(window.PalmSystem&&PalmSystem.deviceInfo);return(typeof d==='string'?JSON.parse(d):d)||{}}catch(e){return{}}})();
-let LGBG=0;
+let LGBG=0,HIDT=0,HPOSN=0;
 const U=s=>String(s||'').toLocaleUpperCase('tr');
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return(s>=3600?(s/3600|0)+':':'')+String((s%3600)/60|0).padStart(s>=3600?2:1,'0')+':'+String(s%60).padStart(2,'0')};
 const hhmm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -2123,10 +2123,20 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]'),sd=e.
  if(f){focus(f);return ok(f)}
  if(scr==='player'){if(e.target.closest('#pan,.ov,#nx'))return;if($('#player').classList.contains('ui')&&!cur&&!paused)$('#player').classList.remove('ui');else wake()}
  else if(scr==='live'){const ci=e.target.closest('.chi');if(ci)return tuneLive(REG.get(ci.dataset.key));if(!e.target.closest('#epg,#pan,.ov'))showBand()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(scr==='player'&&PL)histSet(PL,AV.time()/1000,AV.dur()/1000);
+/* Samsung: başka uygulamadan (YouTube, Netflix...) ya da TV kapalıyken dönünce oynatıcı bozuk kalabiliyor (siyah ekran, açılmayan dosya).
+   Kısa süre dışarıda kalındıysa eski yol (restore); uzun sürdüyse ya da restore sonrası görüntü ilerlemiyorsa oynatıcı sıfırdan açılır. */
+function tvHard(why,ms){if(!isTV||AV.st==='none')return;const s=scr,lv=s==='live'&&LV,pl=s==='player'&&PL,cb0=AV.cb,pos=HPOSN;
+ LOG.add('info','Arka plandan dönüldü, oynatıcı yeniden açılıyor',{neden:why,sn:Math.round((ms||0)/1000),ekran:s});
+ try{webapis.avplay.stop()}catch(e){}try{webapis.avplay.close()}catch(e){}AV.st='none';AV.url='';AV.buf=false;AV.same=0;AV.adv=0;AV.lt=-1;
+ if(lv){tuneLive(LV,true)}
+ else if(pl){paused=false;loadingOn('player','Yeniden bağlanılıyor');setTimeout(()=>{if(scr==='player'&&PL===pl)AV.open(API.url(PL),null,Object.assign({},cb0,{start:pos>5?pos:undefined}))},700)}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){HIDT=Date.now();HPOSN=scr==='player'?AV.time()/1000:0;if(scr==='player'&&PL)histSet(PL,AV.time()/1000,AV.dur()/1000);
   /* LG: arka plana alınınca canlı yayını kapat (sağlayıcı bağlantı hakkı boşa gitmesin), öne gelince güncel yerden yeniden aç */
   if(isLG&&scr==='live'&&LV&&AV.st!=='none'){LGBG=1;AV.close()}else AV.suspend()}
- else{if(LGBG){LGBG=0;if(scr==='live'&&LV)tuneLive(LV,true)}else AV.restore();updCheck()}});
+ else{const ms=HIDT?Date.now()-HIDT:0;if(LGBG){LGBG=0;if(scr==='live'&&LV)tuneLive(LV,true)}
+  else if(isTV&&AV.st!=='none'&&(scr==='live'||scr==='player')){if(ms>20000)tvHard('uzun süre',ms);else{AV.restore();const t0=AV.time();setTimeout(()=>{if(!document.hidden&&AV.st==='play'&&!paused&&!lpaused&&(scr==='live'||scr==='player')&&AV.time()===t0)tvHard('ilerlemedi',ms)},5000)}}
+  else if(isTV&&AV.st!=='none'&&ms>20000){try{webapis.avplay.stop();webapis.avplay.close()}catch(e){}AV.st='none';AV.url=''}
+  else AV.restore();updCheck()}});
 /* güncelleme: TV uygulamayı kapatmadan arka planda tuttuğu için, öne gelince ve saatte bir yeni sürüm var mı diye bak */
 let UPD=null;
 function updCheck(){const cfg=window.RAGNAR_CONFIG||{};if(!cfg.appBase||updCheck.busy||scr==='login')return;updCheck.busy=1;const el=document.createElement('script'),fin=()=>{updCheck.busy=0;el.remove()};
