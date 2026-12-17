@@ -885,3 +885,5 @@ PAS ⇒ PASSING
 SAVUNMA ⇒ DEFENCE
 DİSİPLİN ⇒ DISCIPLINE
 İY ⇒ HT
+Aynı kanalın başka yayını aranıyor ⇒ Looking for another stream of this channel
+Yayın açılmadı, aynı kanalın diğer yayınına geçildi:  ⇒ Stream failed, switched to another stream of the same channel: 

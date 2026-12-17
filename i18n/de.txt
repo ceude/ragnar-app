@@ -885,3 +885,5 @@ PAS ⇒ PASSSPIEL
 SAVUNMA ⇒ ABWEHR
 DİSİPLİN ⇒ DISZIPLIN
 İY ⇒ HZ
+Aynı kanalın başka yayını aranıyor ⇒ Suche nach einem anderen Stream dieses Senders
+Yayın açılmadı, aynı kanalın diğer yayınına geçildi:  ⇒ Stream fehlgeschlagen, zu einem anderen Stream desselben Senders gewechselt: 
