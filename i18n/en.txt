@@ -929,3 +929,37 @@ sarı tuş: favoriye ekle ⇒ yellow button: add to favourites
 kapat ⇒ close
 Işıklar ayarlanamadı ⇒ Could not set the lights
 Hue köprüsüne ulaşılamadı. ⇒ Could not reach the Hue bridge.
+OK parlaklık · ▼ renk ⇒ OK brightness · ▼ colour
+lambalar ⇒ lamps
+Renkli ⇒ Colour
+Lambaları konumlandır ⇒ Place lamps
+Odanın şekli ⇒ Room shape
+Odanın kuşbakışı görünüşüne en yakın olanı seç. ⇒ Pick the one closest to the room seen from above.
+Kare ⇒ Square
+Yatay dikdörtgen ⇒ Wide rectangle
+Dikey dikdörtgen ⇒ Tall rectangle
+devam ⇒ next
+vazgeç ⇒ cancel
+TV nerede? ⇒ Where is the TV?
+TV'yi oklarla duvar boyunca kaydır. Krokiyi TV'ye bakarken gördüğün gibi düşün. ⇒ Move the TV along the wall with the arrows. Picture the plan as you see it while facing the TV.
+◀ ▶ TV'yi duvar boyunca kaydırır, köşeyi dönünce yan duvara geçer. ⇒ ◀ ▶ moves the TV along the wall; past a corner it moves to the next wall.
+kaydır ⇒ move
+önceki adım ⇒ previous step
+ nerede? ⇒  – where is it?
+Odada şu an yanıp sönen lamba bu. İmleci krokide o lambanın yerine götür. ⇒ This is the lamp blinking in the room right now. Move the cursor to its place on the plan.
+Yön tuşları ⇒ Arrow keys
+imleci gezdir ⇒ move the cursor
+buraya koy, sıradakine geç ⇒ place here, next lamp
+Sarı tuş ⇒ Yellow button
+bu lambayı atla ⇒ skip this lamp
+önceki lamba ⇒ previous lamp
+şu an · yanıp sönüyor ⇒ now · blinking
+✓ yerleşti ⇒ ✓ placed
+atlandı ⇒ skipped
+Kroki kaydedildi ⇒ Plan saved
+Işıklar şu anki renk ve parlaklıklarıyla görünür. ⇒ Lights are shown in their current colour and brightness.
+ krokisi ⇒  plan
+Lambaların odadaki yerini bir kez işaretle; burada odanın kuşbakışı görünüşü, ışıklar şu anki renk ve parlaklıklarıyla görünür. Üstteki "Lambaları konumlandır" düğmesiyle başla. ⇒ Mark where your lamps are once; a top-down plan of the room will show here with the lights in their current colour and brightness. Start with "Place lamps" above.
+Kroki ⇒ Plan
+nerede? ⇒ – where is it?
+Yön tuşları TV'yi duvar boyunca kaydırır, köşeyi dönünce yan duvara geçer. ⇒ The arrow keys move the TV along the wall; past a corner it moves to the next wall.

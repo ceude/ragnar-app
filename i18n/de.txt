@@ -929,3 +929,37 @@ sarı tuş: favoriye ekle ⇒ gelbe Taste: zu Favoriten
 kapat ⇒ schließen
 Işıklar ayarlanamadı ⇒ Licht konnte nicht eingestellt werden
 Hue köprüsüne ulaşılamadı. ⇒ Hue Bridge nicht erreichbar.
+OK parlaklık · ▼ renk ⇒ OK Helligkeit · ▼ Farbe
+lambalar ⇒ Lampen
+Renkli ⇒ Farbig
+Lambaları konumlandır ⇒ Lampen platzieren
+Odanın şekli ⇒ Raumform
+Odanın kuşbakışı görünüşüne en yakın olanı seç. ⇒ Wähle die Form, die dem Raum von oben am nächsten kommt.
+Kare ⇒ Quadrat
+Yatay dikdörtgen ⇒ Breites Rechteck
+Dikey dikdörtgen ⇒ Hohes Rechteck
+devam ⇒ weiter
+vazgeç ⇒ abbrechen
+TV nerede? ⇒ Wo steht der Fernseher?
+TV'yi oklarla duvar boyunca kaydır. Krokiyi TV'ye bakarken gördüğün gibi düşün. ⇒ Verschiebe den Fernseher mit den Pfeilen an der Wand. Stell dir den Plan so vor, wie du ihn beim Blick auf den Fernseher siehst.
+◀ ▶ TV'yi duvar boyunca kaydırır, köşeyi dönünce yan duvara geçer. ⇒ ◀ ▶ verschiebt den Fernseher an der Wand; nach einer Ecke wechselt er zur nächsten Wand.
+kaydır ⇒ verschieben
+önceki adım ⇒ vorheriger Schritt
+ nerede? ⇒  – wo ist sie?
+Odada şu an yanıp sönen lamba bu. İmleci krokide o lambanın yerine götür. ⇒ Das ist die Lampe, die gerade im Raum blinkt. Bewege den Zeiger an ihre Stelle im Plan.
+Yön tuşları ⇒ Pfeiltasten
+imleci gezdir ⇒ Zeiger bewegen
+buraya koy, sıradakine geç ⇒ hier platzieren, nächste Lampe
+Sarı tuş ⇒ Gelbe Taste
+bu lambayı atla ⇒ diese Lampe überspringen
+önceki lamba ⇒ vorherige Lampe
+şu an · yanıp sönüyor ⇒ jetzt · blinkt
+✓ yerleşti ⇒ ✓ platziert
+atlandı ⇒ übersprungen
+Kroki kaydedildi ⇒ Plan gespeichert
+Işıklar şu anki renk ve parlaklıklarıyla görünür. ⇒ Lichter werden in ihrer aktuellen Farbe und Helligkeit angezeigt.
+ krokisi ⇒  – Plan
+Lambaların odadaki yerini bir kez işaretle; burada odanın kuşbakışı görünüşü, ışıklar şu anki renk ve parlaklıklarıyla görünür. Üstteki "Lambaları konumlandır" düğmesiyle başla. ⇒ Markiere einmal, wo deine Lampen stehen; hier erscheint dann ein Raumplan mit den Lichtern in aktueller Farbe und Helligkeit. Starte oben mit „Lampen platzieren“.
+Kroki ⇒ Raumplan
+nerede? ⇒ – wo ist sie?
+Yön tuşları TV'yi duvar boyunca kaydırır, köşeyi dönünce yan duvara geçer. ⇒ Die Pfeiltasten verschieben den Fernseher an der Wand; nach einer Ecke wechselt er zur nächsten Wand.
