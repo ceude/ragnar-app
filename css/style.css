@@ -1375,3 +1375,52 @@ html.tv .clav{background:#1d2656}
 #lcomp #lctl .lte.h{top:-44px!important}#lcomp #lctl .lte.h.l2{top:-70px!important}#lcomp #lctl .lte.a{top:20px!important}#lcomp #lctl .lte.a.l2{top:46px!important}
 #lcomp #lctl .lte.mn.h{top:-26px!important}#lcomp #lctl .lte.mn.a{top:16px!important}
 #lcomp #lctl .ltt .tn{flex-direction:row!important;align-items:center!important}
+
+/* 1.19.18: Işıklar (Hue kontrol ekranı) */
+#litb{position:relative;padding:4px 0 70px}
+#litb .litt{display:flex;align-items:center;gap:18px;padding-right:130px}#litb .litt h1{font-size:34px;margin:0 auto 0 0}
+#litb .litm{display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:8px}#litb .litm span{font-size:14px;color:var(--mut)}
+#litb .litm u,#litc u{display:block;width:200px;height:8px;border-radius:4px;background:#ffffff1a;text-decoration:none;position:relative}#litb .litm u em,#litc u em{display:block;height:8px;border-radius:4px;background:var(--tx)}
+#litb .litm b{font-size:15px;width:58px}
+#litb .litm.fx{background:var(--s2)!important;color:var(--tx)!important;box-shadow:0 0 0 3px var(--acc)!important}
+#litb .litr{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}#litb .litr .chip{font-size:15px;padding:9px 18px}
+#litb .litr .chip.fx{box-shadow:0 0 0 3px var(--acc)!important}
+#litb .lith{margin-top:22px;font-size:13px;letter-spacing:.12em;font-weight:800;color:var(--mut);text-transform:uppercase}
+#litb .lits{display:flex;gap:12px;margin-top:10px;overflow:hidden;padding:4px}
+#litb .litp{flex:0 0 150px;height:92px;box-sizing:border-box;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;background:var(--s1);border:1px solid #ffffff14}
+#litb .litp span{display:flex}#litb .litp span i{width:22px;height:22px;border-radius:50%;border:2px solid var(--s1);margin-right:-7px}
+#litb .litp b{font-size:15px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#litb .litp small{font-size:12px;color:var(--dim);line-height:15px}
+#litb .litp.on{background:#f2f2f2;color:#111}#litb .litp.on small{color:#555}
+#litb .litp.fx{box-shadow:0 0 0 3px var(--acc)!important;background:#f2f2f2!important;color:#111!important;transform:none}
+#litb .litg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:10px;padding:4px}
+#litb .litl{position:relative;height:150px;box-sizing:border-box;border-radius:12px;padding:16px 14px;background:var(--s1);border:1px solid #ffffff12;text-align:center}
+#litb .litl i{display:flex;width:46px;height:46px;border-radius:50%;margin:0 auto;align-items:center;justify-content:center;color:#111}#litb .litl i svg{width:22px;height:22px}
+#litb .litl.off i{color:var(--dim)}
+#litb .litl b{display:block;margin-top:12px;font-size:15px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#litb .litl small{display:block;font-size:13px;color:var(--mut);line-height:16px}
+#litb .litl u{display:block;height:6px;border-radius:3px;background:#ffffff1a;margin-top:10px;text-decoration:none}#litb .litl u em{display:block;height:6px;border-radius:3px}
+#litb .litl.fx{background:var(--s2)!important;color:var(--tx)!important;box-shadow:0 0 0 3px var(--acc),0 10px 24px #0008!important;transform:none}
+#litb .litl.fx:before,#litb .litl.fx:after{content:'‹';position:absolute;left:8px;bottom:6px;width:24px;height:24px;border-radius:50%;background:#ffffff1f;font-size:17px;font-weight:800;line-height:22px}
+#litb .litl.fx:after{content:'›';left:auto;right:8px}
+#litb .litk,#litc .litk{position:fixed;left:120px;right:48px;bottom:22px;display:flex;gap:26px;font-size:14px;color:var(--mut)}#litb .litk b,#litc .litk b{color:var(--tx)}#litb .litk .r{margin-left:auto}
+#litc{position:fixed;left:0;right:0;bottom:0;height:440px;z-index:30;background:var(--s1);border-top:1px solid #ffffff1a;box-shadow:0 -20px 60px #000c;padding:24px 48px 0 120px;box-sizing:border-box}
+#litc .hlh{display:flex;align-items:center;gap:16px}#litc .hlh i{width:40px;height:40px;border-radius:50%}#litc .hlh b{display:block;font-size:22px}#litc .hlh small{font-size:13px;color:var(--mut)}
+#litc .hlb{display:flex;gap:48px;margin-top:14px}
+#litc .hlw{position:relative;width:250px;height:250px;flex:0 0 250px;border-radius:50%}
+#litc .hlw .w1,#litc .hlw .w2{position:absolute;left:0;top:0;width:250px;height:250px;border-radius:50%}
+#litc .hlw .w1{background:conic-gradient(from 0deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0080,#ff0000)}
+#litc .hlw .w2{background:radial-gradient(circle,#fff 0,rgba(255,255,255,0) 70%);box-shadow:inset 0 0 0 1px #ffffff33}
+#litc .hlw em{position:absolute;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 6px 16px #000a}
+#litc .hlw.edit em{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--acc),0 6px 16px #000a}
+#litc .hlw span{position:absolute;left:0;right:0;bottom:-24px;text-align:center;font-size:13px;color:var(--mut)}
+#litc .hlw.fx2:not(.edit){box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--acc)}
+#litc .hlr{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left}
+#litc .hli{display:flex;align-items:center;gap:14px;min-height:46px;padding:6px 14px;border-radius:8px;font-size:16px;font-weight:700}
+#litc .hli>span{width:230px;flex:0 0 auto;font-size:16px;text-align:left}#litc .hli u{flex:1;width:auto}#litc .hli b{width:70px;text-align:right;font-size:15px}
+#litc .hli.fx2{background:#f2f2f2;color:#111}#litc .hli.fx2 u{background:#0002}#litc .hli.fx2 u em{background:#111}
+#litc .hlct{background:linear-gradient(90deg,#ff9f40,#ffd29a,#fff1d6,#f4f8ff,#cfe0ff)!important;height:12px!important}
+#litc .hlct .k{position:absolute;top:-5px;width:6px;height:22px;margin-left:-3px;border-radius:3px;background:#111!important;box-shadow:0 0 0 2px #fff}
+#litc .hlf{display:flex;gap:10px}#litc .hlf i{width:44px;height:32px;border-radius:7px}#litc .hlf i.sel{box-shadow:0 0 0 3px #111,0 0 0 5px var(--acc)}#litc .hlf small{font-weight:500;color:var(--dim)}
+#litc .hli.fx2 .hlf small{color:#555}
+#litc .hlsw{width:32px;height:32px;border-radius:50%}
+#litc .litk{left:120px}

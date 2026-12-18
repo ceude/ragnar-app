@@ -887,3 +887,45 @@ DİSİPLİN ⇒ DISCIPLINE
 İY ⇒ HT
 Aynı kanalın başka yayını aranıyor ⇒ Looking for another stream of this channel
 Yayın açılmadı, aynı kanalın diğer yayınına geçildi:  ⇒ Stream failed, switched to another stream of the same channel: 
+Işıklar ⇒ Lights
+Tümünü kapat ⇒ Turn all off
+Tümünü aç ⇒ Turn all on
+Hazır ayarlar ⇒ Presets
+Lambalar ⇒ Lamps
+Sinema ⇒ Cinema
+Bebek uykusu ⇒ Baby sleep
+Okuma ⇒ Reading
+Gün ışığı ⇒ Daylight
+Afiş rengi ⇒ Poster colour
+Açık film/dizi ⇒ Open title
+Hue sahnesi ⇒ Hue scene
+Şu an açık · Ragnar ⇒ Active · Ragnar
+Şu an açık · Hue sahnesi ⇒ Active · Hue scene
+Şu an açık · Açık film/dizi ⇒ Active · Open title
+parlaklık ⇒ brightness
+Parlaklık ⇒ Brightness
+renk ve ayarlar ⇒ colour and settings
+kırmızı tuş: Bebek uykusu ⇒ red button: Baby sleep
+Bu odada lamba yok. ⇒ No lamps in this room.
+Hue köprüsünde oda bulunamadı. ⇒ No rooms found on the Hue bridge.
+renkli lamba ⇒ colour lamp
+beyaz lamba ⇒ white lamp
+· beyaz ⇒ · white
+OK ile renk seç ⇒ Press OK to pick a colour
+Oklarla gez · OK bitti ⇒ Move with arrows · OK done
+Beyaz tonu ⇒ White tone
+Sıcak ⇒ Warm
+Doğal ⇒ Natural
+Soğuk ⇒ Cool
+Favori renkler ⇒ Favourite colours
+Henüz yok ⇒ None yet
+★ Bu rengi favorilere ekle ⇒ ★ Add this colour to favourites
+Lambayı kapat ⇒ Turn lamp off
+Lambayı aç ⇒ Turn lamp on
+satır ⇒ row
+değiştir ⇒ change
+seç ⇒ select
+sarı tuş: favoriye ekle ⇒ yellow button: add to favourites
+kapat ⇒ close
+Işıklar ayarlanamadı ⇒ Could not set the lights
+Hue köprüsüne ulaşılamadı. ⇒ Could not reach the Hue bridge.

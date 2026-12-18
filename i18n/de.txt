@@ -887,3 +887,45 @@ DİSİPLİN ⇒ DISZIPLIN
 İY ⇒ HZ
 Aynı kanalın başka yayını aranıyor ⇒ Suche nach einem anderen Stream dieses Senders
 Yayın açılmadı, aynı kanalın diğer yayınına geçildi:  ⇒ Stream fehlgeschlagen, zu einem anderen Stream desselben Senders gewechselt: 
+Işıklar ⇒ Licht
+Tümünü kapat ⇒ Alle aus
+Tümünü aç ⇒ Alle an
+Hazır ayarlar ⇒ Voreinstellungen
+Lambalar ⇒ Lampen
+Sinema ⇒ Kino
+Bebek uykusu ⇒ Babyschlaf
+Okuma ⇒ Lesen
+Gün ışığı ⇒ Tageslicht
+Afiş rengi ⇒ Posterfarbe
+Açık film/dizi ⇒ Geöffneter Titel
+Hue sahnesi ⇒ Hue-Szene
+Şu an açık · Ragnar ⇒ Aktiv · Ragnar
+Şu an açık · Hue sahnesi ⇒ Aktiv · Hue-Szene
+Şu an açık · Açık film/dizi ⇒ Aktiv · Geöffneter Titel
+parlaklık ⇒ Helligkeit
+Parlaklık ⇒ Helligkeit
+renk ve ayarlar ⇒ Farbe und Einstellungen
+kırmızı tuş: Bebek uykusu ⇒ rote Taste: Babyschlaf
+Bu odada lamba yok. ⇒ Keine Lampen in diesem Raum.
+Hue köprüsünde oda bulunamadı. ⇒ Keine Räume auf der Hue Bridge gefunden.
+renkli lamba ⇒ Farblampe
+beyaz lamba ⇒ weiße Lampe
+· beyaz ⇒ · weiß
+OK ile renk seç ⇒ OK zum Farbwählen
+Oklarla gez · OK bitti ⇒ Mit Pfeilen bewegen · OK fertig
+Beyaz tonu ⇒ Weißton
+Sıcak ⇒ Warm
+Doğal ⇒ Neutral
+Soğuk ⇒ Kalt
+Favori renkler ⇒ Lieblingsfarben
+Henüz yok ⇒ Noch keine
+★ Bu rengi favorilere ekle ⇒ ★ Diese Farbe zu Favoriten
+Lambayı kapat ⇒ Lampe aus
+Lambayı aç ⇒ Lampe an
+satır ⇒ Zeile
+değiştir ⇒ ändern
+seç ⇒ wählen
+sarı tuş: favoriye ekle ⇒ gelbe Taste: zu Favoriten
+kapat ⇒ schließen
+Işıklar ayarlanamadı ⇒ Licht konnte nicht eingestellt werden
+Hue köprüsüne ulaşılamadı. ⇒ Hue Bridge nicht erreichbar.
