@@ -980,3 +980,25 @@ OK: şimdi izle ⇒ OK: jetzt ansehen
 OK: hatırlatıcıyı kaldır ⇒ OK: Erinnerung entfernen
 OK: hatırlat ⇒ OK: erinnern
 CANLI ⇒ LIVE
+Hue uyumlu ışık kontrolü ⇒ Hue-kompatible Lichtsteuerung
+Tüm evin ışıkları kapatıldı ⇒ Alle Lichter im Haus sind aus
+Tüm evi kapat ⇒ Ganzes Haus aus
+tüm evi kapat ⇒ ganzes Haus aus
+Kısmen açık ⇒ Teilweise an
+Oda parlaklığı ⇒ Raumhelligkeit
+oda parlaklığı ⇒ Raumhelligkeit
+Sahneler ⇒ Szenen
+Konumlandır ⇒ Lampen platzieren
+renk ⇒ Farbe
+bırak ve kaydet ⇒ loslassen und speichern
+Mavi ⇒ Blau
+renk dairesi ⇒ Farbkreis
+bırak ⇒ loslassen
+gezin ⇒ navigieren
+seç · düzenle ⇒ auswählen · bearbeiten
+Kırmızı ⇒ Rot
+lambayı aç/kapat ⇒ Lampe an/aus
+Mavi tuş: renk dairesi ⇒ Blaue Taste: Farbkreis
+Bu lambanın rengi değiştirilemez, yalnızca parlaklığı ayarlanır. ⇒ Die Farbe dieser Lampe lässt sich nicht ändern, nur die Helligkeit.
+Işıklar şu anki renk ve parlaklıklarıyla. ⇒ Lichter in aktueller Farbe und Helligkeit.
+Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ Markiere einmal, wo die Lampen stehen; der Raum erscheint dann hier von oben.

@@ -980,3 +980,25 @@ OK: şimdi izle ⇒ OK: watch now
 OK: hatırlatıcıyı kaldır ⇒ OK: remove reminder
 OK: hatırlat ⇒ OK: remind me
 CANLI ⇒ LIVE
+Hue uyumlu ışık kontrolü ⇒ Hue compatible light control
+Tüm evin ışıkları kapatıldı ⇒ All lights in the home are off
+Tüm evi kapat ⇒ Turn off whole home
+tüm evi kapat ⇒ whole home off
+Kısmen açık ⇒ Partly on
+Oda parlaklığı ⇒ Room brightness
+oda parlaklığı ⇒ room brightness
+Sahneler ⇒ Scenes
+Konumlandır ⇒ Place lamps
+renk ⇒ colour
+bırak ve kaydet ⇒ release and save
+Mavi ⇒ Blue
+renk dairesi ⇒ colour wheel
+bırak ⇒ release
+gezin ⇒ navigate
+seç · düzenle ⇒ select · edit
+Kırmızı ⇒ Red
+lambayı aç/kapat ⇒ lamp on/off
+Mavi tuş: renk dairesi ⇒ Blue button: colour wheel
+Bu lambanın rengi değiştirilemez, yalnızca parlaklığı ayarlanır. ⇒ This lamp's colour can't be changed, only its brightness.
+Işıklar şu anki renk ve parlaklıklarıyla. ⇒ Lights shown in their current colour and brightness.
+Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ Mark where your lamps are once; the room then appears here from above.
