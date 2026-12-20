@@ -430,7 +430,8 @@ async function rowFill(B,cid,nm){const tok=B.tok;let it=[];try{it=await API.item
  if(!it.length){row.previousElementSibling.remove();row.remove();return}if(B.k==='vod')it=[...it].sort((a,b)=>b.added-a.added);row.dataset.n=nm;
  if(!$('#brows .hb2')&&it.length){const h=heroPromo(B.k,it.slice(0,16));if(h){const b=$('#brows');b.insertAdjacentHTML('afterbegin',h)}}
  row.innerHTML=it.slice(0,16).map(poster).join('')+`<div class="more" data-f data-act="catall" data-t="${B.k}" data-c="${esc(cid)}" data-n="${esc(nm)}"><b>Tümünü gör</b><small>${it.length} ${B.k==='vod'?'film':'dizi'}</small></div>`;
- if(!HKEY&&it[0])setHero(it[0])}
+ /* 1.19.26: afiş alanı yoksa (Filmler/Diziler) her satır yüklendiğinde arka plan resmi değişmesin; arka planı odak belirler */
+ if(!HKEY&&it[0]&&$('#hero'))setHero(it[0])}
 /* bellek: odaktan uzak satırların içini boşalt, yaklaşınca geri doldur */
 let COLDR=null;
 function rowsTrim(rw){if(!BR||rw===COLDR)return;COLDR=rw;const rows=[...$('#brows').children].filter(x=>x.classList.contains('row')&&x.dataset.cat),i=rows.indexOf(rw);
