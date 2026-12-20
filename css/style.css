@@ -1588,3 +1588,38 @@ html.tv .fx{box-shadow:0 0 0 3px #fff}
 #view.tvcat .tgc{width:250px}#view.tvcat .tgc .tcat em{display:inline}
 #view.tvcat .tgl{left:calc(var(--sl) + 258px);width:474px;opacity:.55}
 .tgp .mgo{margin-top:14px}.tgp .mgo .btn svg{width:16px;height:16px}
+/* 1.19.27: tasarım dili 2: yazı, hareket, görseller, durumlar */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--tc:10,13,18}
+/* yazı */
+body{font-variant-numeric:tabular-nums}
+.hb2t>b{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-transform:none}.hb2t>b.s{font-size:34px}
+.hb2t small{letter-spacing:.16em;color:#ffffffa8}
+.hero .tl{letter-spacing:-.02em;line-height:1.05}
+.rt{font-size:22px;font-weight:800;letter-spacing:-.005em}
+.hero .ds,.hb2t p,.dN p{line-height:1.45}
+.hero .ds{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:60ch}
+/* hareket: yalnızca konum, ölçek, saydamlık */
+@keyframes rgPg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rgPn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+@keyframes rgSk{0%,100%{opacity:.55}50%{opacity:1}}
+html.mo #view.enter{animation:rgPg .26s var(--ease)}
+html.mo .ov.on>*{animation:rgPn .24s var(--ease)}
+html.mo #litc{animation:rgPn .24s var(--ease)}
+html.mo .po img,html.mo .hb2i img,html.mo .bd img,html.mo .cw img{transition:opacity .32s var(--ease)}
+html.mo #pbg{transition:opacity .32s var(--ease)!important}
+html.mo .skc i{animation:rgSk 1.4s ease-in-out infinite}
+/* görseller: karartma resmin renginden */
+#pbg::after{background:linear-gradient(90deg,rgb(var(--tc)) 0,rgba(var(--tc),.8) 30%,rgba(var(--tc),.3) 70%,rgba(var(--tc),.65)),linear-gradient(0deg,#0a0d12 0,#0a0d1200 55%)}
+#hero .bd::after{background:linear-gradient(90deg,rgb(var(--tc)) 6%,rgba(var(--tc),.72) 38%,rgba(var(--tc),0) 74%),linear-gradient(0deg,var(--bg) 3%,transparent 48%)}
+/* durumlar: iskelet kartlar */
+.skt{width:220px;height:16px;border-radius:6px;background:#ffffff12;margin:18px 8px 6px}
+.skr{display:flex;gap:16px;padding:10px 8px 12px;overflow:hidden}
+.skc{flex:none;width:150px}.skc i{display:block;height:225px;border-radius:8px;background:#ffffff0d}
+.skc b{display:block;width:110px;height:10px;border-radius:5px;background:#ffffff0f;margin-top:10px}.skc s{display:block;width:70px;height:8px;border-radius:4px;background:#ffffff09;margin-top:7px}
+.row>.skc{margin-right:16px}
+#vg>.skc{display:inline-block;margin:0 16px 18px 0;vertical-align:top}
+/* durumlar: boş / bilgi kartı */
+.empty{position:relative;display:block;max-width:560px;padding:20px 22px 20px 70px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);color:var(--mut);font-size:15px;line-height:1.45;box-sizing:border-box}
+.empty::before{content:"i";position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:10px;background:#ffffff14;color:var(--tx);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;font-style:normal}
+.tgc .empty,.tgl .empty,#litb .empty{padding:14px 16px;font-size:14px}.tgc .empty::before,.tgl .empty::before,#litb .empty::before{display:none}
+html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opacity:0}

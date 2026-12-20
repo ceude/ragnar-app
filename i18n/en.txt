@@ -1003,3 +1003,5 @@ Bu lambanın rengi değiştirilemez, yalnızca parlaklığı ayarlanır. ⇒ Thi
 Işıklar şu anki renk ve parlaklıklarıyla. ⇒ Lights shown in their current colour and brightness.
 Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ Mark where your lamps are once; the room then appears here from above.
 İzle düğmesi ⇒ Watch button
+için bir şey bulamadık. Yazımı kontrol et ya da başka bir ad dene. ⇒ — nothing found. Check the spelling or try another title.
+Sunucu şu an yanıt veremiyor. Biraz sonra tekrar dene. ⇒ The server can't respond right now. Try again shortly.

@@ -1003,3 +1003,5 @@ Bu lambanın rengi değiştirilemez, yalnızca parlaklığı ayarlanır. ⇒ Die
 Işıklar şu anki renk ve parlaklıklarıyla. ⇒ Lichter in aktueller Farbe und Helligkeit.
 Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ Markiere einmal, wo die Lampen stehen; der Raum erscheint dann hier von oben.
 İzle düğmesi ⇒ Ansehen-Taste
+için bir şey bulamadık. Yazımı kontrol et ya da başka bir ad dene. ⇒ – nichts gefunden. Prüfe die Schreibweise oder versuche einen anderen Titel.
+Sunucu şu an yanıt veremiyor. Biraz sonra tekrar dene. ⇒ Der Server antwortet gerade nicht. Versuche es gleich noch einmal.
