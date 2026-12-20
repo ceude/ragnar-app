@@ -1403,7 +1403,7 @@ function focus(e){if(!e)return;if(e.closest&&e.closest('#side')&&$('#app').class
 /* dikey listede odak hep görünür kalsın; kaydırma anlık (LG'de yumuşak kaydırma takılıyordu) */
 let TVLAST=null,TVLID=null;
 /* 1.19.27: hareket sistemi. Sayfa girişi, panel ve resim belirmesi; takılma üretirse o cihazda kendiliğinden kapanır */
-const MO={on:false,j:0,t:0,init(){try{this.on=ST.mo!==0;document.documentElement.classList.toggle('mo',this.on)}catch(e){}},
+const MO={on:false,j:0,t:0,init(){try{/* 1.19.28: hareket sistemi kapalı (Samsung'da takılma yaptı; iki TV aynı davransın) */this.on=false;document.documentElement.classList.toggle('mo',this.on)}catch(e){}},
  page(){if(!this.on)return;const w=$('#view');if(!w)return;w.classList.remove('enter');void w.offsetWidth;w.classList.add('enter');this.t=performance.now();clearTimeout(this.k);this.k=setTimeout(()=>w.classList.remove('enter'),320)},
  jank(d){if(!this.on||d<400||performance.now()-this.t>700)return;if(++this.j>=3){this.on=false;ST.mo=0;try{saveST()}catch(e){}document.documentElement.classList.remove('mo');LOG.add('info','Animasyonlar bu cihazda kapatıldı (takılma yarattı)',{})}}};
 function vScroll(e,c,row){if(!c)return;const cr=c.getBoundingClientRect(),er=e.getBoundingClientRect(),z=cr.height/(c.clientHeight||1)||1;const top=(er.top-cr.top)/z,h=er.height/z,ch=c.clientHeight;
