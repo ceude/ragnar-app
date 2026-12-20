@@ -94,7 +94,9 @@ const API={C:{},
  vodInfo(id){return this.once('vi'+id,()=>this.getR(this.q('get_vod_info','&vod_id='+id)))},
  seriesInfo(id){return this.once('si'+id,()=>this.getR(this.q('get_series_info','&series_id='+id),30000))},
  async epg(id,n){if(ACC.type==='m3u')return[];n=n||4;const k='e'+id+'_'+n,c=this.C[k];if(c&&Date.now()-c.t<300000)return c.v;
-  const j=await this.getR(this.q('get_short_epg','&stream_id='+id+'&limit='+n),10000).catch(()=>null);
+  /* 1.19.25: program bilgisi için istek bütçesi: en az 2,5 sn arayla, 5 dakikada en çok 20 istek; sunucu bir kez reddederse 30 dk hiç istenmez */
+  const now=Date.now();if((this.epgOff||0)>now)return[];this.eq=(this.eq||[]).filter(t=>now-t<300000);if(this.eq.length>=20)return[];const gap=2500-(now-(this.et||0));this.et=now+Math.max(0,gap);this.eq.push(now);if(gap>0)await new Promise(r=>setTimeout(r,gap));
+  const j=await this.getR(this.q('get_short_epg','&stream_id='+id+'&limit='+n),10000).catch(e=>{if(e&&[403,404,429].indexOf(e.code)>=0){this.epgOff=Date.now()+1800000;LOG.add('warn','Program bilgisi istekleri 30 dk durduruldu',{kod:e.code})}return null});
   const v=((j&&j.epg_listings)||[]).map(e=>({title:b64(e.title),desc:b64(e.description),s:((+e.start_timestamp*1000)||Date.parse(String(e.start).replace(' ','T')))+EPGOFF(),e:((+e.stop_timestamp*1000)||Date.parse(String(e.end||e.stop).replace(' ','T')))+EPGOFF()})).filter(x=>x.s&&x.e).sort((a,b)=>a.s-b.s);
   this.C[k]={t:Date.now(),v};return v},
  url(it,alt){if(it.url)return it.url;const b=this.base(),u=ACC.u,p=ACC.p;
