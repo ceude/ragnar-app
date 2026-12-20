@@ -234,10 +234,12 @@ const IMG={q:[],act:{},bad:new Set(),io:null,
  scan(){const L=document.querySelectorAll('img[data-src]:not([data-o])');if(!L.length)return;
   if(!this.io&&'IntersectionObserver' in window)this.io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){if(this.q.indexOf(el)<0)this.q.push(el)}else{const i=this.q.indexOf(el);if(i>=0)this.q.splice(i,1)}this.pump()}),{rootMargin:'250px'});
   L.forEach(el=>{el.setAttribute('data-o','');if(this.bad.has(el.dataset.src))return el.remove();if(this.io)this.io.observe(el);else this.q.push(el)});if(!this.io)this.pump()},
- pump(){const ph=this.panel();for(let i=0;i<this.q.length;i++){const el=this.q[i];if(!el.isConnected||!el.dataset.src){this.q.splice(i--,1);continue}
+ /* 1.19.20: yüklenen resimlerin sınıfı tek karede eklenir; tuşa basıldıktan hemen sonra yeni resim başlatılmaz (LG'de kaydırmayla çakışıp takılıyordu) */
+ mk:[],mark(p){if(!p)return;this.mk.push(p);if(this.mk.length===1)requestAnimationFrame(()=>{const L=this.mk;this.mk=[];L.forEach(x=>x.classList.add('im'))})},
+ pump(){const kd=performance.now()-((window.PKEY&&PKEY.t)||0);if(isLG&&kd<450){clearTimeout(this.pt);this.pt=setTimeout(()=>this.pump(),470-kd);return}const ph=this.panel();for(let i=0;i<this.q.length;i++){const el=this.q[i];if(!el.isConnected||!el.dataset.src){this.q.splice(i--,1);continue}
    const src=el.dataset.src,h=this.host(src),lim=h===ph?2:6;if((this.act[h]||0)>=lim)continue;this.q.splice(i--,1);this.act[h]=(this.act[h]||0)+1;if(this.io)this.io.unobserve(el);
    const done=()=>{this.act[h]--;setTimeout(()=>this.pump(),h===ph?120:0)};
-   el.onload=()=>{el.parentNode&&el.parentNode.classList.add('im');done()};el.onerror=()=>{this.bad.add(src);el.remove();done()};
+   el.onload=()=>{IMG.mark(el.parentNode);done()};el.onerror=()=>{this.bad.add(src);el.remove();done()};
    el.removeAttribute('data-src');el.src=src}}};
 const img=(src,cls,w)=>src&&!IMG.bad.has(src)?`<img decoding="async" data-src="${esc(w?isz(src,w):src)}"${cls?` class="${cls}"`:''}>`:'';
 const row=(h,it)=>it.length?`<div class="rt">${h}</div><div class="row">${it.join('')}</div>`:'';
@@ -1976,7 +1978,9 @@ function liveOpen(rc){const it=LV,pr=pref('l:'+it.id);LRC=rc||0;if(!it.radio&&RA
   error:er=>{if(LV!==it)return;const rc=LRC;LOG.add('player','Canlı yayın hatası ('+clean(it.name)+'): '+erTx(er)+(ready?'':rc?' · yeniden bağlanma '+rc:''),{deneme:rc||ltry,acildi:ready,ms:Date.now()-t0,bicim:alt?'m3u8':'ts',url:url,arsiv:arch});AV.close();
    if(ready||rc){const n=ready?1:rc+1;if(ready&&!recOK())return liveFail(it,er);if(n<=3){const go=()=>{loadingOn('live','Bağlantı koptu, yeniden bağlanılıyor ('+n+'/3)');setTimeout(()=>{if(LV===it&&scr==='live')liveOpen(n)},[2000,5000,10000][n-1])};if(n>=2)return liveFail(it,er,go);go();return}LRC=0;return liveFail(it,er)}
    if(ltry<1&&!arch&&!it.url){ltry=1;loadingOn('live','Diğer yayın biçimi deneniyor');setTimeout(()=>{if(LV===it)liveOpen()},1200);return}
-   liveFail(it,er)}})}
+   liveFail(it,er)}});
+ /* 1.19.20: kopan yayına ilk yeniden bağlanma 8 sn'de açılmazsa beklemeden sonraki adıma (aynı kanalın başka yayını) geç; eskiden sunucu 14 sn'den fazla oyalıyordu */
+ clearTimeout(liveOpen.to);if(rc===1&&!arch&&!it.radio)liveOpen.to=setTimeout(()=>{if(LV===it&&!ready&&AV.url===url&&scr==='live'&&AV.cb.error)AV.cb.error({name:'ZAMAN_ASIMI',message:'8 sn içinde açılmadı'})},8000)}
 function zap(d){const L=CTX.length?CTX:[LV];let p=L.findIndex(c=>c.id===LV.id||c.id===LV.altOf);if(p<0)p=0;tuneLive(L[(p+d+L.length)%L.length])}
 function liveDraw(){const L=CTX.length?CTX:[LV],n=L.length,p=Math.max(0,L.findIndex(c=>c.id===LV.id));
  $('#strip').innerHTML=(n>1?[2,1,0,-1,-2]:[0]).map(o=>{const c=L[(p+o+n*5)%n];return`<div class="chi${o?'':' cur'}" data-key="${reg(c)}"><span>${chNum(c)}</span>${esc(clean(c.name))}</div>`}).join('');
@@ -2193,17 +2197,24 @@ function ok(e){if(!e)return;if(e.tagName==='INPUT')return e.focus();const d=e.da
 const KEYS=['MediaPlayPause','MediaPlay','MediaPause','MediaStop','MediaFastForward','MediaRewind','ChannelUp','ChannelDown','ChannelList','0','1','2','3','4','5','6','7','8','9','ColorF0Red','ColorF1Green','ColorF2Yellow','ColorF3Blue','Info'];
 try{KEYS.forEach(k=>{try{tizen.tvinputdevice.registerKey(k)}catch(e){}})}catch(e){}
 /* akıcılık ölçer: yalnızca tuşa basıldıktan sonraki 0,7 sn boyunca kare sürelerini sayar */
-const PKEY={k:'',t:0};
+var PKEY={k:'',t:0};
 const timed=(n,f)=>function(){const t0=performance.now();try{return f.apply(this,arguments)}finally{PERF.op(n,performance.now()-t0)}};
 const PERF={n:0,slow:0,jank:0,max:0,sent:0,until:0,last:0,on:false,
  kick(){this.until=performance.now()+700;if(!this.on){this.on=true;this.last=0;requestAnimationFrame(t=>this.tick(t))}},
  tick(t){if(this.last){const d=t-this.last;this.n++;if(d>34)this.slow++;if(d>100)this.jank++;if(d>this.max)this.max=d;if(d>250)this.why(d)}this.last=t;if(t<this.until)requestAnimationFrame(x=>this.tick(x));else this.on=false},
  /* ağır işlemler kendi sürelerini bırakır; uzun bir kare olunca son işlemlerle birlikte kayda geçer (oturum başına en fazla 25) */
  ops:[],op(n,ms){if(ms>=30){this.ops.push({n,ms:Math.round(ms),t:performance.now()});if(this.ops.length>8)this.ops.shift()}},logged:0,
+ lf:[],lfInit(){try{if(!window.PerformanceObserver||!(PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame'))return;new PerformanceObserver(l=>l.getEntries().forEach(e=>{this.lf.push(e);if(this.lf.length>6)this.lf.shift()})).observe({type:'long-animation-frame',buffered:false})}catch(e){}},
+ /* uzun karenin içinde ne vardı: betikler (hangi işlev) mi, yoksa çizim/yerleşim mi */
+ lfTx(now,d){const e=this.lf.filter(x=>x.startTime+x.duration>now-d-300).sort((a,b)=>b.duration-a.duration)[0];if(!e)return undefined;
+  const sc=(e.scripts||[]).slice().sort((a,b)=>b.duration-a.duration).slice(0,3).map(x=>{const f=(x.sourceFunctionName||'')||(x.invoker||'').slice(0,40);return f+' '+Math.round(x.duration)+' ms'+(x.forcedStyleAndLayoutDuration>20?' (zorla yerleşim '+Math.round(x.forcedStyleAndLayoutDuration)+')':'')}),scr=(e.scripts||[]).reduce((t,x)=>t+x.duration,0);
+  return 'kare '+Math.round(e.duration)+' ms, betik '+Math.round(scr)+' ms, diğer (çizim, yerleşim, resim) '+Math.max(0,Math.round(e.duration-scr))+' ms'+(sc.length?' · '+sc.join(', '):'')+(' · açılıştan '+Math.round(now/1000)+' sn')},
  why(d){if(this.logged>=25)return;const now=performance.now(),rec=this.ops.filter(o=>now-o.t<d+400).sort((a,b)=>b.ms-a.ms);this.logged++;
-  LOG.add('perf','Takılma '+Math.round(d)+' ms',{sayfa:cv,ekran:scr,tus:PKEY.k,tustan_ms:Math.round(now-PKEY.t),odak:cur?(cur.className||cur.tagName).toString().split(' ').slice(0,2).join(' '):'',islem:rec.slice(0,3).map(o=>o.n+' '+o.ms+' ms').join(', ')||'kayıt yok (resim, ağ ya da çöp toplama)'})},
+  const tus=PKEY.k,tms=Math.round(now-PKEY.t),odk=cur?(cur.className||cur.tagName).toString().split(' ').slice(0,2).join(' '):'',sy=cv,ek=scr;
+  setTimeout(()=>LOG.add('perf','Takılma '+Math.round(d)+' ms',{sayfa:sy,ekran:ek,tus:tus,tustan_ms:tms,odak:odk,islem:rec.slice(0,3).map(o=>o.n+' '+o.ms+' ms').join(', ')||'kayıt yok (resim, ağ ya da çöp toplama)',kare:this.lfTx(now,d)}),400)},
  text(){return this.n?`${this.n} kare ölçüldü, yüzde ${Math.round(this.slow/this.n*100)} yavaş, ${this.jank} takılma, en uzun kare ${Math.round(this.max)} ms`:'henüz ölçüm yok'},
  report(){if(this.n-this.sent<400)return;this.sent=this.n;LOG.add('perf','Akıcılık: '+this.text(),{sayfa:cv})}};
+PERF.lfInit();
 /* ---- sinematik ekran koruyucu: menülerde tuşa basılmazsa ---- */
 let LASTK=Date.now(),SSI=null;
 function ssPics(){const out=[],seen=new Set(),add=(src,title,sub)=>{if(src&&!seen.has(src)){seen.add(src);out.push({src,title,sub})}};
@@ -2356,7 +2367,7 @@ function psubClose(back){const p=$('#psub');if(!p||!p.classList.contains('on'))r
 function sideCur(){const c=$('#side .sn.cur');if(c&&c.closest('#psub'))return $('#side .snp');return c||$('#side .sn')}
 function drawSide(){try{avFill()}catch(e){}setTimeout(()=>SUB.ui(),0);const cv0=$('.sn.cur')&&$('.sn.cur').dataset.v;$('#side').innerHTML=`<div class="sn snp" data-f data-act="psub">${av(PROF(),'s')}<span><b>${esc(PROF().name)}</b><small>Profilim · Profili değiştir</small></span><em>›</em></div><div id="psub"><div class="sn psi" data-f data-act="psgo" data-v="me">${IC.me}<span>Profilim</span></div><div class="sn psi" data-f data-act="psgo" data-v="who">${ICX_SWP}<span>Profili değiştir</span></div></div><div class="snl">`+[['search','Ara'],['home','Ana sayfa'],['series','Diziler'],['films','Filmler'],['live','Canlı TV'],...(PRO()?[['team','Takımım']]:[]),['radio','Radyo'],['amb','Ambiyans'],['settings','Ayarlar']].map(([v,n])=>`<div class="sn" data-f data-act="nav" data-v="${v}">${IC[v]}<span>${n}${v==='settings'?`<small class="sdl">${SUB.txt()}</small>`:''}</span></div>`).join('')+'</div><div class="sbr"><svg viewBox="16 4 168 262" aria-hidden="true">'+HELM+'</svg></div>';if(cv0){const e=$(`.sn[data-v="${cv0}"]`);if(e)e.classList.add('cur')}}
 try{document.documentElement.lang='tr'}catch(e){}
-try{render=timed('sayfa',render);drawSearch=timed('arama',drawSearch);drawSeason=timed('sezon',drawSeason);rinfo=timed('bilgi',rinfo);drawSide=timed('menü',drawSide)}catch(e){}
+try{render=timed('sayfa',render);drawSearch=timed('arama',drawSearch);drawSeason=timed('sezon',drawSeason);rinfo=timed('bilgi',rinfo);drawSide=timed('menü',drawSide);focus=timed('odak',focus);miniDraw=timed('önizleme',miniDraw);liveDraw=timed('kanal listesi',liveDraw);IMG.pump=timed('resim kuyruğu',IMG.pump);IMG.scan=timed('resim tarama',IMG.scan)}catch(e){}
 drawSide();
 $('#pad .pgrid').innerHTML=['1','2','3','4','5','6','7','8','9','DEL','0','ok'].map(k=>`<div class="pk" data-f data-act="pk" data-v="${k}">${k==='ok'?'Tamam':k==='DEL'?'Sil':k}</div>`).join('');
 $$('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]));
