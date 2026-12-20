@@ -1002,3 +1002,4 @@ Mavi tuş: renk dairesi ⇒ Blue button: colour wheel
 Bu lambanın rengi değiştirilemez, yalnızca parlaklığı ayarlanır. ⇒ This lamp's colour can't be changed, only its brightness.
 Işıklar şu anki renk ve parlaklıklarıyla. ⇒ Lights shown in their current colour and brightness.
 Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ Mark where your lamps are once; the room then appears here from above.
+İzle düğmesi ⇒ Watch button

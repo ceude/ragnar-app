@@ -1002,3 +1002,4 @@ Mavi tuş: renk dairesi ⇒ Blaue Taste: Farbkreis
 Bu lambanın rengi değiştirilemez, yalnızca parlaklığı ayarlanır. ⇒ Die Farbe dieser Lampe lässt sich nicht ändern, nur die Helligkeit.
 Işıklar şu anki renk ve parlaklıklarıyla. ⇒ Lichter in aktueller Farbe und Helligkeit.
 Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ Markiere einmal, wo die Lampen stehen; der Raum erscheint dann hier von oben.
+İzle düğmesi ⇒ Ansehen-Taste

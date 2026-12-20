@@ -1582,3 +1582,9 @@ html.tv .fx{box-shadow:0 0 0 3px #fff}
 .ptop,.phead,.tmh{min-height:46px;margin-top:26px;margin-bottom:10px}
 .ptop h1,.phead h1,.tmh h1,#lpw h1{font-size:32px;font-weight:700;letter-spacing:-.01em}
 .sub2{margin:0 0 22px;font-size:15px}
+/* 1.19.24: kategori odaktayken kategori sütunu geniş, kanallara geçince daralır; önizlemede İzle düğmesi */
+.tgc{width:178px}.tgc .tcat em{display:none}
+.tgl{left:calc(var(--sl) + 186px);width:546px}
+#view.tvcat .tgc{width:250px}#view.tvcat .tgc .tcat em{display:inline}
+#view.tvcat .tgl{left:calc(var(--sl) + 258px);width:474px;opacity:.55}
+.tgp .mgo{margin-top:14px}.tgp .mgo .btn svg{width:16px;height:16px}
