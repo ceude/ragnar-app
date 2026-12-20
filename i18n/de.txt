@@ -963,3 +963,20 @@ Lambaların odadaki yerini bir kez işaretle; burada odanın kuşbakışı gör�
 Kroki ⇒ Raumplan
 nerede? ⇒ – wo ist sie?
 Yön tuşları TV'yi duvar boyunca kaydırır, köşeyi dönünce yan duvara geçer. ⇒ Die Pfeiltasten verschieben den Fernseher an der Wand; nach einer Ecke wechselt er zur nächsten Wand.
+Program rehberi ⇒ TV-Programm
+program rehberi ⇒ TV-Programm
+kanal ⇒ Sender
+kategoriler ⇒ Kategorien
+tam ekran izle ⇒ im Vollbild ansehen
+numara ile kanal ⇒ Sender per Nummer
+Son izlenenler ⇒ Zuletzt gesehen
+saat çizelgesi ⇒ Zeitleiste
+izle · arşiv · hatırlat ⇒ ansehen · Archiv · erinnern
+listeye dön ⇒ zurück zur Liste
+Önce bir kategori seç. ⇒ Wähle zuerst eine Kategorie.
+OK: arşivden izle ⇒ OK: aus dem Archiv ansehen
+Geçmiş program ⇒ Vergangene Sendung
+OK: şimdi izle ⇒ OK: jetzt ansehen
+OK: hatırlatıcıyı kaldır ⇒ OK: Erinnerung entfernen
+OK: hatırlat ⇒ OK: erinnern
+CANLI ⇒ LIVE

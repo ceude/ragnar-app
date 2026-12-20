@@ -963,3 +963,20 @@ Lambaların odadaki yerini bir kez işaretle; burada odanın kuşbakışı gör�
 Kroki ⇒ Plan
 nerede? ⇒ – where is it?
 Yön tuşları TV'yi duvar boyunca kaydırır, köşeyi dönünce yan duvara geçer. ⇒ The arrow keys move the TV along the wall; past a corner it moves to the next wall.
+Program rehberi ⇒ TV guide
+program rehberi ⇒ TV guide
+kanal ⇒ channel
+kategoriler ⇒ categories
+tam ekran izle ⇒ watch full screen
+numara ile kanal ⇒ channel by number
+Son izlenenler ⇒ Recently watched
+saat çizelgesi ⇒ timeline
+izle · arşiv · hatırlat ⇒ watch · archive · remind
+listeye dön ⇒ back to list
+Önce bir kategori seç. ⇒ Pick a category first.
+OK: arşivden izle ⇒ OK: watch from archive
+Geçmiş program ⇒ Past programme
+OK: şimdi izle ⇒ OK: watch now
+OK: hatırlatıcıyı kaldır ⇒ OK: remove reminder
+OK: hatırlat ⇒ OK: remind me
+CANLI ⇒ LIVE
