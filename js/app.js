@@ -235,9 +235,9 @@ const SKP=()=>'<div class="skt"></div><div class="skr">'+SKC(7)+'</div><div clas
 /* resmin baskın renginden koyu bir ton: karartma bu renge karışır (yalnızca TMDB resimleri, 92 px küçük kopyadan) */
 const TINT=new Map();
 function tintOf(pic,cb){const u=String(pic||'');if(!/image\.tmdb\.org/.test(u))return cb(null);const k=isz(u,'w92');if(TINT.has(k))return cb(TINT.get(k));
- try{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{try{const c=document.createElement('canvas');c.width=12;c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,12,8);const d=x.getImageData(0,0,12,8).data;let r=0,g=0,b=0,n=0;
+ try{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>setTimeout(()=>{try{/* 1.19.30: renk okuma ekran kartından geri okuma yapmasın (LG'de 419 ms takılma); tuşa basılırken ertelenir */if(performance.now()-((window.PKEY&&PKEY.t)||0)<600)return setTimeout(im.onload,700);const c=document.createElement('canvas');c.width=12;c.height=8;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,12,8);const d=x.getImageData(0,0,12,8).data;let r=0,g=0,b=0,n=0;
   for(let i=0;i<d.length;i+=4){const l=d[i]+d[i+1]+d[i+2];if(l<40||l>700)continue;r+=d[i];g+=d[i+1];b+=d[i+2];n++}if(!n){TINT.set(k,null);return cb(null)}r/=n;g/=n;b/=n;
-  const mx=Math.max(r,g,b,1),f=26/mx;const t=[r*f,g*f,b*f].map(v=>Math.round(Math.min(40,Math.max(6,v)))).join(',');TINT.set(k,t);cb(t)}catch(e){TINT.set(k,null);cb(null)}};im.onerror=()=>{TINT.set(k,null);cb(null)};im.src=k}catch(e){cb(null)}}
+  const mx=Math.max(r,g,b,1),f=26/mx;const t=[r*f,g*f,b*f].map(v=>Math.round(Math.min(40,Math.max(6,v)))).join(',');TINT.set(k,t);cb(t)}catch(e){TINT.set(k,null);cb(null)}},0);im.onerror=()=>{TINT.set(k,null);cb(null)};im.src=k}catch(e){cb(null)}}
 function tintEl(el,pic){if(!el)return;tintOf(pic,t=>{if(el.isConnected||el===document.body)el.style.setProperty('--tc',t||'10,13,18')})}
 const isz=(u,w)=>String(u||'').replace(/(image\.tmdb\.org\/t\/p\/)(original|w\d+)\//,'$1'+w+'/');
 const IMG={q:[],act:{},bad:new Set(),io:null,
