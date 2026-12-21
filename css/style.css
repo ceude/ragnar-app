@@ -1633,3 +1633,9 @@ html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opa
 .tgp #mv .mvl{width:64px;height:64px;border-radius:12px}
 .tgp #mv .mvl img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;opacity:1;object-fit:contain;padding:6px;box-sizing:border-box;background:#14181f}
 .mvl.im i{display:none}
+/* 1.19.32: Takımım: Gözat düğmesi sağ üstte, takım seçicinin sağında; göz atarken şerit aynı yerde */
+.tmh .tmsw{right:262px}
+.tmh .tmbr{position:absolute;right:130px;top:50%;transform:translateY(-50%);margin:0}.tmh .tmbr svg{width:16px;height:16px}
+.tmbrp{position:absolute;right:130px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px}
+.tmbrp span{font-size:13px;font-weight:700;color:var(--acc);padding:6px 12px;border-radius:999px;background:#f0b23a1f;white-space:nowrap}
+.tmh .tmbrp .btn{margin-left:0}

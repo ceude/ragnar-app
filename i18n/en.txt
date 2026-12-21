@@ -1005,3 +1005,11 @@ Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ M
 İzle düğmesi ⇒ Watch button
 için bir şey bulamadık. Yazımı kontrol et ya da başka bir ad dene. ⇒ — nothing found. Check the spelling or try another title.
 Sunucu şu an yanıt veremiyor. Biraz sonra tekrar dene. ⇒ The server can't respond right now. Try again shortly.
+Gözat ⇒ Browse
+Göz atılıyor · kaydedilmedi ⇒ Browsing · not saved
+Takımlarıma ekle ⇒ Add to my teams
+Takımıma dön ⇒ Back to my team
+Göz at ⇒ Browse
+Bir lig ve takım seç; durumuna tek seferlik bakılır, takımlarına eklenmez. ⇒ Pick a league and a team for a one-off look; it is not added to your teams.
+Takımlarına eklendi ⇒ Added to your teams
+En çok 6 takım takip edebilirsin ⇒ You can follow up to 6 teams

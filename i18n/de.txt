@@ -1005,3 +1005,11 @@ Lambaların yerini bir kez işaretle; oda burada kuşbakışı görünür. ⇒ M
 İzle düğmesi ⇒ Ansehen-Taste
 için bir şey bulamadık. Yazımı kontrol et ya da başka bir ad dene. ⇒ – nichts gefunden. Prüfe die Schreibweise oder versuche einen anderen Titel.
 Sunucu şu an yanıt veremiyor. Biraz sonra tekrar dene. ⇒ Der Server antwortet gerade nicht. Versuche es gleich noch einmal.
+Gözat ⇒ Stöbern
+Göz atılıyor · kaydedilmedi ⇒ Ansicht · nicht gespeichert
+Takımlarıma ekle ⇒ Zu meinen Teams
+Takımıma dön ⇒ Zurück zu meinem Team
+Göz at ⇒ Stöbern
+Bir lig ve takım seç; durumuna tek seferlik bakılır, takımlarına eklenmez. ⇒ Wähle eine Liga und ein Team für einen einmaligen Blick; es wird nicht zu deinen Teams hinzugefügt.
+Takımlarına eklendi ⇒ Zu deinen Teams hinzugefügt
+En çok 6 takım takip edebilirsin ⇒ Du kannst bis zu 6 Teams folgen
