@@ -1629,3 +1629,7 @@ html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opa
 /* Canlı TV: kanallardayken seçili kategori sakin görünsün, odak hep kanal listesinde belli olsun */
 #view:not(.tvcat) .tgc .tcat.sel{background:none;color:var(--tx)}
 #view:not(.tvcat) .tgc{opacity:.6}
+/* 1.19.31: önizleme logosu eski "#mv img" kuralına takılıp küçük ve yarı saydam kalıyordu */
+.tgp #mv .mvl{width:64px;height:64px;border-radius:12px}
+.tgp #mv .mvl img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;max-height:none;opacity:1;object-fit:contain;padding:6px;box-sizing:border-box;background:#14181f}
+.mvl.im i{display:none}
