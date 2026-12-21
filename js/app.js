@@ -400,7 +400,9 @@ function gridMore(){if(!GRID)return;const b=$('#vg');if(!b)return;const nx=GRID.
 let MT=null,CT=null;
 function miniDraw(it){const m=$('#mv');if(!m||!it)return;if(miniDraw.k===it&&$('#mepg'))return;miniDraw.k=it;miniStop();m.innerHTML=img(it.icon);
  const cat=(API.C.clive&&null)||'';
- m.insertAdjacentHTML('beforeend',`<span class="mvb">CANLI</span><div class="mvl" style="background:${lcol(it.name)}"><i>${esc(ini(it.name))}</i>${img(it.icon)}</div>`);
+ m.insertAdjacentHTML('beforeend',`<span class="mvb">CANLI</span><div class="mvl" style="background:${lcol(it.name)}"><i>${esc(ini(it.name))}</i></div>`);
+ /* 1.19.29: önizlemedeki logo doğrudan yüklenir (gecikmeli resim yükleyici bu alanı taramıyordu, yalnızca baş harf görünüyordu) */
+ if(it.icon){const lv=m.querySelector('.mvl'),li=new Image();li.onload=()=>{if(lv.isConnected){lv.appendChild(li);lv.classList.add('im')}};li.src=it.icon}
  $('#mi').innerHTML=`<div class="meta">${it.num?`<span>${it.num}</span>`:''}<span>${esc(clean(it.name))}</span>${it.arch?'<span>Arşiv var</span>':''}${isFav(it.id)?'<span>Favori</span>':''}</div><div id="mepg"><span style="color:var(--mut)">Program bilgisi yükleniyor…</span></div><div class="hint3">OK ile tam ekran izle</div><div class="mgo"><div class="btn sm" data-f data-act="live" data-key="${reg(it)}">${IC.play} İzle</div></div>`;
  clearTimeout(miniDraw.t);miniDraw.t=setTimeout(()=>API.epg(it.id,3).then(ep=>{if(!$('#mepg')||miniDraw.k!==it)return;const n=ep.find(e=>e.s<=Date.now()&&e.e>Date.now()),x=ep.find(e=>e.s>Date.now());
   const rw=$(`#chl .lcc[data-id="${CSS.escape(String(it.id))}"]`);if(rw){const a=rw.querySelector('.lnow'),b2=rw.querySelector('.lnx'),g=rw.querySelector('.pg div');if(n&&a){a.textContent=n.title;g.style.width=Math.min(100,(Date.now()-n.s)/(n.e-n.s)*100)+'%'}if(x&&b2)b2.textContent='Sonra: '+x.title+', '+hhmm(x.s)}

@@ -1623,3 +1623,9 @@ html.mo .skc i{animation:rgSk 1.4s ease-in-out infinite}
 .empty::before{content:"i";position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:10px;background:#ffffff14;color:var(--tx);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;font-style:normal}
 .tgc .empty,.tgl .empty,#litb .empty{padding:14px 16px;font-size:14px}.tgc .empty::before,.tgl .empty::before,#litb .empty::before{display:none}
 html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opacity:0}
+/* 1.19.29: beyaz yalnızca odak demek. Odaktaki düğmede beyaz zemin + arada boşluk bırakan beyaz çerçeve; odakta olmayan ana düğme artık beyaz değil */
+#app .btn.pri:not(.fx),#player .btn.pri:not(.fx),#live .btn.pri:not(.fx),.ov .btn.pri:not(.fx){background:#ffffff2e;color:var(--tx)}
+#app .btn.fx,#player .btn.fx,#live .btn.fx,.ov .btn.fx,#nxb.fx{box-shadow:0 0 0 3px #0b0d11,0 0 0 6px #fff!important}
+/* Canlı TV: kanallardayken seçili kategori sakin görünsün, odak hep kanal listesinde belli olsun */
+#view:not(.tvcat) .tgc .tcat.sel{background:none;color:var(--tx)}
+#view:not(.tvcat) .tgc{opacity:.6}
