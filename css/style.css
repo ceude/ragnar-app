@@ -1641,3 +1641,5 @@ html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opa
 .tmbrp{position:absolute;right:130px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px}
 .tmbrp span{font-size:13px;font-weight:700;color:var(--acc);padding:6px 12px;border-radius:999px;background:#f0b23a1f;white-space:nowrap}
 .tmh .tmbrp .btn{margin-left:0}
+/* 1.19.35: odak çerçevesi soldan kesilmesin: satır kabı 12px sola taşar, içerik aynı yerde kalır */
+.rows{left:calc(var(--sl) - 12px);padding-left:12px}
