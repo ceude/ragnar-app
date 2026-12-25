@@ -1643,3 +1643,6 @@ html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opa
 .tmh .tmbrp .btn{margin-left:0}
 /* 1.19.35: odak çerçevesi soldan kesilmesin: satır kabı 12px sola taşar, içerik aynı yerde kalır */
 .rows{left:calc(var(--sl) - 12px);padding-left:12px}
+/* 1.19.36: İzlemeye devam et'te son izlenen kanal kartı: logo ortada, kapak gibi kesilmez */
+.ls.lsl img.lgo{top:38%;left:50%;right:auto;bottom:auto;width:auto;height:auto;max-width:44%;max-height:44%;transform:translate(-50%,-50%);object-fit:contain}
+.ls.lsl::after{background:linear-gradient(0deg,#000b,transparent 55%)}

@@ -1013,3 +1013,4 @@ Göz at ⇒ Stöbern
 Bir lig ve takım seç; durumuna tek seferlik bakılır, takımlarına eklenmez. ⇒ Wähle eine Liga und ein Team für einen einmaligen Blick; es wird nicht zu deinen Teams hinzugefügt.
 Takımlarına eklendi ⇒ Zu deinen Teams hinzugefügt
 En çok 6 takım takip edebilirsin ⇒ Du kannst bis zu 6 Teams folgen
+Canlı ⇒ Live

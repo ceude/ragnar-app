@@ -1013,3 +1013,4 @@ Göz at ⇒ Browse
 Bir lig ve takım seç; durumuna tek seferlik bakılır, takımlarına eklenmez. ⇒ Pick a league and a team for a one-off look; it is not added to your teams.
 Takımlarına eklendi ⇒ Added to your teams
 En çok 6 takım takip edebilirsin ⇒ You can follow up to 6 teams
+Canlı ⇒ Live
