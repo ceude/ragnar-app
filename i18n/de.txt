@@ -1093,3 +1093,36 @@ Bir sorun olduğunda bu ekranın fotoğrafını göndermen yeterli. ⇒ Wenn etw
 Grauerort gemi kamerası ⇒ Grauerort-Schiffskamera
 şahin kamerası ⇒ Falkenkamera
 Açılmıyor ⇒ Startet nicht
+Elmas Avı ⇒ Edelsteinjagd
+Tur ⇒ Runde
+Dikkat ⇒ Achtung
+Bağlanıyor… ⇒ Verbinde…
+Telefonunla katıl ⇒ Mit dem Handy beitreten
+Karekodu telefonunun kamerasıyla tara ya da tarayıcıda aç: ⇒ Scanne den QR-Code mit der Handykamera oder öffne im Browser:
+Oda kodu ⇒ Raumcode
+Oyuncular ⇒ Spieler
+Bekleniyor ⇒ Warten
+Oyunu başlat ⇒ Spiel starten
+Başlamak için en az 2 oyuncu gerekiyor ⇒ Zum Starten braucht es mindestens 2 Spieler
+karar verdi ⇒ entschieden
+Devam mı, kampa dönüş mü? ⇒ Weitergehen oder zurück ins Lager?
+Kararını telefonundan ver ⇒ Entscheide auf deinem Handy
+Kararlar açılıyor ⇒ Entscheidungen werden aufgedeckt
+Sıradaki kart… ⇒ Nächste Karte…
+Mağara çöktü! ⇒ Die Höhle ist eingestürzt!
+Tur bitti ⇒ Runde vorbei
+Sonraki tur ⇒ Nächste Runde
+Oyun bitti ⇒ Spiel vorbei
+Yeniden oyna ⇒ Nochmal spielen
+Kampta ⇒ Im Lager
+Oyunu bitirmek istiyor musun? ⇒ Möchtest du das Spiel beenden?
+Evet, bitir ⇒ Ja, beenden
+Hayır, devam ⇒ Nein, weiter
+Kalıntı ⇒ Relikt
+Örümcekler ⇒ Spinnen
+Yılanlar ⇒ Schlangen
+Ateş ⇒ Feuer
+Kaya düşmesi ⇒ Steinschlag
+Mumya ⇒ Mumie
+Oyun yüklenemedi ⇒ Das Spiel konnte nicht geladen werden
+Maden ⇒ Mine

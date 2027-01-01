@@ -1093,3 +1093,36 @@ Bir sorun olduğunda bu ekranın fotoğrafını göndermen yeterli. ⇒ If somet
 Grauerort gemi kamerası ⇒ Grauerort ship cam
 şahin kamerası ⇒ falcon cam
 Açılmıyor ⇒ Not working
+Elmas Avı ⇒ Gem Hunt
+Tur ⇒ Round
+Dikkat ⇒ Careful
+Bağlanıyor… ⇒ Connecting…
+Telefonunla katıl ⇒ Join with your phone
+Karekodu telefonunun kamerasıyla tara ya da tarayıcıda aç: ⇒ Scan the QR code with your phone camera or open it in a browser:
+Oda kodu ⇒ Room code
+Oyuncular ⇒ Players
+Bekleniyor ⇒ Waiting
+Oyunu başlat ⇒ Start the game
+Başlamak için en az 2 oyuncu gerekiyor ⇒ At least 2 players are needed to start
+karar verdi ⇒ decided
+Devam mı, kampa dönüş mü? ⇒ Keep going or back to camp?
+Kararını telefonundan ver ⇒ Decide on your phone
+Kararlar açılıyor ⇒ Revealing choices
+Sıradaki kart… ⇒ Next card…
+Mağara çöktü! ⇒ The cave collapsed!
+Tur bitti ⇒ Round over
+Sonraki tur ⇒ Next round
+Oyun bitti ⇒ Game over
+Yeniden oyna ⇒ Play again
+Kampta ⇒ At camp
+Oyunu bitirmek istiyor musun? ⇒ Do you want to end the game?
+Evet, bitir ⇒ Yes, end it
+Hayır, devam ⇒ No, continue
+Kalıntı ⇒ Relic
+Örümcekler ⇒ Spiders
+Yılanlar ⇒ Snakes
+Ateş ⇒ Fire
+Kaya düşmesi ⇒ Rockfall
+Mumya ⇒ Mummy
+Oyun yüklenemedi ⇒ The game could not be loaded
+Maden ⇒ Mine
