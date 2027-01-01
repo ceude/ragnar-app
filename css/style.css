@@ -1651,3 +1651,7 @@ html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opa
 .whoN .wp b small{display:none}
 .whoN .wp.fx b{opacity:1;font-size:20px}
 .whoN .wp.fx b small{display:inline}
+/* 1.19.40: LG: Canlı TV listesinde ekran dışındaki kanal satırları çizilmez, liste kendi katmanında kayar (ilk açılış ve ilk aşağı inişte 0,9–1,5 sn donma) */
+html.lg .tgl{contain:strict;will-change:scroll-position}
+html.lg .tgl .lcc{content-visibility:auto;contain-intrinsic-size:400px 56px}
+html.lg .tgc{contain:strict;will-change:scroll-position}

@@ -1,1 +1,1 @@
-window.RAGNAR_REMOTE={version:'1.19.39'};
+window.RAGNAR_REMOTE={version:'1.19.40'};
