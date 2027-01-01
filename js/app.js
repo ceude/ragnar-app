@@ -332,8 +332,9 @@ function homeRestore(tok){if(!HPOS)return;const P=HPOS,t0=Date.now();const tryIt
   if(!row&&!P.title)row=R[P.ri];
   if(row){const I=[...row.querySelectorAll('[data-f]')];const el=(P.key&&I.find(x=>x.dataset.key===P.key))||I[Math.min(Math.max(P.ii,0),I.length-1)];if(el){HPOS=null;focus(el);return}}
   if(Date.now()-t0<8000)setTimeout(tryIt,250);else HPOS=null};tryIt()}
+/* 1.19.42: yükleme iskeleti ilk dolu şerit gelince (ya da yükleme bitince) kalkar; boş şerit görünmez */
 AF.home=async(a,tok)=>{homeRestore(tok);const cw=cwList();let first=null,n=0;
- const put=h=>{if(tok!==RT||!$('#hmore'))return;const sp=$('#hmore > .spin');if(sp)sp.remove();$('#hmore').insertAdjacentHTML('beforeend',h);n++;if(!cur||!cur.isConnected)focus($('#view [data-f]:not(.subc)')||$('#view [data-f]'))};
+ const put=h=>{if(tok!==RT||!$('#hmore'))return;$$('#hmore > .spin,#hmore > .skt,#hmore > .skr').forEach(x=>x.remove());$('#hmore').insertAdjacentHTML('beforeend',h);n++;if(!cur||!cur.isConnected)focus($('#view [data-f]:not(.subc)')||$('#view [data-f]'))};
  if(cw.length){const e0=$('#hrows .ls:not(.lsl)'),h=e0&&REG.get(e0.dataset.key);if(h)setHero(h)}
  try{const fav=FAVL.filter(f=>!isInfoCh(f)),ids={};fav.forEach(f=>ids[f.id]=1);let rest=[];
   if(fav.length<14){const lcs=visCats('live',await API.cats('live')).filter(c=>!catLocked(c));if(lcs[0])rest=(await API.items('live',lcs[0].id)).filter(c=>!isInfoCh(c)&&!ids[c.id])}
@@ -343,7 +344,7 @@ AF.home=async(a,tok)=>{homeRestore(tok);const cw=cwList();let first=null,n=0;
   let it=await API.items(k,cs[0].id).catch(()=>[]);if(tok!==RT)return;if(k==='vod')it=[...it].sort((x,y)=>y.added-x.added);
   if(!first&&it[0]){first=it[0];if(!cw.length)setHero(first)}
   if(it.length)put(row(`${k==='vod'?'Filmler':'Diziler'}, ${esc(catNm(cs[0]))}`,it.slice(0,16).map(poster)))}
- if(tok!==RT)return;const sp=$('#hmore > .spin');if(sp)sp.remove();if(!n&&!cw.length&&!FAVL.length)$('#hmore').innerHTML='<div class="empty">Bu listede film veya dizi bulunamadı. Sol menüden Canlı TV’ye geçebilirsin.</div>';
+ if(tok!==RT)return;$$('#hmore > .spin,#hmore > .skt,#hmore > .skr').forEach(x=>x.remove());if(!n&&!cw.length&&!FAVL.length)$('#hmore').innerHTML='<div class="empty">Bu listede film veya dizi bulunamadı. Sol menüden Canlı TV’ye geçebilirsin.</div>';
  if(!cur||!cur.isConnected)focus($('#view [data-f]'))};
 function setHero(it){const k=reg(it);if(!$('#hero')){pbgSet(it);return}if(HKEY===k)return;HKEY=k;let v=it;
  if(it.k==='ep'){const sr=REG.get('series:'+it.sid)||{},h=HIST['ep:'+it.id],nx=!(h&&h.t>30);v={k:'series',id:it.sid,name:it.sname,icon:it.scover,bd:sr.bd,year:sr.year,genre:sr.genre,rating:sr.rating,dur:nx?`Sıradaki bölüm: S${it.season}:B${it.num}`:`S${it.season}:B${it.num}, ${Math.max(1,Math.round((h.d-h.t)/60))} dk kaldı`,plot:sr.plot||it.name}}
