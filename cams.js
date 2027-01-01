@@ -1,9 +1,9 @@
 /* Dünya şehirleri: canlı şehir kameraları (YouTube canlı yayınları).
-   Her şehir: {c:'Ad', ulke:'Ülke', tz:'Saat dilimi', cams:[{n:'Kamera adı', v:'YouTube video kimliği'}]}
+   Her şehir: {c:'Ad', ulke:'Ülke', tz:'Saat dilimi', cams:[{n:'Kamera adı', v:'YouTube video kimliği'} ya da {n:'Kamera adı', ch:'YouTube kanal kimliği (UC…), kanalın o anki canlı yayını'}]}
    Yayında olmayan ya da gömülmeye kapalı olanlar TV'de atlanır ve kayda düşer. */
 window.RAGNAR_CAMS=[
  {c:'İstanbul',ulke:'Türkiye',tz:'Europe/Istanbul',cams:[
-  {n:'Haliç · Galata ve Kız Kulesi',v:'z28BF_rMXgo'}]},
+  {n:'Haliç · Clarion Golden Horn',ch:'UCsuYe1DdSCqki_HlwalNNLg'}]},
  {c:'Hamburg',ulke:'Almanya',tz:'Europe/Berlin',cams:[
   {n:'Michel ve liman',v:'OmyDLXvaus4'}]},
  {c:'Münih',ulke:'Almanya',tz:'Europe/Berlin',cams:[
@@ -20,8 +20,6 @@ window.RAGNAR_CAMS=[
   {n:'De Dam meydanı',v:'Gd9d4q6WvUY'}]},
  {c:'Prag',ulke:'Çekya',tz:'Europe/Prague',cams:[
   {n:'Şehir manzarası',v:'kvYMIaXclIE'}]},
- {c:'Venedik',ulke:'İtalya',tz:'Europe/Rome',cams:[
-  {n:'Dönen kamera',v:'a1mcaV3Sf9U'}]},
  {c:'Dolomitler',ulke:'İtalya',tz:'Europe/Rome',cams:[
   {n:'Alp panoraması',v:'Y1qp-EVF_oU'}]},
  {c:'Porto',ulke:'Portekiz',tz:'Europe/Lisbon',cams:[

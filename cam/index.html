@@ -11,12 +11,13 @@ html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
 <script>
 (function(){
 var q={};location.search.slice(1).split('&').forEach(function(x){var a=x.split('=');if(a[0])q[a[0]]=decodeURIComponent(a[1]||'')});
-var id=q.v||'',mute=q.m==='1',P=null,sent=false,started=false;
+var id=q.v||'',ch=q.ch||'',mute=q.m==='1',P=null,sent=false,started=false;
 function post(o){o.rg='cam';o.v=id;try{parent.postMessage(o,'*')}catch(e){}}
-if(!/^[\w-]{11}$/.test(id)){post({st:'error',code:'id'});return}
+/* ch: kanalın o anki canlı yayını (yayın yeniden başlayınca değişen video kimliğine takılmaz) */
+if(ch?!/^UC[\w-]{22}$/.test(ch):!/^[\w-]{11}$/.test(id)){post({st:'error',code:'id'});return}
 window.onYouTubeIframeAPIReady=function(){
- P=new YT.Player('p',{videoId:id,host:'https://www.youtube.com',
-  playerVars:{autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,modestbranding:1,playsinline:1,cc_load_policy:0,origin:location.origin},
+ P=new YT.Player('p',{videoId:ch?'live_stream':id,host:'https://www.youtube.com',
+  playerVars:{channel:ch||undefined,autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,modestbranding:1,playsinline:1,cc_load_policy:0,origin:location.origin},
   events:{
    onReady:function(e){try{e.target.mute();e.target.setPlaybackQuality('highres');e.target.playVideo()}catch(x){}
     /* sessiz başlatma da engellenirse bir kez daha dene */

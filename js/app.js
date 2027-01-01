@@ -819,10 +819,10 @@ const CAM={L:null,on:false,ci:0,ki:0,mute:false,bad:new Set(),tries:0,t:null,
   let el=$('#camv');if(!el){el=document.createElement('div');el.id='camv';el.innerHTML='<iframe id="camf" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" scrolling="no"></iframe><div id="caml"></div><div id="camw"></div>';document.body.appendChild(el)}
   el.classList.add('on');this.load()},
  load(){const c=this.L[this.ci],k=c.cams[this.ki];clearTimeout(this.t);$('#camw').textContent='';$('#camw').classList.add('on');$('#camw').textContent=`${c.c} · ${k.n} yükleniyor…`;
-  $('#camf').src=CAMURL+'?v='+encodeURIComponent(k.v)+'&m='+(this.mute?1:0);this.label()},
+  $('#camf').src=CAMURL+'?v='+encodeURIComponent(k.v||k.ch)+(k.ch?'&ch='+encodeURIComponent(k.ch):'')+'&m='+(this.mute?1:0);this.label()},
  label(){const c=this.L[this.ci],k=c.cams[this.ki],l=$('#caml');if(!l)return;l.innerHTML=`<b>${esc(c.c)}</b><span>${esc(k.n)}</span><small>${this.tm(c)} · ${this.ki+1}/${c.cams.length} · ${this.radio?'▲ ▼ şehir, ◀ ▶ afiş ve tablolar':'◀ ▶ kamera, ▲ ▼ şehir'}</small>`;l.classList.add('on');clearTimeout(this.lt);this.lt=setTimeout(()=>l.classList.remove('on'),6000)},
  step(dc,dk){const L=this.L;if(dc){this.ci=(this.ci+dc+L.length)%L.length;this.ki=0}else{const n=L[this.ci].cams.length;this.ki=(this.ki+dk+n)%n}this.tries=0;this.load()},
- skip(why){const c=this.L[this.ci],k=c.cams[this.ki];this.bad.add(k.v);LOG.add('warn','Şehir kamerası açılamadı',{sehir:c.c,kamera:k.n,v:k.v,neden:why});
+ skip(why){const c=this.L[this.ci],k=c.cams[this.ki];this.bad.add(k.v);LOG.add('warn','Şehir kamerası açılamadı',{sehir:c.c,kamera:k.n,v:k.v||k.ch,neden:why});
   if(++this.tries>=c.cams.length){$('#camw').textContent=`${c.c}: şu an yayında kamera yok. ▲ ▼ ile başka şehre geç.`;$('#camw').classList.add('on');return}
   osd(`${k.n} şu an yayında değil, sıradakine geçiliyor`);const n=c.cams.length;this.ki=(this.ki+1)%n;this.load()},
  /* radyo modunda kamera açılınca TV radyo yayınını durdurabiliyor: durmuşsa yeniden çal, olmazsa kanalı yeniden aç */
@@ -831,8 +831,8 @@ const CAM={L:null,on:false,ci:0,ki:0,mute:false,bad:new Set(),tries:0,t:null,
   try{if(st==='PAUSED'||st==='READY'){webapis.avplay.play();AV.st='play';return}}catch(e){}
   try{webapis.avplay.restore();webapis.avplay.play();AV.st='play';return}catch(e){}
   if(LV&&typeof liveOpen==='function'&&this.ro++<1){const it=LV;setTimeout(()=>{if(LV===it&&this.on)liveOpen()},300)}},
- msg(m){if(!this.on||!m||m.rg!=='cam')return;const c=this.L[this.ci],k=c.cams[this.ki];if(m.v!==k.v)return;
-  if(m.st==='playing'){$('#camw').classList.remove('on');this.tries=0;if(this.radio){[300,2000,6000].forEach(ms=>setTimeout(()=>this.keep('kamera açıldı'),ms))}LOG.add('info','Şehir kamerası oynuyor',{sehir:c.c,kamera:k.n,v:k.v,ses:this.mute?'kapalı':'açık'})}
+ msg(m){if(!this.on||!m||m.rg!=='cam')return;const c=this.L[this.ci],k=c.cams[this.ki];if(m.v!==(k.v||k.ch))return;
+  if(m.st==='playing'){$('#camw').classList.remove('on');this.tries=0;if(this.radio){[300,2000,6000].forEach(ms=>setTimeout(()=>this.keep('kamera açıldı'),ms))}LOG.add('info','Şehir kamerası oynuyor',{sehir:c.c,kamera:k.n,v:k.v||k.ch,ses:this.mute?'kapalı':'açık'})}
   else if(m.st==='quality')LOG.add('info','Şehir kamerası kalitesi',{sehir:c.c,kamera:k.n,kalite:m.q,secenekler:m.lv||'',saniye:m.sn});
   else if(m.st==='muted')LOG.add('warn','Şehir kamerası sesi açılamadı',{sehir:c.c});
   else if(m.st==='error'||m.st==='notlive'||m.st==='timeout'||m.st==='ended')this.skip(m.st+(m.code!=null?' '+m.code:''))},
