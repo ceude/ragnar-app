@@ -1126,3 +1126,10 @@ Kaya düşmesi ⇒ Rockfall
 Mumya ⇒ Mummy
 Oyun yüklenemedi ⇒ The game could not be loaded
 Maden ⇒ Mine
+Bekleniyor: ⇒ Waiting for:
+kampa gönder ⇒ send to camp
+Yerde ⇒ On the ground
+Kişi başı ⇒ Each player
+Kartta kalan ⇒ Left on card
+Oyundan çık ⇒ Quit game
+Oyun menüsü ⇒ Game menu

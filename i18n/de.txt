@@ -1126,3 +1126,10 @@ Kaya düşmesi ⇒ Steinschlag
 Mumya ⇒ Mumie
 Oyun yüklenemedi ⇒ Das Spiel konnte nicht geladen werden
 Maden ⇒ Mine
+Bekleniyor: ⇒ Warten auf:
+kampa gönder ⇒ ins Lager schicken
+Yerde ⇒ Am Boden
+Kişi başı ⇒ Pro Spieler
+Kartta kalan ⇒ Bleibt liegen
+Oyundan çık ⇒ Spiel beenden
+Oyun menüsü ⇒ Spielmenü
