@@ -755,7 +755,7 @@ Maç başlıyor ⇒ Match starting
 BUGÜN ⇒ TODAY
 Şehir kamera listesi alınamadı ⇒ Could not get the city camera list
 Şehir kamerası açılamadı ⇒ Could not open the city camera
-şu an yayında kamera yok. ▲ ▼ ile başka şehre geç. ⇒ no camera is live right now. Use ▲ ▼ to switch city.
+şu an yayında kamera yok. ◀ ▶ ya da ▲ ▼ ile başka kameraya geç. ⇒ no camera is live right now. Use ◀ ▶ or ▲ ▼ to switch camera.
 şu an yayında değil, sıradakine geçiliyor ⇒ is not live right now, switching to the next
 kamera açıldı ⇒ camera opened
 Şehir kamerası oynuyor ⇒ City camera playing

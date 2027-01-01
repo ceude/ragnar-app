@@ -755,7 +755,7 @@ Maç başlıyor ⇒ Spiel beginnt
 BUGÜN ⇒ HEUTE
 Şehir kamera listesi alınamadı ⇒ Die Stadtkameraliste konnte nicht abgerufen werden
 Şehir kamerası açılamadı ⇒ Die Stadtkamera konnte nicht geöffnet werden
-şu an yayında kamera yok. ▲ ▼ ile başka şehre geç. ⇒ derzeit ist keine Kamera live. Wechsle mit ▲ ▼ die Stadt.
+şu an yayında kamera yok. ◀ ▶ ya da ▲ ▼ ile başka kameraya geç. ⇒ derzeit ist keine Kamera live. Wechsle mit ◀ ▶ oder ▲ ▼ die Kamera.
 şu an yayında değil, sıradakine geçiliyor ⇒ ist derzeit nicht live, es wird zur nächsten gewechselt
 kamera açıldı ⇒ Kamera geöffnet
 Şehir kamerası oynuyor ⇒ Stadtkamera läuft
