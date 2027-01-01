@@ -10,9 +10,28 @@ html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
 </style></head><body><div id="wrap"><div id="p"></div></div>
 <script>
 (function(){
-var q={};location.search.slice(1).split('&').forEach(function(x){var a=x.split('=');if(a[0])q[a[0]]=decodeURIComponent(a[1]||'')});
+var q={};location.search.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0)q[x.slice(0,i)]=decodeURIComponent(x.slice(i+1))});
 var id=q.v||'',ch=q.ch||'',mute=q.m==='1',P=null,sent=false,started=false;
 function post(o){o.rg='cam';o.v=id;try{parent.postMessage(o,'*')}catch(e){}}
+/* h: YouTube dışı canlı yayın (HLS, .m3u8). TV'lerin kendi oynatıcısı HLS'yi doğrudan açar; açamayan tarayıcıda hls.js kullanılır */
+if(q.h){
+ if(!/^https?:\/\//.test(q.h)){post({st:'error',code:'id'});return}
+ var W=document.getElementById('wrap');W.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;transform:none;min-width:0;min-height:0';
+ var vd=document.createElement('video');vd.id='p';vd.muted=true;vd.autoplay=true;vd.setAttribute('playsinline','');vd.style.objectFit='cover';vd.style.background='#000';
+ W.replaceChild(vd,document.getElementById('p'));
+ var go=function(){try{var pr=vd.play();if(pr&&pr.catch)pr.catch(function(){})}catch(x){}};
+ vd.addEventListener('playing',function(){if(started)return;started=true;post({st:'playing',title:''});
+  if(!mute){try{vd.muted=false;vd.volume=1}catch(x){}setTimeout(function(){if(vd.paused){vd.muted=true;go();post({st:'muted'})}},1500)}});
+ vd.addEventListener('error',function(){post({st:'error',code:'hls'})});
+ vd.addEventListener('ended',function(){post({st:'ended'})});
+ if(vd.canPlayType('application/vnd.apple.mpegurl')){vd.src=q.h;go()}
+ else{var hs=document.createElement('script');hs.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+  hs.onload=function(){if(!window.Hls||!Hls.isSupported()){vd.src=q.h;go();return}
+   var H=new Hls({liveSyncDurationCount:3});H.on(Hls.Events.ERROR,function(e,d){if(d&&d.fatal)post({st:'error',code:'hls '+(d.details||'')})});
+   H.on(Hls.Events.MANIFEST_PARSED,go);H.loadSource(q.h);H.attachMedia(vd)};
+  hs.onerror=function(){vd.src=q.h;go()};document.head.appendChild(hs)}
+ setTimeout(function(){if(!started)post({st:'timeout'})},25000);
+ return}
 /* ch: kanalın o anki canlı yayını (yayın yeniden başlayınca değişen video kimliğine takılmaz) */
 if(ch?!/^UC[\w-]{22}$/.test(ch):!/^[\w-]{11}$/.test(id)){post({st:'error',code:'id'});return}
 window.onYouTubeIframeAPIReady=function(){

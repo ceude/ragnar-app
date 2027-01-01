@@ -1,5 +1,5 @@
 /* Dünya şehirleri: canlı şehir kameraları (YouTube canlı yayınları).
-   Her şehir: {c:'Ad', ulke:'Ülke', tz:'Saat dilimi', cams:[{n:'Kamera adı', v:'YouTube video kimliği'} ya da {n:'Kamera adı', ch:'YouTube kanal kimliği (UC…), kanalın o anki canlı yayını'}]}
+   Her şehir: {c:'Ad', ulke:'Ülke', tz:'Saat dilimi', cams:[{n:'Kamera adı', v:'YouTube video kimliği'} ya da {n:'Kamera adı', ch:'YouTube kanal kimliği (UC…), kanalın o anki canlı yayını'} ya da {n:'Kamera adı', h:'HLS adresi (.m3u8), YouTube dışı yayın'}]}
    Yayında olmayan ya da gömülmeye kapalı olanlar TV'de atlanır ve kayda düşer. */
 window.RAGNAR_CAMS=[
  {c:'İstanbul',ulke:'Türkiye',tz:'Europe/Istanbul',cams:[
@@ -13,8 +13,11 @@ window.RAGNAR_CAMS=[
  {c:'Hildesheim',ulke:'Almanya',tz:'Europe/Berlin',cams:[
   {n:'Marktplatz',v:'671yJ4jELFg'}]},
  {c:'Landshut',ulke:'Almanya',tz:'Europe/Berlin',cams:[
+  {n:'Heilig-Geist-Kirche',v:'DKRm65o_BBw'},
+  {n:'Burg Trausnitz · şahin kamerası',v:'9gqH_HAk6_E'},
   {n:'Kloster Furth',v:'7dMb8NW1fD4'}]},
  {c:'Stade',ulke:'Almanya',tz:'Europe/Berlin',cams:[
+  {n:'Stadthafen',h:'https://cdn.livespotting.com/vpu/pc00u42u/3h4he01n.m3u8'},
   {n:'Elbe · Grauerort gemi kamerası',v:'G_XHmIlff9A'}]},
  {c:'Amsterdam',ulke:'Hollanda',tz:'Europe/Amsterdam',cams:[
   {n:'De Dam meydanı',v:'Gd9d4q6WvUY'}]},

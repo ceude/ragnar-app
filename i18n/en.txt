@@ -1091,3 +1091,4 @@ Avusturya kameraları ⇒ Austria cameras
 earthTV dünya ⇒ earthTV world
 Bir sorun olduğunda bu ekranın fotoğrafını göndermen yeterli. ⇒ If something goes wrong, just send a photo of this screen.
 Grauerort gemi kamerası ⇒ Grauerort ship cam
+şahin kamerası ⇒ falcon cam
