@@ -1179,3 +1179,102 @@ Tek kartın kalınca telefonda Son kart! düğmesine bas, yoksa 2 kart çekersin
 Elini bitiren, diğerlerinin elindeki kartların puanını alır. İlk 200 puana ulaşan kazanır. ⇒ Wer zuerst keine Karten mehr hat, bekommt die Punkte der übrigen Karten. Wer zuerst 200 Punkte hat, gewinnt.
 Elini bitiren, diğerlerinin elindeki kartların puanını alır. Hedef puana ilk ulaşan kazanır. ⇒ Wer zuerst keine Karten mehr hat, bekommt die Punkte der übrigen Karten. Wer zuerst das Ziel erreicht, gewinnt.
 Hedef puan ⇒ Zielpunkte
+Şehir Kralı ⇒ Städte-Tycoon
+Ziyaret ⇒ Besuch
+Kalan süre ⇒ Restzeit
+Oyun süresi ⇒ Spieldauer
+Sınırsız ⇒ Unbegrenzt
+30 dk ⇒ 30 Min.
+60 dk ⇒ 60 Min.
+90 dk ⇒ 90 Min.
+$1500 ile başla, şehirleri satın al, renk grubunu tamamla, ev ve otel kur. Süre dolunca en zengin olan kazanır. ⇒ Starte mit $1500, kaufe Städte, vervollständige Farbgruppen, baue Häuser und Hotels. Wenn die Zeit um ist, gewinnt der Reichste.
+İflas etti ⇒ Bankrott
+Mülk yok ⇒ Kein Besitz
+Hapiste ⇒ Im Gefängnis
+Çıkış kartı ⇒ Freikarte
+teklif verdi ⇒ hat ein Angebot gemacht
+telefonundan yanıtlıyor ⇒ antwortet am Handy
+Satın alacak mı? ⇒ Kauft er es?
+Borcunu ödemesi gerekiyor ⇒ Muss Schulden bezahlen
+Ev satıp ipotek ederek para bulabilir ⇒ Kann durch Hausverkauf oder Hypotheken Geld beschaffen
+Hapiste: çift atmayı dener ya da $50 öder ⇒ Im Gefängnis: versucht einen Pasch oder zahlt $50
+Zar atacak ⇒ Würfelt gleich
+Ev kurabilir, teklif verebilir ya da turu bitirir ⇒ Kann bauen, ein Angebot machen oder den Zug beenden
+TV ilerletsin ⇒ Fernseher macht weiter
+Kira ⇒ Miete
+1 ev ⇒ 1 Haus
+2 ev ⇒ 2 Häuser
+3 ev ⇒ 3 Häuser
+4 ev ⇒ 4 Häuser
+Otel ⇒ Hotel
+Ev fiyatı ⇒ Hauspreis
+1 havalimanı ⇒ 1 Flughafen
+2 havalimanı ⇒ 2 Flughäfen
+3 havalimanı ⇒ 3 Flughäfen
+4 havalimanı ⇒ 4 Flughäfen
+Bir şirket ⇒ Ein Werk
+İki şirket ⇒ Zwei Werke
+4 × zar ⇒ 4 × Würfel
+10 × zar ⇒ 10 × Würfel
+Nakit ⇒ Bargeld
+Oyunu bitir ⇒ Spiel beenden
+Çift! ⇒ Pasch!
+Satıldı ⇒ Verkauft
+Hapis! ⇒ Gefängnis!
+Hapisten çıktı ⇒ Frei
+Ev ⇒ Haus
+Ev satıldı ⇒ Haus verkauft
+İpotek ⇒ Hypothek
+İpotek kalktı ⇒ Hypothek gelöst
+Anlaşma! ⇒ Deal!
+Teklif reddedildi ⇒ Angebot abgelehnt
+Almadı ⇒ Verzichtet
+Başlangıca ilerle, $200 al ⇒ Gehe auf Start, ziehe $200 ein
+New York'a uç ⇒ Fliege nach New York
+Barselona'ya git ⇒ Gehe nach Barcelona
+Atina'ya git ⇒ Gehe nach Athen
+En yakın havalimanına git ⇒ Gehe zum nächsten Flughafen
+3 kare geri git ⇒ Gehe 3 Felder zurück
+Pasaport sorunu! Hapse gir ⇒ Passproblem! Gehe ins Gefängnis
+Döviz kuru lehine: $50 al ⇒ Wechselkurs zu deinen Gunsten: $50
+Hız cezası: $15 öde ⇒ Strafzettel: zahle $15
+Hapisten çıkış kartı ⇒ Du kommst aus dem Gefängnis frei
+Tur rehberi oldun: her oyuncuya $50 öde ⇒ Du bist Reiseleiter: zahle jedem Spieler $50
+Bina bakımı: ev başına $25, otel başına $100 öde ⇒ Gebäudepflege: $25 pro Haus, $100 pro Hotel
+Yatırımın kazandırdı: $150 al ⇒ Deine Investition lohnt sich: $150
+Banka hatası lehine: $200 al ⇒ Bankfehler zu deinen Gunsten: $200
+Vize ücreti: $50 öde ⇒ Visagebühr: zahle $50
+Hisse satışı: $50 al ⇒ Aktienverkauf: $50
+Gümrükte yakalandın! Hapse gir ⇒ Beim Zoll erwischt! Gehe ins Gefängnis
+Doğum günün! Her oyuncu sana $10 verir ⇒ Du hast Geburtstag! Jeder gibt dir $10
+Vergi iadesi: $20 al ⇒ Steuerrückzahlung: $20
+Kayıp bavul: $100 öde ⇒ Verlorenes Gepäck: zahle $100
+Dil kursu: $50 öde ⇒ Sprachkurs: zahle $50
+Rehberlik ücreti: $25 al ⇒ Reiseführer-Honorar: $25
+Miras kaldı: $100 al ⇒ Du erbst $100
+Fotoğraf yarışması: $10 al ⇒ Fotowettbewerb: $10
+Yol tamiri: ev başına $40, otel başına $115 öde ⇒ Straßenreparatur: $40 pro Haus, $115 pro Hotel
+Başlangıç ⇒ Start
+Kahire ⇒ Kairo
+Sürpriz ⇒ Überraschung
+Bakü ⇒ Baku
+Gelir vergisi ⇒ Einkommensteuer
+İstanbul Havalimanı ⇒ Flughafen Istanbul
+Şans ⇒ Glück
+Cakarta ⇒ Jakarta
+Hapis ⇒ Gefängnis
+Atina ⇒ Athen
+Elektrik Şirketi ⇒ Elektrizitätswerk
+Lizbon ⇒ Lissabon
+Dubai Havalimanı ⇒ Flughafen Dubai
+Meksiko ⇒ Mexiko-Stadt
+Mola ⇒ Rastplatz
+Barselona ⇒ Barcelona
+Frankfurt Havalimanı ⇒ Flughafen Frankfurt
+Sidney ⇒ Sydney
+Su İdaresi ⇒ Wasserwerk
+Seul ⇒ Seoul
+Hapse gir ⇒ Ins Gefängnis
+Tokyo ⇒ Tokio
+Londra Havalimanı ⇒ Flughafen London
+Lüks vergisi ⇒ Luxussteuer

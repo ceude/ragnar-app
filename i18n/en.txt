@@ -1179,3 +1179,102 @@ Tek kartın kalınca telefonda Son kart! düğmesine bas, yoksa 2 kart çekersin
 Elini bitiren, diğerlerinin elindeki kartların puanını alır. İlk 200 puana ulaşan kazanır. ⇒ Whoever empties their hand scores the cards left in the others' hands. First to 200 points wins.
 Elini bitiren, diğerlerinin elindeki kartların puanını alır. Hedef puana ilk ulaşan kazanır. ⇒ Whoever empties their hand scores the cards left in the others' hands. First to the target wins.
 Hedef puan ⇒ Target score
+Şehir Kralı ⇒ City Tycoon
+Ziyaret ⇒ Visiting
+Kalan süre ⇒ Time left
+Oyun süresi ⇒ Game length
+Sınırsız ⇒ Unlimited
+30 dk ⇒ 30 min
+60 dk ⇒ 60 min
+90 dk ⇒ 90 min
+$1500 ile başla, şehirleri satın al, renk grubunu tamamla, ev ve otel kur. Süre dolunca en zengin olan kazanır. ⇒ Start with $1500, buy cities, complete colour groups, build houses and hotels. When time runs out, the richest player wins.
+İflas etti ⇒ Bankrupt
+Mülk yok ⇒ No property
+Hapiste ⇒ In jail
+Çıkış kartı ⇒ Jail card
+teklif verdi ⇒ made an offer
+telefonundan yanıtlıyor ⇒ is answering on their phone
+Satın alacak mı? ⇒ Buying it?
+Borcunu ödemesi gerekiyor ⇒ Has to pay a debt
+Ev satıp ipotek ederek para bulabilir ⇒ Can raise money by selling houses or mortgaging
+Hapiste: çift atmayı dener ya da $50 öder ⇒ In jail: tries for doubles or pays $50
+Zar atacak ⇒ About to roll
+Ev kurabilir, teklif verebilir ya da turu bitirir ⇒ Can build, make an offer or end the turn
+TV ilerletsin ⇒ Let the TV move on
+Kira ⇒ Rent
+1 ev ⇒ 1 house
+2 ev ⇒ 2 houses
+3 ev ⇒ 3 houses
+4 ev ⇒ 4 houses
+Otel ⇒ Hotel
+Ev fiyatı ⇒ House cost
+1 havalimanı ⇒ 1 airport
+2 havalimanı ⇒ 2 airports
+3 havalimanı ⇒ 3 airports
+4 havalimanı ⇒ 4 airports
+Bir şirket ⇒ One company
+İki şirket ⇒ Two companies
+4 × zar ⇒ 4 × dice
+10 × zar ⇒ 10 × dice
+Nakit ⇒ Cash
+Oyunu bitir ⇒ End the game
+Çift! ⇒ Doubles!
+Satıldı ⇒ Sold
+Hapis! ⇒ Jail!
+Hapisten çıktı ⇒ Out of jail
+Ev ⇒ House
+Ev satıldı ⇒ House sold
+İpotek ⇒ Mortgage
+İpotek kalktı ⇒ Mortgage paid off
+Anlaşma! ⇒ Deal!
+Teklif reddedildi ⇒ Offer rejected
+Almadı ⇒ Passed
+Başlangıca ilerle, $200 al ⇒ Advance to Start, collect $200
+New York'a uç ⇒ Fly to New York
+Barselona'ya git ⇒ Go to Barcelona
+Atina'ya git ⇒ Go to Athens
+En yakın havalimanına git ⇒ Go to the nearest airport
+3 kare geri git ⇒ Go back 3 spaces
+Pasaport sorunu! Hapse gir ⇒ Passport trouble! Go to jail
+Döviz kuru lehine: $50 al ⇒ Exchange rate in your favour: collect $50
+Hız cezası: $15 öde ⇒ Speeding fine: pay $15
+Hapisten çıkış kartı ⇒ Get out of jail free
+Tur rehberi oldun: her oyuncuya $50 öde ⇒ You became a tour guide: pay each player $50
+Bina bakımı: ev başına $25, otel başına $100 öde ⇒ Building upkeep: pay $25 per house, $100 per hotel
+Yatırımın kazandırdı: $150 al ⇒ Your investment paid off: collect $150
+Banka hatası lehine: $200 al ⇒ Bank error in your favour: collect $200
+Vize ücreti: $50 öde ⇒ Visa fee: pay $50
+Hisse satışı: $50 al ⇒ Share sale: collect $50
+Gümrükte yakalandın! Hapse gir ⇒ Caught at customs! Go to jail
+Doğum günün! Her oyuncu sana $10 verir ⇒ It's your birthday! Each player gives you $10
+Vergi iadesi: $20 al ⇒ Tax refund: collect $20
+Kayıp bavul: $100 öde ⇒ Lost luggage: pay $100
+Dil kursu: $50 öde ⇒ Language course: pay $50
+Rehberlik ücreti: $25 al ⇒ Guiding fee: collect $25
+Miras kaldı: $100 al ⇒ You inherit $100
+Fotoğraf yarışması: $10 al ⇒ Photo contest: collect $10
+Yol tamiri: ev başına $40, otel başına $115 öde ⇒ Road repairs: pay $40 per house, $115 per hotel
+Başlangıç ⇒ Start
+Kahire ⇒ Cairo
+Sürpriz ⇒ Surprise
+Bakü ⇒ Baku
+Gelir vergisi ⇒ Income tax
+İstanbul Havalimanı ⇒ Istanbul Airport
+Şans ⇒ Chance
+Cakarta ⇒ Jakarta
+Hapis ⇒ Jail
+Atina ⇒ Athens
+Elektrik Şirketi ⇒ Electric Company
+Lizbon ⇒ Lisbon
+Dubai Havalimanı ⇒ Dubai Airport
+Meksiko ⇒ Mexico City
+Mola ⇒ Rest stop
+Barselona ⇒ Barcelona
+Frankfurt Havalimanı ⇒ Frankfurt Airport
+Sidney ⇒ Sydney
+Su İdaresi ⇒ Water Works
+Seul ⇒ Seoul
+Hapse gir ⇒ Go to jail
+Singapur ⇒ Singapore
+Londra Havalimanı ⇒ London Airport
+Lüks vergisi ⇒ Luxury tax
