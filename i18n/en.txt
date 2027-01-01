@@ -1134,3 +1134,48 @@ Kartta kalan ⇒ Left on card
 Oyundan çık ⇒ Quit game
 Oyun menüsü ⇒ Game menu
 Oyundan çıktı ⇒ Out of the game
+TV olarak katıl ⇒ Join as TV
+Diğer TV'nin oda kodu ⇒ Room code on the other TV
+Bu TV diğer TV'deki oyunu gösterir ⇒ This TV will show the game from the other TV
+Harf ⇒ Letter
+Bağlan ⇒ Connect
+İkinci ekran ⇒ Second screen
+Oyunu diğer TV başlatacak ⇒ The other TV will start the game
+Sonraki turu diğer TV başlatır ⇒ The other TV starts the next round
+Diğer TV'ye bağlanılıyor… ⇒ Connecting to the other TV…
+Bu kodla açık oyun bulunamadı ⇒ No open game found with this code
+Diğer TV oyunu kapattı ⇒ The other TV closed the game
+Bu, bu TV'nin kendi kodu ⇒ That's this TV's own code
+Son Kart ⇒ Last Card
+SON KART ⇒ LAST CARD
+El ⇒ Hand
+Hedef ⇒ Target
+puan ⇒ pts
+kart ⇒ cards
+Sırada ⇒ Their turn
+Tek kart! ⇒ One card!
+oynuyor ⇒ is playing
+birikti ⇒ stacked
+Yeşil ⇒ Green
+Menü ⇒ Menu
++4 atamazsa hepsini çeker ⇒ Draws them all unless they play a +4
++2 ya da +4 atamazsa hepsini çeker ⇒ Draws them all unless they play a +2 or +4
+Çektiği kartı atabilir ya da pas geçer ⇒ Can play the drawn card or pass
+Sırayı geç ⇒ Skip turn
+Oyunu kazandı ⇒ Won the game
+Elini bitirdi ⇒ Finished the hand
+Kazanan ⇒ Winner
+Sonraki el ⇒ Next hand
+Sonraki eli diğer TV başlatır ⇒ The other TV starts the next hand
+Atlandı ⇒ Skipped
+Yön değişti ⇒ Reversed
+Pas geçti ⇒ Passed
+Son kart! ⇒ Last card!
+Son kart demedi ⇒ Forgot to call last card
+Nasıl oynanır ⇒ How to play
+Rengi ya da sayısı tutan kartı at. ⇒ Play a card that matches the colour or the number.
++2 üstüne +2 ya da +4, +4 üstüne yalnız +4 atılır. Atamayan biriken kartları çeker. ⇒ A +2 can be topped with a +2 or +4, a +4 only with a +4. Whoever can't, draws them all.
+Tek kartın kalınca telefonda Son kart! düğmesine bas, yoksa 2 kart çekersin. ⇒ With one card left, tap Last card! on your phone or draw 2.
+Elini bitiren, diğerlerinin elindeki kartların puanını alır. İlk 200 puana ulaşan kazanır. ⇒ Whoever empties their hand scores the cards left in the others' hands. First to 200 points wins.
+Elini bitiren, diğerlerinin elindeki kartların puanını alır. Hedef puana ilk ulaşan kazanır. ⇒ Whoever empties their hand scores the cards left in the others' hands. First to the target wins.
+Hedef puan ⇒ Target score

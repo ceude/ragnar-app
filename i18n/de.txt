@@ -1134,3 +1134,48 @@ Kartta kalan ⇒ Bleibt liegen
 Oyundan çık ⇒ Spiel beenden
 Oyun menüsü ⇒ Spielmenü
 Oyundan çıktı ⇒ Aus dem Spiel
+TV olarak katıl ⇒ Als Fernseher beitreten
+Diğer TV'nin oda kodu ⇒ Raumcode am anderen Fernseher
+Bu TV diğer TV'deki oyunu gösterir ⇒ Dieser Fernseher zeigt das Spiel vom anderen Fernseher
+Harf ⇒ Buchstabe
+Bağlan ⇒ Verbinden
+İkinci ekran ⇒ Zweiter Bildschirm
+Oyunu diğer TV başlatacak ⇒ Der andere Fernseher startet das Spiel
+Sonraki turu diğer TV başlatır ⇒ Der andere Fernseher startet die nächste Runde
+Diğer TV'ye bağlanılıyor… ⇒ Verbinde mit dem anderen Fernseher…
+Bu kodla açık oyun bulunamadı ⇒ Kein offenes Spiel mit diesem Code gefunden
+Diğer TV oyunu kapattı ⇒ Der andere Fernseher hat das Spiel beendet
+Bu, bu TV'nin kendi kodu ⇒ Das ist der Code dieses Fernsehers
+Son Kart ⇒ Letzte Karte
+SON KART ⇒ LETZTE KARTE
+El ⇒ Runde
+Hedef ⇒ Ziel
+puan ⇒ Pkt.
+kart ⇒ Karten
+Sırada ⇒ Am Zug
+Tek kart! ⇒ Eine Karte!
+oynuyor ⇒ ist dran
+birikti ⇒ gestapelt
+Yeşil ⇒ Grün
+Menü ⇒ Menü
++4 atamazsa hepsini çeker ⇒ Zieht alle, wenn keine +4 kommt
++2 ya da +4 atamazsa hepsini çeker ⇒ Zieht alle, wenn keine +2 oder +4 kommt
+Çektiği kartı atabilir ya da pas geçer ⇒ Kann die gezogene Karte spielen oder passen
+Sırayı geç ⇒ Zug überspringen
+Oyunu kazandı ⇒ Hat das Spiel gewonnen
+Elini bitirdi ⇒ Hat die Runde beendet
+Kazanan ⇒ Gewinner
+Sonraki el ⇒ Nächste Runde
+Sonraki eli diğer TV başlatır ⇒ Der andere Fernseher startet die nächste Runde
+Atlandı ⇒ Ausgesetzt
+Yön değişti ⇒ Richtungswechsel
+Pas geçti ⇒ Passt
+Son kart! ⇒ Letzte Karte!
+Son kart demedi ⇒ Letzte Karte nicht angesagt
+Nasıl oynanır ⇒ So wird gespielt
+Rengi ya da sayısı tutan kartı at. ⇒ Lege eine Karte mit gleicher Farbe oder Zahl.
++2 üstüne +2 ya da +4, +4 üstüne yalnız +4 atılır. Atamayan biriken kartları çeker. ⇒ Auf +2 darf +2 oder +4, auf +4 nur +4 gelegt werden. Wer nicht kann, zieht alle.
+Tek kartın kalınca telefonda Son kart! düğmesine bas, yoksa 2 kart çekersin. ⇒ Bei einer Karte tippe am Handy auf Letzte Karte!, sonst ziehst du 2.
+Elini bitiren, diğerlerinin elindeki kartların puanını alır. İlk 200 puana ulaşan kazanır. ⇒ Wer zuerst keine Karten mehr hat, bekommt die Punkte der übrigen Karten. Wer zuerst 200 Punkte hat, gewinnt.
+Elini bitiren, diğerlerinin elindeki kartların puanını alır. Hedef puana ilk ulaşan kazanır. ⇒ Wer zuerst keine Karten mehr hat, bekommt die Punkte der übrigen Karten. Wer zuerst das Ziel erreicht, gewinnt.
+Hedef puan ⇒ Zielpunkte
