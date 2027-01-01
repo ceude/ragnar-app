@@ -2083,7 +2083,7 @@ function openLive(key,ctx){const it=REG.get(key);if(!it)return;
  miniStop();go('live');$('#live').append($('#pan'));hidePan();$('#epg').classList.remove('on');$('#lerr2').classList.remove('on');unf();
  if(hadMini){LV=null;liveDraw0(it);setTimeout(()=>tuneLive(it),900)}else tuneLive(it)}
 function liveDraw0(it){LV=it;liveDraw();loadingOn('live','')}
-function tuneLive(it,force){if(!it)return;if(!it.radio&&!it.web&&!it.altOf){const r=(ST.lrec||[]).filter(x=>x.id!==it.id);r.unshift({k:'live',id:it.id,name:it.name,icon:it.icon,num:it.num,arch:it.arch,url:it.url,cat:it.cat,epg:it.epg,ts:Date.now()});ST.lrec=r.slice(0,12)}if(!it.altOf&&LALT.root!==it.id)LALT={root:it.id,tried:new Set([it.id])};if(!LV||LV.id!==it.id)LREC=[];if(LV&&LV.id!==it.id)prevLV=LV;LV=it;lag=0;lpaused=false;ltry=0;ST.lastCh=it;saveST();liveDraw();clearTimeout(tuneLive.t);AV.close();loadingOn('live','');tuneLive.t=setTimeout(()=>{if(LV===it)liveOpen(force)},250)}
+function tuneLive(it,force){if(!it)return;if(!it.radio&&!it.web&&!it.altOf){const r=(ST.lrec||[]).filter(x=>x.id!==it.id);r.unshift({k:'live',id:it.id,name:it.name,icon:it.icon,num:it.num,arch:it.arch,url:it.url,cat:it.cat,epg:it.epg,ts:Date.now()});ST.lrec=r.slice(0,12)}if(!it.altOf&&LALT.root!==it.id)LALT={root:it.id,tried:new Set([it.id])};if(!LV||LV.id!==it.id)LREC=[];if(LV&&LV.id!==it.id&&!it.altOf)prevLV=LV;LV=it;lag=0;lpaused=false;ltry=0;ST.lastCh=it;saveST();liveDraw();clearTimeout(tuneLive.t);AV.close();loadingOn('live','');tuneLive.t=setTimeout(()=>{if(LV===it)liveOpen(force)},250)}
 const fmtKey=()=>'fmt_'+((ACC&&ACC.srv)||'');let LREC=[];
 function recOK(){const n=Date.now();LREC=LREC.filter(t=>n-t<300000);if(LREC.length>=2)return false;LREC.push(n);return true}
 const erTx=er=>(er&&(er.name||er.message||er.code))||(typeof er==='string'?er:'bilinmeyen hata');
@@ -2123,9 +2123,11 @@ function liveOpen(rc){const it=LV,pr=pref('l:'+it.id);LRC=rc||0;if(!it.radio&&RA
    liveFail(it,er)}});
  /* 1.19.20: kopan yayına ilk yeniden bağlanma 8 sn'de açılmazsa beklemeden sonraki adıma (aynı kanalın başka yayını) geç; eskiden sunucu 14 sn'den fazla oyalıyordu */
  clearTimeout(liveOpen.to);if(rc===1&&!arch&&!it.radio)liveOpen.to=setTimeout(()=>{if(LV===it&&!ready&&AV.url===url&&scr==='live'&&AV.cb.error)AV.cb.error({name:'ZAMAN_ASIMI',message:'8 sn içinde açılmadı'})},8000)}
-function zap(d){const L=CTX.length?CTX:[LV];let p=L.findIndex(c=>c.id===LV.id||c.id===LV.altOf);if(p<0)p=0;tuneLive(L[(p+d+L.length)%L.length])}
-function liveDraw(){const L=CTX.length?CTX:[LV],n=L.length,p=Math.max(0,L.findIndex(c=>c.id===LV.id));
- $('#strip').innerHTML=(n>1?[2,1,0,-1,-2]:[0]).map(o=>{const c=L[(p+o+n*5)%n];return`<div class="chi${o?'':' cur'}" data-key="${reg(c)}"><span>${chNum(c)}</span>${esc(clean(c.name))}</div>`}).join('');
+/* 1.19.43: listede oynayan kanalın yeri; yedek yayına geçildiyse (altOf) asıl kanalın yeri */
+function lvPos(L){return L.findIndex(c=>c.id===LV.id||(LV.altOf&&c.id===LV.altOf))}
+function zap(d){const L=CTX.length?CTX:[LV];let p=lvPos(L);if(p<0)p=0;tuneLive(L[(p+d+L.length)%L.length])}
+function liveDraw(){const L=CTX.length?CTX:[LV],n=L.length,p0=lvPos(L),p=Math.max(0,p0);
+ $('#strip').innerHTML=(n>1&&p0>=0?[2,1,0,-1,-2]:[0]).map(o=>{const c=p0<0?LV:L[(p+o+n*5)%n];return`<div class="chi${o?'':' cur'}" data-key="${reg(c)}"><span>${chNum(c)}</span>${esc(clean(c.name))}</div>`}).join('');
  $('#bn').innerHTML=img(LV.icon)||String(chNum(LV));favDraw();$('#bt').textContent=(isFav(LV.id)?'★ ':'')+clean(LV.name);$('#lvl').textContent='';
  $('#bnow').textContent='…';$('#bnowt').textContent='';$('#bnext').textContent='';$('#bp').style.width='0';drawLag();showBand();const it=LV;
  LEPG=[];LC.hide();PREM.end();CLL.hide();CLL.ev=null;CLL.m=null;{const pb=$('#lprem');if(pb)pb.style.display='none'}{const b=$('#lstat');if(b)b.style.display='none';const q=$('#lhq');if(q&&!(q.dataset.rmq&&LV&&LV.radio)){q.classList.remove('on');delete q.dataset.pmq}}clearTimeout(liveDraw.t);liveDraw.t=setTimeout(()=>API.epg(it.id,4).then(ep=>{if(LV!==it)return;LEPG=ep;bandEpg();LC.check()}).catch(()=>{}),800)}
@@ -2158,7 +2160,7 @@ const epg=$('#epg').classList.contains('on'),pan=!$('#pan').classList.contains('
  if(e.keyCode===13){showBand();focus($('[data-act=epg]'))}}
 
 /* ---------- tv rehberi ---------- */
-async function openEpg(sel){const L=CTX.length?CTX:[LV],p=Math.max(0,L.findIndex(c=>c.id===LV.id)),rows=L.slice(Math.max(0,p-4),p+8),now=Date.now(),ws=now-90*60000,span=240*60000,W=960;
+async function openEpg(sel){const L=CTX.length?CTX:[LV],p=Math.max(0,lvPos(L)),rows=L.slice(Math.max(0,p-4),p+8),now=Date.now(),ws=now-90*60000,span=240*60000,W=960;
  const x=ms=>Math.max(0,Math.min(W,(ms-ws)/span*W));
  let h=`<div class="eh"><h2>TV rehberi</h2><div style="display:flex;gap:18px;align-items:center"><span class="hk3">${IC.re} geçmiş: arşivden izle</span><span class="hk3">${IC.bell} gelecek: hatırlat</span><div class="btn sm" data-f data-act="epgx">Kapat</div></div></div><div class="hd2">`;
  for(let t=Math.ceil(ws/1800000)*1800000;t<ws+span;t+=1800000)h+=`<span style="left:${x(t)}px">${hhmm(t)}</span>`;
