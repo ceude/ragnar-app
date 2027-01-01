@@ -1133,3 +1133,4 @@ Kişi başı ⇒ Pro Spieler
 Kartta kalan ⇒ Bleibt liegen
 Oyundan çık ⇒ Spiel beenden
 Oyun menüsü ⇒ Spielmenü
+Oyundan çıktı ⇒ Aus dem Spiel

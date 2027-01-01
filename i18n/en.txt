@@ -1133,3 +1133,4 @@ Kişi başı ⇒ Each player
 Kartta kalan ⇒ Left on card
 Oyundan çık ⇒ Quit game
 Oyun menüsü ⇒ Game menu
+Oyundan çıktı ⇒ Out of the game
