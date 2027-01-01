@@ -1646,3 +1646,8 @@ html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opa
 /* 1.19.36: İzlemeye devam et'te son izlenen kanal kartı: logo ortada, kapak gibi kesilmez */
 .ls.lsl img.lgo{top:38%;left:50%;right:auto;bottom:auto;width:auto;height:auto;max-width:44%;max-height:44%;transform:translate(-50%,-50%);object-fit:contain}
 .ls.lsl::after{background:linear-gradient(0deg,#000b,transparent 55%)}
+/* 1.19.37: Kim izliyor: odakta olmayan profillerin adı da silik ve küçük görünür */
+.whoN .wp b{opacity:.5;font-size:16px;font-weight:600}
+.whoN .wp b small{display:none}
+.whoN .wp.fx b{opacity:1;font-size:20px}
+.whoN .wp.fx b small{display:inline}

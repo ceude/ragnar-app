@@ -14,6 +14,8 @@ window.RAGNAR_CAMS=[
   {n:'Marktplatz',v:'671yJ4jELFg'}]},
  {c:'Landshut',ulke:'Almanya',tz:'Europe/Berlin',cams:[
   {n:'Kloster Furth',v:'7dMb8NW1fD4'}]},
+ {c:'Stade',ulke:'Almanya',tz:'Europe/Berlin',cams:[
+  {n:'Elbe · Grauerort gemi kamerası',v:'G_XHmIlff9A'}]},
  {c:'Amsterdam',ulke:'Hollanda',tz:'Europe/Amsterdam',cams:[
   {n:'De Dam meydanı',v:'Gd9d4q6WvUY'}]},
  {c:'Prag',ulke:'Çekya',tz:'Europe/Prague',cams:[

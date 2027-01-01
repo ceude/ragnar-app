@@ -1014,3 +1014,80 @@ Bir lig ve takım seç; durumuna tek seferlik bakılır, takımlarına eklenmez.
 Takımlarına eklendi ⇒ Zu deinen Teams hinzugefügt
 En çok 6 takım takip edebilirsin ⇒ Du kannst bis zu 6 Teams folgen
 Canlı ⇒ Live
+Profil ekle ⇒ Profil hinzufügen
+Çocuk profili ekle ⇒ Kinderprofil hinzufügen
+Ad yaz ⇒ Namen eingeben
+Son aramalar ⇒ Letzte Suchen
+Abonelik ⇒ Abo
+1. Lig ⇒ TFF 1. Lig
+Belçika Ligi ⇒ Belgische Pro League
+Avusturya Ligi ⇒ Österreichische Bundesliga
+İsviçre Ligi ⇒ Schweizer Super League
+Yunanistan Ligi ⇒ Griechische Super League
+Danimarka Ligi ⇒ Dänische Superliga
+Suudi Pro Lig ⇒ Saudi Pro League
+Meksika Ligi ⇒ Liga MX
+Brezilya Ligi ⇒ Brasileirão
+Arjantin Ligi ⇒ Argentinische Primera División
+Avrupa Ligi ⇒ Europa League
+Konferans Ligi ⇒ Conference League
+Uluslar Ligi ⇒ Nations League
+Tam skor ⇒ Exaktes Ergebnis
+Lider tablosu ⇒ Rangliste
+Senin tahminin ⇒ Dein Tipp
+Tahmini telefondan girebilirsin. ⇒ Du kannst deinen Tipp am Handy eingeben.
+Tahminler ⇒ Tipps
+Puan ⇒ Punkte
+elendi ⇒ ausgeschieden
+yolda ⇒ noch dabei
+Puan durumu ⇒ Tabelle
+Son haberler ⇒ Neueste Nachrichten
+Lig ⇒ Liga
+Avrupa ⇒ Europa
+Yedekler: ⇒ Ersatzbank:
+GOOOL! ⇒ TOR!
+Kutlama gecikmesi ⇒ Jubelverzögerung
+Telefonunla QR kodu okut ya da ⇒ Scanne den QR-Code mit deinem Handy oder
+4 haneli yeni PIN ⇒ Neue 4-stellige PIN
+Liste yenileniyor ⇒ Liste wird aktualisiert
+Rehber saatleri düzeltildi ⇒ Programmzeiten korrigiert
+Tekrar deneniyor… ⇒ Neuer Versuch…
+-1 saat ⇒ -1 Std.
+-2 saat ⇒ -2 Std.
+-3 saat ⇒ -3 Std.
++1 saat ⇒ +1 Std.
++2 saat ⇒ +2 Std.
++3 saat ⇒ +3 Std.
+İstanbul ⇒ Istanbul
+Münih ⇒ München
+Prag ⇒ Prag
+Venedik ⇒ Venedig
+Dolomitler ⇒ Dolomiten
+Çekya ⇒ Tschechien
+Japonya ⇒ Japan
+Tayland ⇒ Thailand
+Karışık ⇒ Gemischt
+Almanya turu ⇒ Deutschland-Tour
+Avusturya turu ⇒ Österreich-Tour
+İtalya turu ⇒ Italien-Tour
+İspanya turu ⇒ Spanien-Tour
+Dünya turu ⇒ Welttour
+Haliç ⇒ Goldenes Horn
+Galata ve Kız Kulesi ⇒ Galata und Leanderturm
+Michel ve liman ⇒ Michel und Hafen
+Marktplatz ve Belediye ⇒ Marktplatz und Rathaus
+De Dam meydanı ⇒ Dam-Platz
+Şehir manzarası ⇒ Stadtblick
+Dönen kamera ⇒ Drehende Kamera
+Alp panoraması ⇒ Alpenpanorama
+Ribeira ve Vila Nova de Gaia ⇒ Ribeira und Vila Nova de Gaia
+Şiodome ⇒ Shiodome
+Şimbaşi ⇒ Shimbashi
+Plaj ⇒ Strand
+Almanya kameraları ⇒ Deutschland-Kameras
+Avusturya kameraları ⇒ Österreich-Kameras
+İtalya kameraları ⇒ Italien-Kameras
+İspanya kameraları ⇒ Spanien-Kameras
+earthTV dünya ⇒ earthTV Welt
+Bir sorun olduğunda bu ekranın fotoğrafını göndermen yeterli. ⇒ Wenn etwas nicht stimmt, schick einfach ein Foto dieses Bildschirms.
+Grauerort gemi kamerası ⇒ Grauerort-Schiffskamera

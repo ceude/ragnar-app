@@ -701,7 +701,7 @@ Adını değiştir ⇒ Rename
 İşaretli kategoriler bu profilde görünür. Hiçbirini işaretlemezsen yalnızca adında açıkça çocuk geçen kategoriler gösterilir (çocuk, kids, çizgi film, Disney Junior, Minika gibi). Disney, aile ya da animasyon gibi karışık kategorileri açarsan içlerindeki her şey görünür; Marvel veya Star Wars içerenler gibi. Yetişkin, korku ve gerilim kategorileri hiçbir durumda görünmez. ⇒ Ticked categories are visible in this profile. If you tick none, only categories that clearly say kids in their name are shown (kids, cartoons, Disney Junior, Minika and similar). If you enable mixed categories such as Disney, family or animation, everything inside them becomes visible, including Marvel or Star Wars titles. Adult, horror and thriller categories are never shown.
 küçük harf ⇒ lowercase
 Kanallarından ⇒ From channels
-Süper Lig ⇒ Super Lig
+Süper Lig ⇒ Süper Lig
 Türkiye Kupası ⇒ Turkish Cup
 Lig Kupası ⇒ League Cup
 Kral Kupası ⇒ Copa del Rey
@@ -1014,3 +1014,80 @@ Bir lig ve takım seç; durumuna tek seferlik bakılır, takımlarına eklenmez.
 Takımlarına eklendi ⇒ Added to your teams
 En çok 6 takım takip edebilirsin ⇒ You can follow up to 6 teams
 Canlı ⇒ Live
+Profil ekle ⇒ Add profile
+Çocuk profili ekle ⇒ Add kids profile
+Ad yaz ⇒ Type a name
+Son aramalar ⇒ Recent searches
+Abonelik ⇒ Subscription
+1. Lig ⇒ TFF 1. Lig
+Belçika Ligi ⇒ Belgian Pro League
+Avusturya Ligi ⇒ Austrian Bundesliga
+İsviçre Ligi ⇒ Swiss Super League
+Yunanistan Ligi ⇒ Greek Super League
+Danimarka Ligi ⇒ Danish Superliga
+Suudi Pro Lig ⇒ Saudi Pro League
+Meksika Ligi ⇒ Liga MX
+Brezilya Ligi ⇒ Brasileirão
+Arjantin Ligi ⇒ Argentine Primera División
+Avrupa Ligi ⇒ Europa League
+Konferans Ligi ⇒ Conference League
+Uluslar Ligi ⇒ Nations League
+Tam skor ⇒ Exact score
+Lider tablosu ⇒ Leaderboard
+Senin tahminin ⇒ Your prediction
+Tahmini telefondan girebilirsin. ⇒ You can enter your prediction on your phone.
+Tahminler ⇒ Predictions
+Puan ⇒ Points
+elendi ⇒ eliminated
+yolda ⇒ still in
+Puan durumu ⇒ Standings
+Son haberler ⇒ Latest news
+Lig ⇒ League
+Avrupa ⇒ Europe
+Yedekler: ⇒ Substitutes:
+GOOOL! ⇒ GOAL!
+Kutlama gecikmesi ⇒ Celebration delay
+Telefonunla QR kodu okut ya da ⇒ Scan the QR code with your phone or
+4 haneli yeni PIN ⇒ New 4-digit PIN
+Liste yenileniyor ⇒ Refreshing the list
+Rehber saatleri düzeltildi ⇒ Guide times corrected
+Tekrar deneniyor… ⇒ Retrying…
+-1 saat ⇒ -1 h
+-2 saat ⇒ -2 h
+-3 saat ⇒ -3 h
++1 saat ⇒ +1 h
++2 saat ⇒ +2 h
++3 saat ⇒ +3 h
+İstanbul ⇒ Istanbul
+Münih ⇒ Munich
+Prag ⇒ Prague
+Venedik ⇒ Venice
+Dolomitler ⇒ Dolomites
+Çekya ⇒ Czechia
+Japonya ⇒ Japan
+Tayland ⇒ Thailand
+Karışık ⇒ Mixed
+Almanya turu ⇒ Germany tour
+Avusturya turu ⇒ Austria tour
+İtalya turu ⇒ Italy tour
+İspanya turu ⇒ Spain tour
+Dünya turu ⇒ World tour
+Haliç ⇒ Golden Horn
+Galata ve Kız Kulesi ⇒ Galata and Maiden's Tower
+Michel ve liman ⇒ Michel and harbour
+Marktplatz ve Belediye ⇒ Marktplatz and town hall
+De Dam meydanı ⇒ Dam Square
+Şehir manzarası ⇒ City view
+Dönen kamera ⇒ Rotating camera
+Alp panoraması ⇒ Alpine panorama
+Ribeira ve Vila Nova de Gaia ⇒ Ribeira and Vila Nova de Gaia
+Şiodome ⇒ Shiodome
+Şimbaşi ⇒ Shimbashi
+Plaj ⇒ Beach
+Almanya kameraları ⇒ Germany cameras
+Avusturya kameraları ⇒ Austria cameras
+İtalya kameraları ⇒ Italy cameras
+İspanya kameraları ⇒ Spain cameras
+earthTV dünya ⇒ earthTV world
+Bir sorun olduğunda bu ekranın fotoğrafını göndermen yeterli. ⇒ If something goes wrong, just send a photo of this screen.
+Grauerort gemi kamerası ⇒ Grauerort ship cam
