@@ -1092,3 +1092,4 @@ earthTV dünya ⇒ earthTV Welt
 Bir sorun olduğunda bu ekranın fotoğrafını göndermen yeterli. ⇒ Wenn etwas nicht stimmt, schick einfach ein Foto dieses Bildschirms.
 Grauerort gemi kamerası ⇒ Grauerort-Schiffskamera
 şahin kamerası ⇒ Falkenkamera
+Açılmıyor ⇒ Startet nicht

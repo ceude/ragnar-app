@@ -1655,3 +1655,6 @@ html.mo .po:not(.im) img,html.mo .bd:not(.im) img,html.mo .hb2i:not(.im) img{opa
 html.lg .tgl{contain:strict;will-change:scroll-position}
 html.lg .tgl .lcc{content-visibility:auto;contain-intrinsic-size:400px 56px}
 html.lg .tgc{contain:strict;will-change:scroll-position}
+/* 1.19.45: kanal sağlık notu */
+.lcc .lbd{color:#e3a23b;font-size:13px;font-weight:600;margin-left:8px;white-space:nowrap}
+.lcc.bad .lg,.lcc.bad .ln,.lcc.bad b{opacity:.5}
