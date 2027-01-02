@@ -1278,3 +1278,4 @@ Hapse gir ⇒ Ins Gefängnis
 Tokyo ⇒ Tokio
 Londra Havalimanı ⇒ Flughafen London
 Lüks vergisi ⇒ Luxussteuer
+Bu kod başka bir oyuna ait ⇒ Dieser Code gehört zu einem anderen Spiel

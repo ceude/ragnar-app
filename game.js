@@ -190,7 +190,7 @@ function WATCH(url,key,room,tvid,onSt){var closed=false,lastRt=0,lastSt=0,v=0,q=
  function take(m){if(!m||m.t!=='st'||!m.s)return;if(m.s.ph!=='closed'&&typeof m.q==='number'){if(m.q<=q)return;q=m.q}lastSt=Date.now();onSt(m.s)}
  var rt=RTC(url,key,room,function(m){if(m&&m.t==='st'){lastRt=Date.now();take(m)}},function(){});
  function poll(){if(closed)return;if(Date.now()-lastRt>2500)RPC(url,key,'ragnar_game_get',{p_room:room,p_v:v}).then(function(r){if(r&&r[0]){v=r[0].v;take(r[0].state)}},function(){});setTimeout(poll,700)}
- function send(m){m.pid=tvid;m.mid=tvid+'-'+Date.now();rt.pub(m);RPC(url,key,'ragnar_game_send',{p_room:room,p_pid:tvid,p_body:m}).then(function(){},function(){})}
+ function send(m){m.g='elmas';m.pid=tvid;m.mid=tvid+'-'+Date.now();rt.pub(m);RPC(url,key,'ragnar_game_send',{p_room:room,p_pid:tvid,p_body:m}).then(function(){},function(){})}
  poll();send({t:'tv',hello:1});hb=setInterval(function(){send({t:'tv'})},5000);
  return {close:function(){closed=true;clearInterval(hb);rt.close()},get ok(){return Date.now()-lastSt<12000},get heard(){return lastSt>0},pub:function(){}}}
 
@@ -202,14 +202,15 @@ function inCave(){return G.P.filter(function(p){return p.inC})}
 function byId(id){for(var i=0;i<G.P.length;i++)if(G.P[i].id===id)return G.P[i];return null}
 
 function pubState(){if(!G||!G.rt||G.mirror)return;var rev=G.ph==='reveal'||G.ph==='draw'||G.ph==='round'||G.ph==='end';
- G.seq=(G.seq||0)+1;G.rt.pub({t:'st',q:G.seq,s:{ph:G.ph,r:G.r,R:ROUNDS,room:G.room,
+ G.seq=(G.seq||0)+1;G.rt.pub({t:'st',q:G.seq,s:{g:'elmas',ph:G.ph,r:G.r,R:ROUNDS,room:G.room,
   P:G.P.map(function(p){return {id:p.id,n:p.n,c:p.c,i:p.inC?1:0,cy:p.cy,tn:p.tn,rl:p.rl.length,rv:p.rl,d:p.dec?1:0,ch:rev&&p.shown?p.shown:'',lo:p.lost||0,rc:p.rc||0,rr:p.rr||[],au:p.auto?1:0,of:p.off?1:0,on:(Date.now()-p.seen<LOST_MS)?1:0}}),
   path:G.path.map(function(c){return c.k==='t'?{k:'t',v:c.v,m:c.rem,s:c.sh||0}:c.k==='a'?{k:'a',g:c.gone?1:0,v:relicVal(c)}:{k:'h',h:c.h,b:c.boom?1:0}}),
   ev:G.ev||'',rm:G.removed||{},rank:G.ph==='end'?G.rank:null,
   x:{mi:G.mines,se:G.seen||{},rt:G.relicsTaken||0,'in':G.intro?1:0,w:G.wait?1:0,lw:G.lastWhy||'',su:G.sus||0,gk:G.gid||0}}})}
 
 function tvCount(){var n=0,now=Date.now();Object.keys(G.tvs||{}).forEach(function(k){if(now-G.tvs[k]<15000)n++});return n}
-function onMsg(m){if(!G||!m||!m.pid)return;var p=byId(m.pid);if(p)p.seen=Date.now();
+function onMsg(m){if(!G||!m||!m.pid)return;if(m.g&&m.g!=='elmas')return;   /* başka bir oyunun telefonu */
+ var p=byId(m.pid);if(p)p.seen=Date.now();
  if(m.t==='tv'){G.tvs=G.tvs||{};var nw=!G.tvs[m.pid]||Date.now()-G.tvs[m.pid]>15000;G.tvs[m.pid]=Date.now();if(nw){E.log('info','Oyun: ikinci ekran bağlandı',{oyun:'elmas'});draw()}if(nw||m.hello)pubState();return}
  if(m.t==='hello'||m.t==='hb'){if(m.t==='hello')pubState();return}
  if(m.t==='join'&&G.ph==='lobby'){var nm=String(m.name||'').replace(/\s+/g,' ').trim().slice(0,14)||'Oyuncu';
@@ -287,6 +288,7 @@ function mTick(){var now=Date.now();var s=$('#eg-net');if(s)s.className=G.rt&&G.
  if(G.ph==='link'&&!G.nf&&now-G.linkAt>10000&&!(G.rt&&G.rt.heard)){G.nf=1;E.log('warn','Oyun: ikinci ekran odayı bulamadı',{oyun:'elmas',oda:G.room});draw()}}
 function mApply(s){if(!G||!G.mirror)return;var prev=G.prevS,px=prev&&prev.x||{},x=s.x||{};
  if(s.ph==='closed'){if(G.ph==='gone')return;G.prevS=null;G.ph='gone';clearTimeout(G.t);var st0=$('#eg-stage');if(st0)st0.className='';mapFocus(null);draw();return}
+ if(s.g&&s.g!=='elmas'){if(G.ph!=='wrong'){G.ph='wrong';G.prevS=null;draw()}return}
  G.prevS=s;G.nf=0;
  G.ph=s.ph;G.r=s.r||0;G.ev=s.ev||'';G.rank=s.rank||[];G.removed=s.rm||{};G.seen=x.se||{};G.relicsTaken=x.rt||0;G.intro=x['in']?1:0;G.wait=!!x.w;G.lastWhy=x.lw||'';
  G.P=(s.P||[]).map(function(p){return {id:p.id,n:p.n,c:p.c,inC:!!p.i,cy:p.cy||0,tn:p.tn||0,rl:p.rv||[],dec:p.d?'x':null,shown:p.ch||'',lost:p.lo||0,rc:p.rc||0,rr:p.rr||[],auto:p.au,off:p.of||(p.on===0&&s.ph==='lobby')}});
@@ -371,8 +373,8 @@ function draw(){var root=$('#eg-ui');if(!root||!G)return;var h='';
   else{h+='<div class="eg-hint">'+(G.P.length>=2?'<span class="eg-k">OK</span><span>Oyunu başlat</span>':'<span>Başlamak için en az 2 oyuncu gerekiyor</span>')+'<span class="eg-k">Geri</span><span>Çık</span></div>';
    h+='<div class="eg-tvbtn'+(G.lf?' sel':'')+'"><span class="eg-k">▼</span><span>TV olarak katıl</span></div>'}
   void url}
- else if(G.ph==='link'||G.ph==='gone'){
-  h+='<div class="eg-msg"><div class="eg-code sm">'+esc(G.room)+'</div><b>'+(G.ph==='gone'?'Diğer TV oyunu kapattı':G.nf?'Bu kodla açık oyun bulunamadı':'Diğer TV\'ye bağlanılıyor…')+'</b></div>';
+ else if(G.ph==='link'||G.ph==='gone'||G.ph==='wrong'){
+  h+='<div class="eg-msg"><div class="eg-code sm">'+esc(G.room)+'</div><b>'+(G.ph==='gone'?'Diğer TV oyunu kapattı':G.ph==='wrong'?'Bu kod başka bir oyuna ait':G.nf?'Bu kodla açık oyun bulunamadı':'Diğer TV\'ye bağlanılıyor…')+'</b></div>';
   h+='<div class="eg-hint">'+(G.ph==='link'&&G.nf?'<span class="eg-k">OK</span><span>Tekrar dene</span>':'')+'<span class="eg-k">Geri</span><span>Çık</span></div>'}
  else{
   if(G.ph!=='end'&&G.ph!=='round'&&!G.intro)h+='<div class="eg-path" id="eg-path">'+G.path.map(function(c,i){return '<div class="eg-slot'+(i===G.path.length-1?' last':'')+'">'+cardHTML(c)+'</div>'}).join('')+(G.ph==='draw'?'<div class="eg-slot nx">'+cardHTML(null)+'</div>':'')+'</div>';

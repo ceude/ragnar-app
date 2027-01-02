@@ -1278,3 +1278,4 @@ Hapse gir ⇒ Go to jail
 Singapur ⇒ Singapore
 Londra Havalimanı ⇒ London Airport
 Lüks vergisi ⇒ Luxury tax
+Bu kod başka bir oyuna ait ⇒ This code belongs to another game
