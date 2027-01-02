@@ -1658,3 +1658,21 @@ html.lg .tgc{contain:strict;will-change:scroll-position}
 /* 1.19.45: kanal sağlık notu */
 .lcc .lbd{color:#e3a23b;font-size:13px;font-weight:600;margin-left:8px;white-space:nowrap}
 .lcc.bad .lg,.lcc.bad .ln,.lcc.bad b{opacity:.5}
+
+/* 1.19.51: Oyunlar menüsü */
+.gmg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1100px;padding:8px 6px 24px}
+.gm{border-radius:24px;overflow:hidden;background:var(--s1);display:flex;flex-direction:column}
+.gm.fx{transform:scale(1.04)}
+.gma{position:relative;height:200px;overflow:hidden}
+.gmt{padding:16px 20px 20px;display:flex;flex-direction:column;gap:6px}.gmt b{font-size:24px;font-weight:800}.gmt span{color:var(--mut);font-size:15px;line-height:1.45}.gmt small{font-size:14px;font-weight:700;color:var(--tx);opacity:.75}
+.ga-e{background:radial-gradient(ellipse at 50% 75%,#6b4420 0%,#2a180b 60%,#120a05 100%)}.ga-e img{position:absolute;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}.ga-e .g1{width:120px;left:50%;top:44px;margin-left:-70px}.ga-e .g2{width:80px;left:50%;top:70px;margin-left:30px}.ga-e .g3{width:92px;left:24px;top:60px;transform:rotate(-10deg)}.ga-e .g4{width:70px;right:20px;top:26px;transform:rotate(12deg)}
+.ga-k{background:radial-gradient(ellipse at 50% 45%,#7a35d0 0%,#3a1480 70%,#1d0a45 100%)}
+.gc{position:absolute;top:40px;width:84px;height:122px;border-radius:12px;display:flex;align-items:flex-start;justify-content:flex-start;padding:8px 10px;box-sizing:border-box;font-style:normal;font-size:30px;font-weight:900;color:#fff;box-shadow:0 0 0 3px #fff,0 12px 20px rgba(0,0,0,.45);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.gc.r{left:50%;margin-left:-128px;transform:rotate(-16deg);background:linear-gradient(155deg,#ff7a7e,#e23b43 46%,#a3152a)}.gc.y{left:50%;margin-left:-70px;top:30px;transform:rotate(-5deg);background:linear-gradient(155deg,#ffe07a,#f2b705 46%,#b27a00);font-size:26px}
+.gc.b{left:50%;margin-left:-12px;top:30px;transform:rotate(6deg);background:linear-gradient(155deg,#79b2ff,#2f7fe8 46%,#174aa3)}.gc.w{align-items:center;justify-content:center;left:50%;margin-left:46px;transform:rotate(17deg);background:linear-gradient(155deg,#3d3d52,#1d1d2a 50%,#0b0b12)}
+.gc.w i{width:46px;height:46px;border-radius:50%;background:conic-gradient(#e23b43 0 25%,#f2b705 0 50%,#27a05f 0 75%,#2f7fe8 0);box-shadow:0 0 0 3px #fff}
+.ga-s{background:radial-gradient(ellipse at 40% 40%,#2d7fd1 0%,#1a4f96 55%,#0f2d5c 100%)}
+.gs-globe{position:absolute;left:50%;top:34px;margin-left:-64px;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ee0ff,#2d8ae0 55%,#154a99);box-shadow:inset -12px -8px 0 rgba(0,0,0,.18),0 0 0 4px #fff,0 12px 22px rgba(0,0,0,.4);overflow:hidden}
+.gs-globe:after{content:"";position:absolute;left:20px;top:22px;width:42px;height:28px;border-radius:40% 60% 50% 50%;background:#4cc36b;box-shadow:26px 34px 0 -5px #4cc36b,-6px 44px 0 -10px #4cc36b}
+.gs-row{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:6px}.gs-row i{width:36px;height:22px;border-radius:5px;box-shadow:0 0 0 2px #fff}
+.gs-die{position:absolute;right:34px;top:40px;width:52px;height:52px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px #1d2a44,0 8px 14px rgba(0,0,0,.35);transform:rotate(14deg)}.gs-die i{position:absolute;width:10px;height:10px;border-radius:50%;background:#1d2a44}.gs-die i:nth-child(1){left:9px;top:9px}.gs-die i:nth-child(2){left:21px;top:21px}.gs-die i:nth-child(3){right:9px;bottom:9px}

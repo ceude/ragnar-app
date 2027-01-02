@@ -1279,3 +1279,10 @@ Singapur ⇒ Singapore
 Londra Havalimanı ⇒ London Airport
 Lüks vergisi ⇒ Luxury tax
 Bu kod başka bir oyuna ait ⇒ This code belongs to another game
+Oyunlar ⇒ Games
+Herkes telefonundan TV'deki karekodu okutup katılır, oyun TV'de oynanır. İkinci bir evdeki TV de aynı oyunu gösterebilir. ⇒ Everyone joins by scanning the QR code on the TV with their phone; the game is played on the TV. A TV in another home can show the same game.
+Mağaraya gir, elmasları topla, tuzaklar çıkmadan kampa dön. ⇒ Enter the cave, collect gems and get back to camp before the traps strike.
+Rengi ya da sayıyı tut, +2 ve +4'leri biriktir, elini ilk bitiren kazansın. ⇒ Match the colour or number, stack the +2s and +4s, first to empty their hand wins.
+Dünya şehirlerini satın al, ev ve otel kur, rakiplerini iflas ettir. ⇒ Buy world cities, build houses and hotels, bankrupt your rivals.
+2–6 oyuncu ⇒ 2–6 players
+2–8 oyuncu ⇒ 2–8 players

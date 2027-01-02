@@ -1279,3 +1279,10 @@ Tokyo ⇒ Tokio
 Londra Havalimanı ⇒ Flughafen London
 Lüks vergisi ⇒ Luxussteuer
 Bu kod başka bir oyuna ait ⇒ Dieser Code gehört zu einem anderen Spiel
+Oyunlar ⇒ Spiele
+Herkes telefonundan TV'deki karekodu okutup katılır, oyun TV'de oynanır. İkinci bir evdeki TV de aynı oyunu gösterebilir. ⇒ Alle treten bei, indem sie den QR-Code am Fernseher mit dem Handy scannen; gespielt wird am Fernseher. Ein Fernseher in einem anderen Zuhause kann dasselbe Spiel zeigen.
+Mağaraya gir, elmasları topla, tuzaklar çıkmadan kampa dön. ⇒ Betritt die Höhle, sammle Edelsteine und kehre ins Lager zurück, bevor die Fallen zuschlagen.
+Rengi ya da sayıyı tut, +2 ve +4'leri biriktir, elini ilk bitiren kazansın. ⇒ Passe Farbe oder Zahl an, staple +2 und +4, wer zuerst keine Karten mehr hat, gewinnt.
+Dünya şehirlerini satın al, ev ve otel kur, rakiplerini iflas ettir. ⇒ Kaufe Weltstädte, baue Häuser und Hotels, treibe deine Gegner in den Bankrott.
+2–6 oyuncu ⇒ 2–6 Spieler
+2–8 oyuncu ⇒ 2–8 Spieler
